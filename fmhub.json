@@ -7,5 +7,6 @@
   "video": "https://raw.githubusercontent.com/saeen007/Acoustic-Guitar/main/docs/acoustic-guitar-tour.mp4",
   "image": "docs/card.png",
   "color": "#FFB048",
-  "sounds": "none – all synthesised"
+  "sounds": "none – all synthesised",
+  "verify": "hub-ac0e32fe"
 }
