@@ -20,15 +20,15 @@ tap LFO
 expect kind 1
 # E minor: the same circle; and in a list, the key's chords go in with their kinds
 tap LFO
+turn K1 3
 turn K2 1
-turn K3 1
+expect key 4
 wait 1500
 shot circle-em.png
 tapkey 1
 expect kind 7
 wait 1500
 shot circle-dim.png
-turn K3 -1
 tap SEQ
 turn K4 1
 tapkey 11
@@ -51,10 +51,40 @@ tap LFO
 tap SEL
 wait 1500
 shot circle-notes.png
+turn K2 2
+turn K3 1
+expect neck 1
+wait 1500
+shot neck-notes.png
 tap ARP
 expect ring 1
 tap ARP
 tap SEL
+wait 1500
+shot neck-chord.png
+tap LFO
+# soloing over a list, the scale on the neck
+tap SEQ
+turn K4 -7
+tap LFO
+turn K1 -1
+wait 100
+tap PLAY
+wait 4700
+shot solo.png
+turn K2 -2
+wait 1500
+tap PLAY
+tap LFO
+tap SEQ
+turn K4 0
+# harmonic minor
+tap LFO
+turn K3 -1
+turn K2 6
+expect scale 7
+wait 1500
+shot circle-harm.png
 tap LFO
 # the drums
 tap ENV
@@ -80,4 +110,6 @@ tap SAVE
 reboot
 wait 1500
 expect groove 6
-expect key 1
+expect key 3
+expect scale 7
+expect neck 0

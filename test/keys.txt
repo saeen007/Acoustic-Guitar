@@ -1,19 +1,17 @@
-# made by a script from the scales: every key, major and minor, plain and with sevenths
+# made by a script from the scales: every key note, every scale: its chords' kinds, the lit chord keys, and in NOTES the lit scale
 master 4096
 wait 1000
 tap HOME
 wait 500
 tap ARP
 tap LFO
-turn K2 -1
-wait 20
-expect key 0
-turn K3 -1
+# MAJOR
+expect scale 0
 tapkey 7
 expect handroot 0
+expect kind 0
 wait 20
 expect lit12 2773
-expect kind 0
 tapkey 9
 expect handroot 2
 expect kind 1
@@ -32,37 +30,411 @@ expect kind 1
 tapkey 6
 expect handroot 11
 expect kind 7
-turn K3 1
+tap SEL
+wait 20
+expect litall 95247061
+tap SEL
+turn K1 1
+tapkey 2
+expect handroot 7
+expect kind 0
+wait 20
+expect lit12 2774
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 1
 tapkey 7
 expect handroot 0
-expect kind 3
+expect kind 0
 tapkey 9
 expect handroot 2
-expect kind 4
+expect kind 0
 tapkey 11
 expect handroot 4
-expect kind 4
-tapkey 0
-expect handroot 5
-expect kind 3
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 7
+tap SEL
+wait 20
+expect litall 112028374
+tap SEL
+turn K1 1
+tapkey 9
+expect handroot 2
+expect kind 0
+wait 20
+expect lit12 2902
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 1
 tapkey 2
 expect handroot 7
-expect kind 2
+expect kind 0
 tapkey 4
 expect handroot 9
-expect kind 4
+expect kind 0
 tapkey 6
 expect handroot 11
+expect kind 1
+tapkey 8
+expect handroot 1
 expect kind 7
-turn K2 1
+tap SEL
 wait 20
-expect key 0
-turn K3 -1
+expect litall 112552790
+tap SEL
+turn K1 1
 tapkey 4
 expect handroot 9
+expect kind 0
+wait 20
+expect lit12 2906
+tapkey 6
+expect handroot 11
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 0
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 7
+tap SEL
+wait 20
+expect litall 45460314
+tap SEL
+turn K1 1
+tapkey 11
+expect handroot 4
+expect kind 0
+wait 20
+expect lit12 3418
+tapkey 1
+expect handroot 6
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 0
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 7
+tap SEL
+wait 20
+expect litall 47557978
+tap SEL
+turn K1 1
+tapkey 6
+expect handroot 11
+expect kind 0
+wait 20
+expect lit12 3434
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 0
+tapkey 3
+expect handroot 8
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 7
+tap SEL
+wait 20
+expect litall 47623530
+tap SEL
+turn K1 1
+tapkey 1
+expect handroot 6
+expect kind 0
+wait 20
+expect lit12 1387
+tapkey 3
+expect handroot 8
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 1
+tapkey 0
+expect handroot 5
+expect kind 7
+tap SEL
+wait 20
+expect litall 56014187
+tap SEL
+turn K1 1
+tapkey 8
+expect handroot 1
+expect kind 0
+wait 20
+expect lit12 1451
+tapkey 10
+expect handroot 3
+expect kind 1
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 0
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 7
+tap SEL
+wait 20
+expect litall 56276395
+tap SEL
+turn K1 1
+tapkey 3
+expect handroot 8
+expect kind 0
+wait 20
+expect lit12 1453
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 7
+tap SEL
+wait 20
+expect litall 89839021
+tap SEL
+turn K1 1
+tapkey 10
+expect handroot 3
+expect kind 0
+wait 20
+expect lit12 1709
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 7
+tap SEL
+wait 20
+expect litall 90887853
+tap SEL
+turn K1 1
+tapkey 5
+expect handroot 10
+expect kind 0
+wait 20
+expect lit12 1717
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 7
+tap SEL
+wait 20
+expect litall 90920629
+tap SEL
+turn K1 1
+tapkey 0
+expect handroot 5
+expect kind 0
+wait 20
+expect lit12 2741
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 7
+tap SEL
+wait 20
+expect litall 95115957
+tap SEL
+turn K1 1
+turn K2 1
+# MINOR
+expect scale 1
+tapkey 7
+expect handroot 0
+expect kind 1
+wait 20
+expect lit12 1709
+tapkey 9
+expect handroot 2
+expect kind 7
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 0
+tap SEL
+wait 20
+expect litall 90887853
+tap SEL
+turn K1 1
+tapkey 2
+expect handroot 7
+expect kind 1
+wait 20
+expect lit12 1717
+tapkey 4
+expect handroot 9
+expect kind 7
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 0
+tap SEL
+wait 20
+expect litall 90920629
+tap SEL
+turn K1 1
+tapkey 9
+expect handroot 2
+expect kind 1
+wait 20
+expect lit12 2741
+tapkey 11
+expect handroot 4
+expect kind 7
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 0
+tap SEL
+wait 20
+expect litall 95115957
+tap SEL
+turn K1 1
+tapkey 4
+expect handroot 9
+expect kind 1
 wait 20
 expect lit12 2773
-expect kind 1
 tapkey 6
 expect handroot 11
 expect kind 7
@@ -81,87 +453,355 @@ expect kind 0
 tapkey 2
 expect handroot 7
 expect kind 0
-turn K3 1
-tapkey 4
-expect handroot 9
-expect kind 4
-tapkey 6
-expect handroot 11
-expect kind 7
-tapkey 7
-expect handroot 0
-expect kind 3
-tapkey 9
-expect handroot 2
-expect kind 4
-tapkey 11
-expect handroot 4
-expect kind 4
-tapkey 0
-expect handroot 5
-expect kind 3
-tapkey 2
-expect handroot 7
-expect kind 2
-turn K1 1
-turn K2 -1
+tap SEL
 wait 20
-expect key 1
-turn K3 -1
-tapkey 2
-expect handroot 7
+expect litall 95247061
+tap SEL
+turn K1 1
+tapkey 11
+expect handroot 4
+expect kind 1
 wait 20
 expect lit12 2774
-expect kind 0
-tapkey 4
-expect handroot 9
-expect kind 1
-tapkey 6
-expect handroot 11
-expect kind 1
-tapkey 7
-expect handroot 0
-expect kind 0
-tapkey 9
-expect handroot 2
-expect kind 0
-tapkey 11
-expect handroot 4
-expect kind 1
 tapkey 1
 expect handroot 6
 expect kind 7
-turn K3 1
 tapkey 2
 expect handroot 7
-expect kind 3
+expect kind 0
 tapkey 4
 expect handroot 9
-expect kind 4
+expect kind 1
 tapkey 6
 expect handroot 11
-expect kind 4
+expect kind 1
 tapkey 7
 expect handroot 0
-expect kind 3
+expect kind 0
 tapkey 9
 expect handroot 2
-expect kind 2
+expect kind 0
+tap SEL
+wait 20
+expect litall 112028374
+tap SEL
+turn K1 1
+tapkey 6
+expect handroot 11
+expect kind 1
+wait 20
+expect lit12 2902
+tapkey 8
+expect handroot 1
+expect kind 7
+tapkey 9
+expect handroot 2
+expect kind 0
 tapkey 11
 expect handroot 4
-expect kind 4
+expect kind 1
 tapkey 1
 expect handroot 6
-expect kind 7
-turn K2 1
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 0
+tapkey 4
+expect handroot 9
+expect kind 0
+tap SEL
 wait 20
-expect key 1
-turn K3 -1
+expect litall 112552790
+tap SEL
+turn K1 1
+tapkey 1
+expect handroot 6
+expect kind 1
+wait 20
+expect lit12 2906
+tapkey 3
+expect handroot 8
+expect kind 7
+tapkey 4
+expect handroot 9
+expect kind 0
+tapkey 6
+expect handroot 11
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 0
 tapkey 11
 expect handroot 4
+expect kind 0
+tap SEL
+wait 20
+expect litall 45460314
+tap SEL
+turn K1 1
+tapkey 8
+expect handroot 1
+expect kind 1
+wait 20
+expect lit12 3418
+tapkey 10
+expect handroot 3
+expect kind 7
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 0
+tapkey 6
+expect handroot 11
+expect kind 0
+tap SEL
+wait 20
+expect litall 47557978
+tap SEL
+turn K1 1
+tapkey 3
+expect handroot 8
+expect kind 1
+wait 20
+expect lit12 3434
+tapkey 5
+expect handroot 10
+expect kind 7
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 0
+tap SEL
+wait 20
+expect litall 47623530
+tap SEL
+turn K1 1
+tapkey 10
+expect handroot 3
+expect kind 1
+wait 20
+expect lit12 1387
+tapkey 0
+expect handroot 5
+expect kind 7
+tapkey 1
+expect handroot 6
+expect kind 0
+tapkey 3
+expect handroot 8
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 0
+tap SEL
+wait 20
+expect litall 56014187
+tap SEL
+turn K1 1
+tapkey 5
+expect handroot 10
+expect kind 1
+wait 20
+expect lit12 1451
+tapkey 7
+expect handroot 0
+expect kind 7
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 1
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 0
+tapkey 3
+expect handroot 8
+expect kind 0
+tap SEL
+wait 20
+expect litall 56276395
+tap SEL
+turn K1 1
+tapkey 0
+expect handroot 5
+expect kind 1
+wait 20
+expect lit12 1453
+tapkey 2
+expect handroot 7
+expect kind 7
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 0
+tap SEL
+wait 20
+expect litall 89839021
+tap SEL
+turn K1 1
+turn K2 1
+# MINPENT
+expect scale 2
+tapkey 7
+expect handroot 0
+expect kind 1
+wait 20
+expect lit12 1709
+tapkey 9
+expect handroot 2
+expect kind 7
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 0
+tap SEL
+wait 20
+expect litall 88757413
+tap SEL
+turn K1 1
+tapkey 2
+expect handroot 7
+expect kind 1
+wait 20
+expect lit12 1717
+tapkey 4
+expect handroot 9
+expect kind 7
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 0
+tap SEL
+wait 20
+expect litall 86659749
+tap SEL
+turn K1 1
+tapkey 9
+expect handroot 2
+expect kind 1
+wait 20
+expect lit12 2741
+tapkey 11
+expect handroot 4
+expect kind 7
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 0
+tap SEL
+wait 20
+expect litall 86594197
+tap SEL
+turn K1 1
+tapkey 4
+expect handroot 9
+expect kind 1
+wait 20
+expect lit12 2773
+tapkey 6
+expect handroot 11
+expect kind 7
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 0
+tap SEL
+wait 20
+expect litall 78203540
+tap SEL
+turn K1 1
+tapkey 11
+expect handroot 4
+expect kind 1
 wait 20
 expect lit12 2774
-expect kind 1
 tapkey 1
 expect handroot 6
 expect kind 7
@@ -180,87 +820,355 @@ expect kind 0
 tapkey 9
 expect handroot 2
 expect kind 0
-turn K3 1
-tapkey 11
-expect handroot 4
-expect kind 4
-tapkey 1
-expect handroot 6
-expect kind 7
-tapkey 2
-expect handroot 7
-expect kind 3
-tapkey 4
-expect handroot 9
-expect kind 4
-tapkey 6
-expect handroot 11
-expect kind 4
-tapkey 7
-expect handroot 0
-expect kind 3
-tapkey 9
-expect handroot 2
-expect kind 2
-turn K1 1
-turn K2 -1
+tap SEL
 wait 20
-expect key 2
-turn K3 -1
-tapkey 9
-expect handroot 2
+expect litall 77941332
+tap SEL
+turn K1 1
+tapkey 6
+expect handroot 11
+expect kind 1
 wait 20
 expect lit12 2902
-expect kind 0
-tapkey 11
-expect handroot 4
-expect kind 1
-tapkey 1
-expect handroot 6
-expect kind 1
-tapkey 2
-expect handroot 7
-expect kind 0
-tapkey 4
-expect handroot 9
-expect kind 0
-tapkey 6
-expect handroot 11
-expect kind 1
 tapkey 8
 expect handroot 1
 expect kind 7
-turn K3 1
 tapkey 9
 expect handroot 2
-expect kind 3
+expect kind 0
 tapkey 11
 expect handroot 4
-expect kind 4
+expect kind 1
 tapkey 1
 expect handroot 6
-expect kind 4
+expect kind 1
 tapkey 2
 expect handroot 7
-expect kind 3
+expect kind 0
 tapkey 4
 expect handroot 9
-expect kind 2
+expect kind 0
+tap SEL
+wait 20
+expect litall 44378706
+tap SEL
+turn K1 1
+tapkey 1
+expect handroot 6
+expect kind 1
+wait 20
+expect lit12 2906
+tapkey 3
+expect handroot 8
+expect kind 7
+tapkey 4
+expect handroot 9
+expect kind 0
 tapkey 6
 expect handroot 11
-expect kind 4
+expect kind 1
 tapkey 8
 expect handroot 1
-expect kind 7
-turn K2 1
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 0
+tapkey 11
+expect handroot 4
+expect kind 0
+tap SEL
 wait 20
-expect key 2
-turn K3 -1
+expect litall 43329874
+tap SEL
+turn K1 1
+tapkey 8
+expect handroot 1
+expect kind 1
+wait 20
+expect lit12 3418
+tapkey 10
+expect handroot 3
+expect kind 7
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 0
 tapkey 6
 expect handroot 11
+expect kind 0
+tap SEL
+wait 20
+expect litall 43297098
+tap SEL
+turn K1 1
+tapkey 3
+expect handroot 8
+expect kind 1
+wait 20
+expect lit12 3434
+tapkey 5
+expect handroot 10
+expect kind 7
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 0
+tap SEL
+wait 20
+expect litall 39101770
+tap SEL
+turn K1 1
+tapkey 10
+expect handroot 3
+expect kind 1
+wait 20
+expect lit12 1387
+tapkey 0
+expect handroot 5
+expect kind 7
+tapkey 1
+expect handroot 6
+expect kind 0
+tapkey 3
+expect handroot 8
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 0
+tap SEL
+wait 20
+expect litall 38970666
+tap SEL
+turn K1 1
+tapkey 5
+expect handroot 10
+expect kind 1
+wait 20
+expect lit12 1451
+tapkey 7
+expect handroot 0
+expect kind 7
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 1
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 0
+tapkey 3
+expect handroot 8
+expect kind 0
+tap SEL
+wait 20
+expect litall 22189353
+tap SEL
+turn K1 1
+tapkey 0
+expect handroot 5
+expect kind 1
+wait 20
+expect lit12 1453
+tapkey 2
+expect handroot 7
+expect kind 7
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 0
+tap SEL
+wait 20
+expect litall 21664937
+tap SEL
+turn K1 1
+turn K2 1
+# BLUES
+expect scale 3
+tapkey 7
+expect handroot 0
+expect kind 1
+wait 20
+expect lit12 1709
+tapkey 9
+expect handroot 2
+expect kind 7
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 0
+tap SEL
+wait 20
+expect litall 122320039
+tap SEL
+turn K1 1
+tapkey 2
+expect handroot 7
+expect kind 1
+wait 20
+expect lit12 1717
+tapkey 4
+expect handroot 9
+expect kind 7
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 0
+tap SEL
+wait 20
+expect litall 87708581
+tap SEL
+turn K1 1
+tapkey 9
+expect handroot 2
+expect kind 1
+wait 20
+expect lit12 2741
+tapkey 11
+expect handroot 4
+expect kind 7
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 0
+tap SEL
+wait 20
+expect litall 86626973
+tap SEL
+turn K1 1
+tapkey 4
+expect handroot 9
+expect kind 1
+wait 20
+expect lit12 2773
+tapkey 6
+expect handroot 11
+expect kind 7
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 0
+tap SEL
+wait 20
+expect litall 82398868
+tap SEL
+turn K1 1
+tapkey 11
+expect handroot 4
+expect kind 1
+wait 20
+expect lit12 2774
+tapkey 1
+expect handroot 6
+expect kind 7
+tapkey 2
+expect handroot 7
+expect kind 0
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 0
+tap SEL
+wait 20
+expect litall 78072436
+tap SEL
+turn K1 1
+tapkey 6
+expect handroot 11
+expect kind 1
 wait 20
 expect lit12 2902
-expect kind 1
 tapkey 8
 expect handroot 1
 expect kind 7
@@ -279,93 +1187,271 @@ expect kind 0
 tapkey 4
 expect handroot 9
 expect kind 0
-turn K3 1
-tapkey 6
-expect handroot 11
-expect kind 4
-tapkey 8
-expect handroot 1
-expect kind 7
-tapkey 9
-expect handroot 2
-expect kind 3
-tapkey 11
-expect handroot 4
-expect kind 4
-tapkey 1
-expect handroot 6
-expect kind 4
-tapkey 2
-expect handroot 7
-expect kind 3
-tapkey 4
-expect handroot 9
-expect kind 2
-turn K1 1
-turn K2 -1
+tap SEL
 wait 20
-expect key 3
-turn K3 -1
-tapkey 4
-expect handroot 9
+expect litall 61160019
+tap SEL
+turn K1 1
+tapkey 1
+expect handroot 6
+expect kind 1
 wait 20
 expect lit12 2906
-expect kind 0
-tapkey 6
-expect handroot 11
-expect kind 1
-tapkey 8
-expect handroot 1
-expect kind 1
-tapkey 9
-expect handroot 2
-expect kind 0
-tapkey 11
-expect handroot 4
-expect kind 0
-tapkey 1
-expect handroot 6
-expect kind 1
 tapkey 3
 expect handroot 8
 expect kind 7
-turn K3 1
 tapkey 4
 expect handroot 9
-expect kind 3
+expect kind 0
 tapkey 6
 expect handroot 11
-expect kind 4
+expect kind 1
 tapkey 8
 expect handroot 1
-expect kind 4
+expect kind 1
 tapkey 9
 expect handroot 2
-expect kind 3
+expect kind 0
 tapkey 11
 expect handroot 4
-expect kind 2
+expect kind 0
+tap SEL
+wait 20
+expect litall 43854290
+tap SEL
+turn K1 1
+tapkey 8
+expect handroot 1
+expect kind 1
+wait 20
+expect lit12 3418
+tapkey 10
+expect handroot 3
+expect kind 7
+tapkey 11
+expect handroot 4
+expect kind 0
 tapkey 1
 expect handroot 6
-expect kind 4
+expect kind 1
 tapkey 3
 expect handroot 8
-expect kind 7
-turn K2 1
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 0
+tapkey 6
+expect handroot 11
+expect kind 0
+tap SEL
 wait 20
-expect key 3
-turn K3 -1
+expect litall 110422350
+tap SEL
+turn K1 1
+tapkey 3
+expect handroot 8
+expect kind 1
+wait 20
+expect lit12 3434
+tapkey 5
+expect handroot 10
+expect kind 7
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 0
 tapkey 1
 expect handroot 6
+expect kind 0
+tap SEL
+wait 20
+expect litall 41199434
+tap SEL
+turn K1 1
+tapkey 10
+expect handroot 3
+expect kind 1
+wait 20
+expect lit12 1387
+tapkey 0
+expect handroot 5
+expect kind 7
+tapkey 1
+expect handroot 6
+expect kind 0
+tapkey 3
+expect handroot 8
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 0
+tap SEL
+wait 20
+expect litall 39036218
+tap SEL
+turn K1 1
+tapkey 5
+expect handroot 10
+expect kind 1
+wait 20
+expect lit12 1451
+tapkey 7
+expect handroot 0
+expect kind 7
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 1
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 0
+tapkey 3
+expect handroot 8
+expect kind 0
+tap SEL
+wait 20
+expect litall 30580009
+tap SEL
+turn K1 1
+tapkey 0
+expect handroot 5
+expect kind 1
+wait 20
+expect lit12 1453
+tapkey 2
+expect handroot 7
+expect kind 7
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 0
+tap SEL
+wait 20
+expect litall 21927145
+tap SEL
+turn K1 1
+turn K2 1
+# MAJPENT
+expect scale 4
+tapkey 7
+expect handroot 0
+expect kind 0
+wait 20
+expect lit12 2773
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 0
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 7
+tap SEL
+wait 20
+expect litall 78203540
+tap SEL
+turn K1 1
+tapkey 2
+expect handroot 7
+expect kind 0
+wait 20
+expect lit12 2774
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 0
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 7
+tap SEL
+wait 20
+expect litall 77941332
+tap SEL
+turn K1 1
+tapkey 9
+expect handroot 2
+expect kind 0
+wait 20
+expect lit12 2902
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 0
+tapkey 4
+expect handroot 9
+expect kind 0
+tapkey 6
+expect handroot 11
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 7
+tap SEL
+wait 20
+expect litall 44378706
+tap SEL
+turn K1 1
+tapkey 4
+expect handroot 9
+expect kind 0
 wait 20
 expect lit12 2906
-expect kind 1
-tapkey 3
-expect handroot 8
-expect kind 7
-tapkey 4
-expect handroot 9
-expect kind 0
 tapkey 6
 expect handroot 11
 expect kind 1
@@ -378,38 +1464,22 @@ expect kind 0
 tapkey 11
 expect handroot 4
 expect kind 0
-turn K3 1
 tapkey 1
 expect handroot 6
-expect kind 4
+expect kind 1
 tapkey 3
 expect handroot 8
 expect kind 7
-tapkey 4
-expect handroot 9
-expect kind 3
-tapkey 6
-expect handroot 11
-expect kind 4
-tapkey 8
-expect handroot 1
-expect kind 4
-tapkey 9
-expect handroot 2
-expect kind 3
-tapkey 11
-expect handroot 4
-expect kind 2
-turn K1 1
-turn K2 -1
+tap SEL
 wait 20
-expect key 4
-turn K3 -1
+expect litall 43329874
+tap SEL
+turn K1 1
 tapkey 11
 expect handroot 4
+expect kind 0
 wait 20
 expect lit12 3418
-expect kind 0
 tapkey 1
 expect handroot 6
 expect kind 1
@@ -428,46 +1498,383 @@ expect kind 1
 tapkey 10
 expect handroot 3
 expect kind 7
-turn K3 1
+tap SEL
+wait 20
+expect litall 43297098
+tap SEL
+turn K1 1
+tapkey 6
+expect handroot 11
+expect kind 0
+wait 20
+expect lit12 3434
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 1
 tapkey 11
 expect handroot 4
-expect kind 3
+expect kind 0
 tapkey 1
 expect handroot 6
-expect kind 4
+expect kind 0
 tapkey 3
 expect handroot 8
-expect kind 4
-tapkey 4
-expect handroot 9
-expect kind 3
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 7
+tap SEL
+wait 20
+expect litall 39101770
+tap SEL
+turn K1 1
+tapkey 1
+expect handroot 6
+expect kind 0
+wait 20
+expect lit12 1387
+tapkey 3
+expect handroot 8
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 1
 tapkey 6
 expect handroot 11
-expect kind 2
+expect kind 0
 tapkey 8
 expect handroot 1
-expect kind 4
+expect kind 0
 tapkey 10
 expect handroot 3
+expect kind 1
+tapkey 0
+expect handroot 5
 expect kind 7
-turn K2 1
+tap SEL
 wait 20
-expect key 4
-turn K3 -1
+expect litall 38970666
+tap SEL
+turn K1 1
 tapkey 8
 expect handroot 1
+expect kind 0
+wait 20
+expect lit12 1451
+tapkey 10
+expect handroot 3
+expect kind 1
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 0
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 7
+tap SEL
+wait 20
+expect litall 22189353
+tap SEL
+turn K1 1
+tapkey 3
+expect handroot 8
+expect kind 0
+wait 20
+expect lit12 1453
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 7
+tap SEL
+wait 20
+expect litall 21664937
+tap SEL
+turn K1 1
+tapkey 10
+expect handroot 3
+expect kind 0
+wait 20
+expect lit12 1709
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 7
+tap SEL
+wait 20
+expect litall 88757413
+tap SEL
+turn K1 1
+tapkey 5
+expect handroot 10
+expect kind 0
+wait 20
+expect lit12 1717
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 7
+tap SEL
+wait 20
+expect litall 86659749
+tap SEL
+turn K1 1
+tapkey 0
+expect handroot 5
+expect kind 0
+wait 20
+expect lit12 2741
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 7
+tap SEL
+wait 20
+expect litall 86594197
+tap SEL
+turn K1 1
+turn K2 1
+# DORIAN
+expect scale 5
+tapkey 7
+expect handroot 0
+expect kind 1
+wait 20
+expect lit12 1717
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 7
+tapkey 5
+expect handroot 10
+expect kind 0
+tap SEL
+wait 20
+expect litall 90920629
+tap SEL
+turn K1 1
+tapkey 2
+expect handroot 7
+expect kind 1
+wait 20
+expect lit12 2741
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 7
+tapkey 0
+expect handroot 5
+expect kind 0
+tap SEL
+wait 20
+expect litall 95115957
+tap SEL
+turn K1 1
+tapkey 9
+expect handroot 2
+expect kind 1
+wait 20
+expect lit12 2773
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 0
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 7
+tapkey 7
+expect handroot 0
+expect kind 0
+tap SEL
+wait 20
+expect litall 95247061
+tap SEL
+turn K1 1
+tapkey 4
+expect handroot 9
+expect kind 1
+wait 20
+expect lit12 2774
+tapkey 6
+expect handroot 11
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 0
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 7
+tapkey 2
+expect handroot 7
+expect kind 0
+tap SEL
+wait 20
+expect litall 112028374
+tap SEL
+turn K1 1
+tapkey 11
+expect handroot 4
+expect kind 1
+wait 20
+expect lit12 2902
+tapkey 1
+expect handroot 6
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 0
+tapkey 4
+expect handroot 9
+expect kind 0
+tapkey 6
+expect handroot 11
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 7
+tapkey 9
+expect handroot 2
+expect kind 0
+tap SEL
+wait 20
+expect litall 112552790
+tap SEL
+turn K1 1
+tapkey 6
+expect handroot 11
+expect kind 1
+wait 20
+expect lit12 2906
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 0
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 7
+tapkey 4
+expect handroot 9
+expect kind 0
+tap SEL
+wait 20
+expect litall 45460314
+tap SEL
+turn K1 1
+tapkey 1
+expect handroot 6
+expect kind 1
 wait 20
 expect lit12 3418
-expect kind 1
-tapkey 10
-expect handroot 3
-expect kind 7
-tapkey 11
-expect handroot 4
-expect kind 0
-tapkey 1
-expect handroot 6
-expect kind 1
 tapkey 3
 expect handroot 8
 expect kind 1
@@ -477,41 +1884,25 @@ expect kind 0
 tapkey 6
 expect handroot 11
 expect kind 0
-turn K3 1
 tapkey 8
 expect handroot 1
-expect kind 4
+expect kind 1
 tapkey 10
 expect handroot 3
 expect kind 7
 tapkey 11
 expect handroot 4
-expect kind 3
-tapkey 1
-expect handroot 6
-expect kind 4
-tapkey 3
-expect handroot 8
-expect kind 4
-tapkey 4
-expect handroot 9
-expect kind 3
-tapkey 6
-expect handroot 11
-expect kind 2
-turn K1 1
-turn K2 -1
+expect kind 0
+tap SEL
 wait 20
-expect key 5
-turn K3 -1
-tapkey 6
-expect handroot 11
+expect litall 47557978
+tap SEL
+turn K1 1
+tapkey 8
+expect handroot 1
+expect kind 1
 wait 20
 expect lit12 3434
-expect kind 0
-tapkey 8
-expect handroot 1
-expect kind 1
 tapkey 10
 expect handroot 3
 expect kind 1
@@ -527,135 +1918,921 @@ expect kind 1
 tapkey 5
 expect handroot 10
 expect kind 7
-turn K3 1
 tapkey 6
 expect handroot 11
-expect kind 3
-tapkey 8
-expect handroot 1
-expect kind 4
-tapkey 10
-expect handroot 3
-expect kind 4
-tapkey 11
-expect handroot 4
-expect kind 3
-tapkey 1
-expect handroot 6
-expect kind 2
+expect kind 0
+tap SEL
+wait 20
+expect litall 47623530
+tap SEL
+turn K1 1
 tapkey 3
 expect handroot 8
-expect kind 4
+expect kind 1
+wait 20
+expect lit12 1387
 tapkey 5
 expect handroot 10
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 1
+tapkey 0
+expect handroot 5
 expect kind 7
-turn K2 1
+tapkey 1
+expect handroot 6
+expect kind 0
+tap SEL
 wait 20
-expect key 5
-turn K3 -1
+expect litall 56014187
+tap SEL
+turn K1 1
+tapkey 10
+expect handroot 3
+expect kind 1
+wait 20
+expect lit12 1451
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 0
 tapkey 3
 expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 7
+tapkey 8
+expect handroot 1
+expect kind 0
+tap SEL
+wait 20
+expect litall 56276395
+tap SEL
+turn K1 1
+tapkey 5
+expect handroot 10
+expect kind 1
+wait 20
+expect lit12 1453
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 7
+tapkey 3
+expect handroot 8
+expect kind 0
+tap SEL
+wait 20
+expect litall 89839021
+tap SEL
+turn K1 1
+tapkey 0
+expect handroot 5
+expect kind 1
+wait 20
+expect lit12 1709
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 7
+tapkey 10
+expect handroot 3
+expect kind 0
+tap SEL
+wait 20
+expect litall 90887853
+tap SEL
+turn K1 1
+turn K2 1
+# MIXO
+expect scale 6
+tapkey 7
+expect handroot 0
+expect kind 0
+wait 20
+expect lit12 2741
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 7
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 0
+tap SEL
+wait 20
+expect litall 95115957
+tap SEL
+turn K1 1
+tapkey 2
+expect handroot 7
+expect kind 0
+wait 20
+expect lit12 2773
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 7
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 0
+expect handroot 5
+expect kind 0
+tap SEL
+wait 20
+expect litall 95247061
+tap SEL
+turn K1 1
+tapkey 9
+expect handroot 2
+expect kind 0
+wait 20
+expect lit12 2774
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 7
+tapkey 2
+expect handroot 7
+expect kind 0
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 0
+tap SEL
+wait 20
+expect litall 112028374
+tap SEL
+turn K1 1
+tapkey 4
+expect handroot 9
+expect kind 0
+wait 20
+expect lit12 2902
+tapkey 6
+expect handroot 11
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 7
+tapkey 9
+expect handroot 2
+expect kind 0
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 0
+tap SEL
+wait 20
+expect litall 112552790
+tap SEL
+turn K1 1
+tapkey 11
+expect handroot 4
+expect kind 0
+wait 20
+expect lit12 2906
+tapkey 1
+expect handroot 6
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 7
+tapkey 4
+expect handroot 9
+expect kind 0
+tapkey 6
+expect handroot 11
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 0
+tap SEL
+wait 20
+expect litall 45460314
+tap SEL
+turn K1 1
+tapkey 6
+expect handroot 11
+expect kind 0
+wait 20
+expect lit12 3418
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 7
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 0
+tap SEL
+wait 20
+expect litall 47557978
+tap SEL
+turn K1 1
+tapkey 1
+expect handroot 6
+expect kind 0
 wait 20
 expect lit12 3434
-expect kind 1
-tapkey 5
-expect handroot 10
-expect kind 7
-tapkey 6
-expect handroot 11
-expect kind 0
-tapkey 8
-expect handroot 1
-expect kind 1
-tapkey 10
-expect handroot 3
-expect kind 1
-tapkey 11
-expect handroot 4
-expect kind 0
-tapkey 1
-expect handroot 6
-expect kind 0
-turn K3 1
 tapkey 3
 expect handroot 8
-expect kind 4
+expect kind 1
 tapkey 5
 expect handroot 10
 expect kind 7
 tapkey 6
 expect handroot 11
-expect kind 3
+expect kind 0
 tapkey 8
 expect handroot 1
-expect kind 4
+expect kind 1
 tapkey 10
 expect handroot 3
-expect kind 4
+expect kind 1
 tapkey 11
 expect handroot 4
-expect kind 3
-tapkey 1
-expect handroot 6
-expect kind 2
-turn K1 1
-turn K2 -1
+expect kind 0
+tap SEL
 wait 20
-expect key 6
-turn K3 -1
-tapkey 1
-expect handroot 6
+expect litall 47623530
+tap SEL
+turn K1 1
+tapkey 8
+expect handroot 1
+expect kind 0
 wait 20
 expect lit12 1387
-expect kind 0
-tapkey 3
-expect handroot 8
-expect kind 1
-tapkey 5
-expect handroot 10
-expect kind 1
-tapkey 6
-expect handroot 11
-expect kind 0
-tapkey 8
-expect handroot 1
-expect kind 0
 tapkey 10
 expect handroot 3
 expect kind 1
 tapkey 0
 expect handroot 5
 expect kind 7
-turn K3 1
 tapkey 1
 expect handroot 6
-expect kind 3
+expect kind 0
 tapkey 3
 expect handroot 8
-expect kind 4
+expect kind 1
 tapkey 5
 expect handroot 10
-expect kind 4
+expect kind 1
 tapkey 6
 expect handroot 11
-expect kind 3
+expect kind 0
+tap SEL
+wait 20
+expect litall 56014187
+tap SEL
+turn K1 1
+tapkey 3
+expect handroot 8
+expect kind 0
+wait 20
+expect lit12 1451
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 7
 tapkey 8
 expect handroot 1
-expect kind 2
+expect kind 0
 tapkey 10
 expect handroot 3
-expect kind 4
+expect kind 1
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 0
+tap SEL
+wait 20
+expect litall 56276395
+tap SEL
+turn K1 1
+tapkey 10
+expect handroot 3
+expect kind 0
+wait 20
+expect lit12 1453
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 7
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 0
+tap SEL
+wait 20
+expect litall 89839021
+tap SEL
+turn K1 1
+tapkey 5
+expect handroot 10
+expect kind 0
+wait 20
+expect lit12 1709
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 7
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 0
+tap SEL
+wait 20
+expect litall 90887853
+tap SEL
+turn K1 1
+tapkey 0
+expect handroot 5
+expect kind 0
+wait 20
+expect lit12 1717
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 7
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 0
+tap SEL
+wait 20
+expect litall 90920629
+tap SEL
+turn K1 1
+turn K2 1
+# HARM
+expect scale 7
+tapkey 7
+expect handroot 0
+expect kind 1
+wait 20
+expect lit12 717
+tapkey 9
+expect handroot 2
+expect kind 7
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 0
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 6
+expect handroot 11
+expect kind 7
+tap SEL
+wait 20
+expect litall 91018957
+tap SEL
+turn K1 1
+tapkey 2
+expect handroot 7
+expect kind 1
+wait 20
+expect lit12 1686
+tapkey 4
+expect handroot 9
+expect kind 7
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 7
+tap SEL
+wait 20
+expect litall 107701942
+tap SEL
+turn K1 1
+tapkey 9
+expect handroot 2
+expect kind 1
+wait 20
+expect lit12 2868
+tapkey 11
+expect handroot 4
+expect kind 7
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 7
+tap SEL
+wait 20
+expect litall 95640373
+tap SEL
+turn K1 1
+tapkey 4
+expect handroot 9
+expect kind 1
+wait 20
+expect lit12 2649
+tapkey 6
+expect handroot 11
+expect kind 7
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 3
+expect handroot 8
+expect kind 7
+tap SEL
+wait 20
+expect litall 28154585
+tap SEL
+turn K1 1
+tapkey 11
+expect handroot 4
+expect kind 1
+wait 20
+expect lit12 3282
+tapkey 1
+expect handroot 6
+expect kind 7
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 7
+tap SEL
+wait 20
+expect litall 114126038
+tap SEL
+turn K1 1
+tapkey 6
+expect handroot 11
+expect kind 1
+wait 20
+expect lit12 2406
+tapkey 8
+expect handroot 1
+expect kind 7
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 7
+tap SEL
+wait 20
+expect litall 112618342
+tap SEL
+turn K1 1
+tapkey 1
+expect handroot 6
+expect kind 1
+wait 20
+expect lit12 843
+tapkey 3
+expect handroot 8
+expect kind 7
+tapkey 6
+expect handroot 11
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 0
 tapkey 0
 expect handroot 5
 expect kind 7
-turn K2 1
+tap SEL
 wait 20
-expect key 6
-turn K3 -1
+expect litall 53850971
+tap SEL
+turn K1 1
+tapkey 8
+expect handroot 1
+expect kind 1
+wait 20
+expect lit12 1434
 tapkey 10
 expect handroot 3
+expect kind 7
+tapkey 1
+expect handroot 6
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 4
+expect handroot 9
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 7
+tap SEL
+wait 20
+expect litall 47820186
+tap SEL
+turn K1 1
+tapkey 3
+expect handroot 8
+expect kind 1
+wait 20
+expect lit12 3372
+tapkey 5
+expect handroot 10
+expect kind 7
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 7
+tap SEL
+wait 20
+expect litall 81186156
+tap SEL
+turn K1 1
+tapkey 10
+expect handroot 3
+expect kind 1
+wait 20
+expect lit12 1641
+tapkey 0
+expect handroot 5
+expect kind 7
+tapkey 3
+expect handroot 8
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 7
+tap SEL
+wait 20
+expect litall 57063019
+tap SEL
+turn K1 1
+tapkey 5
+expect handroot 10
+expect kind 1
+wait 20
+expect lit12 1203
+tapkey 7
+expect handroot 0
+expect kind 7
+tapkey 10
+expect handroot 3
+expect kind 1
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 0
+tapkey 4
+expect handroot 9
+expect kind 7
+tap SEL
+wait 20
+expect litall 56309171
+tap SEL
+turn K1 1
+tapkey 0
+expect handroot 5
+expect kind 1
+wait 20
+expect lit12 2469
+tapkey 2
+expect handroot 7
+expect kind 7
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 11
+expect handroot 4
+expect kind 7
+tap SEL
+wait 20
+expect litall 94034349
+tap SEL
+turn K1 1
+turn K2 1
+# LYD
+expect scale 8
+tapkey 7
+expect handroot 0
+expect kind 0
+wait 20
+expect lit12 2774
+tapkey 9
+expect handroot 2
+expect kind 0
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 7
+tapkey 2
+expect handroot 7
+expect kind 0
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 1
+tap SEL
+wait 20
+expect litall 112028374
+tap SEL
+turn K1 1
+tapkey 2
+expect handroot 7
+expect kind 0
+wait 20
+expect lit12 2902
+tapkey 4
+expect handroot 9
+expect kind 0
+tapkey 6
+expect handroot 11
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 7
+tapkey 9
+expect handroot 2
+expect kind 0
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 1
+tap SEL
+wait 20
+expect litall 112552790
+tap SEL
+turn K1 1
+tapkey 9
+expect handroot 2
+expect kind 0
+wait 20
+expect lit12 2906
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 7
+tapkey 4
+expect handroot 9
+expect kind 0
+tapkey 6
+expect handroot 11
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 1
+tap SEL
+wait 20
+expect litall 45460314
+tap SEL
+turn K1 1
+tapkey 4
+expect handroot 9
+expect kind 0
+wait 20
+expect lit12 3418
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 7
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 1
+tap SEL
+wait 20
+expect litall 47557978
+tap SEL
+turn K1 1
+tapkey 11
+expect handroot 4
+expect kind 0
+wait 20
+expect lit12 3434
+tapkey 1
+expect handroot 6
+expect kind 0
+tapkey 3
+expect handroot 8
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 7
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 1
+tap SEL
+wait 20
+expect litall 47623530
+tap SEL
+turn K1 1
+tapkey 6
+expect handroot 11
+expect kind 0
 wait 20
 expect lit12 1387
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 10
+expect handroot 3
 expect kind 1
 tapkey 0
 expect handroot 5
@@ -669,50 +2846,495 @@ expect kind 1
 tapkey 5
 expect handroot 10
 expect kind 1
+tap SEL
+wait 20
+expect litall 56014187
+tap SEL
+turn K1 1
+tapkey 1
+expect handroot 6
+expect kind 0
+wait 20
+expect lit12 1451
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 7
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 1
+tapkey 0
+expect handroot 5
+expect kind 1
+tap SEL
+wait 20
+expect litall 56276395
+tap SEL
+turn K1 1
+tapkey 8
+expect handroot 1
+expect kind 0
+wait 20
+expect lit12 1453
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 7
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 1
+tapkey 7
+expect handroot 0
+expect kind 1
+tap SEL
+wait 20
+expect litall 89839021
+tap SEL
+turn K1 1
+tapkey 3
+expect handroot 8
+expect kind 0
+wait 20
+expect lit12 1709
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 7
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 1
+tap SEL
+wait 20
+expect litall 90887853
+tap SEL
+turn K1 1
+tapkey 10
+expect handroot 3
+expect kind 0
+wait 20
+expect lit12 1717
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 7
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 1
+tap SEL
+wait 20
+expect litall 90920629
+tap SEL
+turn K1 1
+tapkey 5
+expect handroot 10
+expect kind 0
+wait 20
+expect lit12 2741
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 7
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 1
+tap SEL
+wait 20
+expect litall 95115957
+tap SEL
+turn K1 1
+tapkey 0
+expect handroot 5
+expect kind 0
+wait 20
+expect lit12 2773
+tapkey 2
+expect handroot 7
+expect kind 0
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 7
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 1
+tap SEL
+wait 20
+expect litall 95247061
+tap SEL
+turn K1 1
+turn K2 1
+# PHR
+expect scale 9
+tapkey 7
+expect handroot 0
+expect kind 1
+wait 20
+expect lit12 1453
+tapkey 8
+expect handroot 1
+expect kind 0
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 1
+tapkey 2
+expect handroot 7
+expect kind 7
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 1
+tap SEL
+wait 20
+expect litall 89839021
+tap SEL
+turn K1 1
+tapkey 2
+expect handroot 7
+expect kind 1
+wait 20
+expect lit12 1709
+tapkey 3
+expect handroot 8
+expect kind 0
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 1
+tapkey 9
+expect handroot 2
+expect kind 7
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 1
+tap SEL
+wait 20
+expect litall 90887853
+tap SEL
+turn K1 1
+tapkey 9
+expect handroot 2
+expect kind 1
+wait 20
+expect lit12 1717
+tapkey 10
+expect handroot 3
+expect kind 0
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 1
+tapkey 4
+expect handroot 9
+expect kind 7
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 1
+tap SEL
+wait 20
+expect litall 90920629
+tap SEL
+turn K1 1
+tapkey 4
+expect handroot 9
+expect kind 1
+wait 20
+expect lit12 2741
+tapkey 5
+expect handroot 10
+expect kind 0
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 1
+tapkey 11
+expect handroot 4
+expect kind 7
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 1
+tap SEL
+wait 20
+expect litall 95115957
+tap SEL
+turn K1 1
+tapkey 11
+expect handroot 4
+expect kind 1
+wait 20
+expect lit12 2773
+tapkey 0
+expect handroot 5
+expect kind 0
+tapkey 2
+expect handroot 7
+expect kind 0
+tapkey 4
+expect handroot 9
+expect kind 1
+tapkey 6
+expect handroot 11
+expect kind 7
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 1
+tap SEL
+wait 20
+expect litall 95247061
+tap SEL
+turn K1 1
+tapkey 6
+expect handroot 11
+expect kind 1
+wait 20
+expect lit12 2774
+tapkey 7
+expect handroot 0
+expect kind 0
+tapkey 9
+expect handroot 2
+expect kind 0
+tapkey 11
+expect handroot 4
+expect kind 1
+tapkey 1
+expect handroot 6
+expect kind 7
+tapkey 2
+expect handroot 7
+expect kind 0
+tapkey 4
+expect handroot 9
+expect kind 1
+tap SEL
+wait 20
+expect litall 112028374
+tap SEL
+turn K1 1
+tapkey 1
+expect handroot 6
+expect kind 1
+wait 20
+expect lit12 2902
+tapkey 2
+expect handroot 7
+expect kind 0
+tapkey 4
+expect handroot 9
+expect kind 0
+tapkey 6
+expect handroot 11
+expect kind 1
+tapkey 8
+expect handroot 1
+expect kind 7
+tapkey 9
+expect handroot 2
+expect kind 0
+tapkey 11
+expect handroot 4
+expect kind 1
+tap SEL
+wait 20
+expect litall 112552790
+tap SEL
+turn K1 1
+tapkey 8
+expect handroot 1
+expect kind 1
+wait 20
+expect lit12 2906
+tapkey 9
+expect handroot 2
+expect kind 0
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 1
+tapkey 3
+expect handroot 8
+expect kind 7
+tapkey 4
+expect handroot 9
+expect kind 0
+tapkey 6
+expect handroot 11
+expect kind 1
+tap SEL
+wait 20
+expect litall 45460314
+tap SEL
+turn K1 1
+tapkey 3
+expect handroot 8
+expect kind 1
+wait 20
+expect lit12 3418
+tapkey 4
+expect handroot 9
+expect kind 0
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 1
+tapkey 10
+expect handroot 3
+expect kind 7
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 1
+tap SEL
+wait 20
+expect litall 47557978
+tap SEL
+turn K1 1
+tapkey 10
+expect handroot 3
+expect kind 1
+wait 20
+expect lit12 3434
+tapkey 11
+expect handroot 4
+expect kind 0
+tapkey 1
+expect handroot 6
+expect kind 0
+tapkey 3
+expect handroot 8
+expect kind 1
+tapkey 5
+expect handroot 10
+expect kind 7
+tapkey 6
+expect handroot 11
+expect kind 0
+tapkey 8
+expect handroot 1
+expect kind 1
+tap SEL
+wait 20
+expect litall 47623530
+tap SEL
+turn K1 1
+tapkey 5
+expect handroot 10
+expect kind 1
+wait 20
+expect lit12 1387
 tapkey 6
 expect handroot 11
 expect kind 0
 tapkey 8
 expect handroot 1
 expect kind 0
-turn K3 1
 tapkey 10
 expect handroot 3
-expect kind 4
+expect kind 1
 tapkey 0
 expect handroot 5
 expect kind 7
 tapkey 1
 expect handroot 6
-expect kind 3
+expect kind 0
 tapkey 3
 expect handroot 8
-expect kind 4
-tapkey 5
-expect handroot 10
-expect kind 4
-tapkey 6
-expect handroot 11
-expect kind 3
-tapkey 8
-expect handroot 1
-expect kind 2
-turn K1 1
-turn K2 -1
+expect kind 1
+tap SEL
 wait 20
-expect key 7
-turn K3 -1
-tapkey 8
-expect handroot 1
+expect litall 56014187
+tap SEL
+turn K1 1
+tapkey 0
+expect handroot 5
+expect kind 1
 wait 20
 expect lit12 1451
-expect kind 0
-tapkey 10
-expect handroot 3
-expect kind 1
-tapkey 0
-expect handroot 5
-expect kind 1
 tapkey 1
 expect handroot 6
 expect kind 0
@@ -725,472 +3347,15 @@ expect kind 1
 tapkey 7
 expect handroot 0
 expect kind 7
-turn K3 1
 tapkey 8
 expect handroot 1
-expect kind 3
+expect kind 0
 tapkey 10
 expect handroot 3
-expect kind 4
-tapkey 0
-expect handroot 5
-expect kind 4
-tapkey 1
-expect handroot 6
-expect kind 3
-tapkey 3
-expect handroot 8
-expect kind 2
-tapkey 5
-expect handroot 10
-expect kind 4
-tapkey 7
-expect handroot 0
-expect kind 7
-turn K2 1
+expect kind 1
+tap SEL
 wait 20
-expect key 7
-turn K3 -1
-tapkey 5
-expect handroot 10
-wait 20
-expect lit12 1451
-expect kind 1
-tapkey 7
-expect handroot 0
-expect kind 7
-tapkey 8
-expect handroot 1
-expect kind 0
-tapkey 10
-expect handroot 3
-expect kind 1
-tapkey 0
-expect handroot 5
-expect kind 1
-tapkey 1
-expect handroot 6
-expect kind 0
-tapkey 3
-expect handroot 8
-expect kind 0
-turn K3 1
-tapkey 5
-expect handroot 10
-expect kind 4
-tapkey 7
-expect handroot 0
-expect kind 7
-tapkey 8
-expect handroot 1
-expect kind 3
-tapkey 10
-expect handroot 3
-expect kind 4
-tapkey 0
-expect handroot 5
-expect kind 4
-tapkey 1
-expect handroot 6
-expect kind 3
-tapkey 3
-expect handroot 8
-expect kind 2
+expect litall 56276395
+tap SEL
 turn K1 1
-turn K2 -1
-wait 20
-expect key 8
-turn K3 -1
-tapkey 3
-expect handroot 8
-wait 20
-expect lit12 1453
-expect kind 0
-tapkey 5
-expect handroot 10
-expect kind 1
-tapkey 7
-expect handroot 0
-expect kind 1
-tapkey 8
-expect handroot 1
-expect kind 0
-tapkey 10
-expect handroot 3
-expect kind 0
-tapkey 0
-expect handroot 5
-expect kind 1
-tapkey 2
-expect handroot 7
-expect kind 7
-turn K3 1
-tapkey 3
-expect handroot 8
-expect kind 3
-tapkey 5
-expect handroot 10
-expect kind 4
-tapkey 7
-expect handroot 0
-expect kind 4
-tapkey 8
-expect handroot 1
-expect kind 3
-tapkey 10
-expect handroot 3
-expect kind 2
-tapkey 0
-expect handroot 5
-expect kind 4
-tapkey 2
-expect handroot 7
-expect kind 7
 turn K2 1
-wait 20
-expect key 8
-turn K3 -1
-tapkey 0
-expect handroot 5
-wait 20
-expect lit12 1453
-expect kind 1
-tapkey 2
-expect handroot 7
-expect kind 7
-tapkey 3
-expect handroot 8
-expect kind 0
-tapkey 5
-expect handroot 10
-expect kind 1
-tapkey 7
-expect handroot 0
-expect kind 1
-tapkey 8
-expect handroot 1
-expect kind 0
-tapkey 10
-expect handroot 3
-expect kind 0
-turn K3 1
-tapkey 0
-expect handroot 5
-expect kind 4
-tapkey 2
-expect handroot 7
-expect kind 7
-tapkey 3
-expect handroot 8
-expect kind 3
-tapkey 5
-expect handroot 10
-expect kind 4
-tapkey 7
-expect handroot 0
-expect kind 4
-tapkey 8
-expect handroot 1
-expect kind 3
-tapkey 10
-expect handroot 3
-expect kind 2
-turn K1 1
-turn K2 -1
-wait 20
-expect key 9
-turn K3 -1
-tapkey 10
-expect handroot 3
-wait 20
-expect lit12 1709
-expect kind 0
-tapkey 0
-expect handroot 5
-expect kind 1
-tapkey 2
-expect handroot 7
-expect kind 1
-tapkey 3
-expect handroot 8
-expect kind 0
-tapkey 5
-expect handroot 10
-expect kind 0
-tapkey 7
-expect handroot 0
-expect kind 1
-tapkey 9
-expect handroot 2
-expect kind 7
-turn K3 1
-tapkey 10
-expect handroot 3
-expect kind 3
-tapkey 0
-expect handroot 5
-expect kind 4
-tapkey 2
-expect handroot 7
-expect kind 4
-tapkey 3
-expect handroot 8
-expect kind 3
-tapkey 5
-expect handroot 10
-expect kind 2
-tapkey 7
-expect handroot 0
-expect kind 4
-tapkey 9
-expect handroot 2
-expect kind 7
-turn K2 1
-wait 20
-expect key 9
-turn K3 -1
-tapkey 7
-expect handroot 0
-wait 20
-expect lit12 1709
-expect kind 1
-tapkey 9
-expect handroot 2
-expect kind 7
-tapkey 10
-expect handroot 3
-expect kind 0
-tapkey 0
-expect handroot 5
-expect kind 1
-tapkey 2
-expect handroot 7
-expect kind 1
-tapkey 3
-expect handroot 8
-expect kind 0
-tapkey 5
-expect handroot 10
-expect kind 0
-turn K3 1
-tapkey 7
-expect handroot 0
-expect kind 4
-tapkey 9
-expect handroot 2
-expect kind 7
-tapkey 10
-expect handroot 3
-expect kind 3
-tapkey 0
-expect handroot 5
-expect kind 4
-tapkey 2
-expect handroot 7
-expect kind 4
-tapkey 3
-expect handroot 8
-expect kind 3
-tapkey 5
-expect handroot 10
-expect kind 2
-turn K1 1
-turn K2 -1
-wait 20
-expect key 10
-turn K3 -1
-tapkey 5
-expect handroot 10
-wait 20
-expect lit12 1717
-expect kind 0
-tapkey 7
-expect handroot 0
-expect kind 1
-tapkey 9
-expect handroot 2
-expect kind 1
-tapkey 10
-expect handroot 3
-expect kind 0
-tapkey 0
-expect handroot 5
-expect kind 0
-tapkey 2
-expect handroot 7
-expect kind 1
-tapkey 4
-expect handroot 9
-expect kind 7
-turn K3 1
-tapkey 5
-expect handroot 10
-expect kind 3
-tapkey 7
-expect handroot 0
-expect kind 4
-tapkey 9
-expect handroot 2
-expect kind 4
-tapkey 10
-expect handroot 3
-expect kind 3
-tapkey 0
-expect handroot 5
-expect kind 2
-tapkey 2
-expect handroot 7
-expect kind 4
-tapkey 4
-expect handroot 9
-expect kind 7
-turn K2 1
-wait 20
-expect key 10
-turn K3 -1
-tapkey 2
-expect handroot 7
-wait 20
-expect lit12 1717
-expect kind 1
-tapkey 4
-expect handroot 9
-expect kind 7
-tapkey 5
-expect handroot 10
-expect kind 0
-tapkey 7
-expect handroot 0
-expect kind 1
-tapkey 9
-expect handroot 2
-expect kind 1
-tapkey 10
-expect handroot 3
-expect kind 0
-tapkey 0
-expect handroot 5
-expect kind 0
-turn K3 1
-tapkey 2
-expect handroot 7
-expect kind 4
-tapkey 4
-expect handroot 9
-expect kind 7
-tapkey 5
-expect handroot 10
-expect kind 3
-tapkey 7
-expect handroot 0
-expect kind 4
-tapkey 9
-expect handroot 2
-expect kind 4
-tapkey 10
-expect handroot 3
-expect kind 3
-tapkey 0
-expect handroot 5
-expect kind 2
-turn K1 1
-turn K2 -1
-wait 20
-expect key 11
-turn K3 -1
-tapkey 0
-expect handroot 5
-wait 20
-expect lit12 2741
-expect kind 0
-tapkey 2
-expect handroot 7
-expect kind 1
-tapkey 4
-expect handroot 9
-expect kind 1
-tapkey 5
-expect handroot 10
-expect kind 0
-tapkey 7
-expect handroot 0
-expect kind 0
-tapkey 9
-expect handroot 2
-expect kind 1
-tapkey 11
-expect handroot 4
-expect kind 7
-turn K3 1
-tapkey 0
-expect handroot 5
-expect kind 3
-tapkey 2
-expect handroot 7
-expect kind 4
-tapkey 4
-expect handroot 9
-expect kind 4
-tapkey 5
-expect handroot 10
-expect kind 3
-tapkey 7
-expect handroot 0
-expect kind 2
-tapkey 9
-expect handroot 2
-expect kind 4
-tapkey 11
-expect handroot 4
-expect kind 7
-turn K2 1
-wait 20
-expect key 11
-turn K3 -1
-tapkey 9
-expect handroot 2
-wait 20
-expect lit12 2741
-expect kind 1
-tapkey 11
-expect handroot 4
-expect kind 7
-tapkey 0
-expect handroot 5
-expect kind 0
-tapkey 2
-expect handroot 7
-expect kind 1
-tapkey 4
-expect handroot 9
-expect kind 1
-tapkey 5
-expect handroot 10
-expect kind 0
-tapkey 7
-expect handroot 0
-expect kind 0
-turn K3 1
-tapkey 9
-expect handroot 2
-expect kind 4
-tapkey 11
-expect handroot 4
-expect kind 7
-tapkey 0
-expect handroot 5
-expect kind 3
-tapkey 2
-expect handroot 7
-expect kind 4
-tapkey 4
-expect handroot 9
-expect kind 4
-tapkey 5
-expect handroot 10
-expect kind 3
-tapkey 7
-expect handroot 0
-expect kind 2
-turn K1 1
-expect key 0

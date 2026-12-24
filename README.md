@@ -64,23 +64,28 @@ WALTZ pattern a bar is three beats. List 1 starts as Am, F, G. SEQ again goes ba
 All 27 keys play single notes, each on the string a guitarist would likely use, six at once. Press harder into a held
 key (F3 to C5) for vibrato. OCT- / OCT+ change the octave. ARP lets notes ring after you let go.
 
-## Which chords go together (press LFO, in any mode)
+## Keys and scales (press LFO, in any mode)
 
-![The circle](docs/img/circle.png)
+![The circle](docs/img/circle.png) ![A scale on the neck](docs/img/solo.png)
 
-Pick a key and the circle shows its seven chords, numbered 1 to 7, with their types: majors outside, minors inside, the
-diminished one in the middle. The chord in hand is white. Their keys light up on the keyboard and each gives the right
-type by itself, so any lit key sounds right. It works in the chord list too: every chord you add comes with its type.
-In NOTES the key's scale lights up instead.
+Pick a key note and a scale. The circle shows the chords that go with it, numbered from the key note, with their types:
+majors outside, minors inside, the diminished one in the middle. The chord in hand is white. Their keys light up on the
+keyboard and each gives the right type by itself, so any lit key sounds right, in the chord list too. In NOTES the
+scale's own notes light up instead.
 
 | Knob | What it does |
 | --- | --- |
-| K1 KEY | Moves round the circle: C, G, D, A and so on |
-| K2 SCALE | Left major, right minor (the natural minor) |
-| K3 7THS | Left plain chords, right sevenths |
+| K1 KEY | The key note, moving round the circle: C, G, D, A and so on |
+| K2 SCALE | Major, Minor, Minor pentatonic, Blues, Major pentatonic, Dorian, Mixolydian, Harmonic minor, Lydian, Phrygian |
+| K3 SHOW | Left the circle, right the scale on a guitar neck |
 
-A black key above F4 still changes the chord in hand, such as 5 to a 7 in a minor key. LFO again brings your own chord
-types back.
+On the neck the key note is orange, the other notes of the chord in hand are white, and the rest of the scale is brown.
+While a chord list plays, the neck follows it: the chord now, its beats, what comes next, and which notes to land on. If
+the list has a capo, put one on your guitar at the same fret.
+
+The pentatonics and the blues scale go with the chords of the minor or major scale they come from. Harmonic minor lights
+six chords: its third is augmented, which this guitar does not play. A black key above F4 still changes the chord in hand.
+LFO again brings your own chord types back.
 
 ## Drums (press ENV, in any mode)
 
