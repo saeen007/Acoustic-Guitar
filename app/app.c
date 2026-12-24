@@ -16,7 +16,7 @@ typedef struct {
     uint8_t rsv[3];
 } settings_t;
 static settings_t set;
-static uint8_t set_dirty;
+static uint8_t set_dirty, intro_due;     /* unsaved changes; the camp fire not shown yet */
 
 /* ----------------------------------------------------------------- audio --- */
 void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
@@ -85,6 +85,7 @@ void app_init(void)
     player_reset();
     gt_reset();
     settings_use();
+    intro_due = 1;
     post(HE_CHORD, set.root, set.qual[set.root], 0);
 }
 
@@ -97,11 +98,16 @@ void app_init(void)
 #define C_CREAM RGB(250, 236, 208)
 #define C_MUTED RGB(150, 130, 108)
 
+#include "scene.h"
+#define INTRO_MS 5200u
+
 static struct {
     char msg[2][24];
     uint32_t msg_until, keys, btn, drawn;
     uint8_t note_of[NKEYS], prs[NKEYS];  /* the note each held key plays (0: none) */
     uint8_t playing, cpu, redraw, moving;
+    uint8_t intro;                       /* the camp fire is on */
+    uint32_t intro_at;
     int32_t step;                        /* the pattern's step on the screen */
 } ui;
 static const char *const TYPE_NAME[GT_NTYPES] = {"JUMBO", "PARLOR", "NYLON"};
@@ -297,6 +303,8 @@ static void input(void)
     int32_t e;
     touch_poll();
     keys = touch_keys();
+    if (ui.intro && ((keys & ~ui.keys) || (btn & ~ui.btn)))
+        post(HE_INTRO, 0, 0, 0);         /* before what was pressed plays */
     for (k = 0; k < NKEYS; k++) {
         uint32_t bit = 1u << k;
         if ((keys & bit) && !(ui.keys & bit)) {
@@ -532,11 +540,40 @@ static void draw(void)
     draw_steps();
 }
 
+void app_splash(void) { scene_all(0.0f); }
+
 void app_ui_init(void)
 {
     touch_on(1);
-    lcd_fill(0, 0, 240, 240, C_BLACK);
     ui.redraw = 1;
+    if (intro_due) {                /* once a power-on: this is also called to show the screen again */
+        intro_due = 0;
+        ui.intro = 1;
+        ui.msg_until = 0;
+        scene_all(0.0f);
+        ui.intro_at = ui.drawn = plat_ms();
+        post(HE_INTRO, 1, 0, 0);
+        return;
+    }
+    lcd_fill(0, 0, 240, 240, C_BLACK);
+}
+
+/* the fire burns until its time is up, or anything is touched: that key or knob does its work at once */
+static int intro(uint32_t now)
+{
+    int touched = ui.keys || ui.btn || ui.msg_until;
+    if (!ui.intro)
+        return 0;
+    if (touched || now - ui.intro_at >= INTRO_MS) {
+        ui.intro = 0;
+        ui.redraw = 1;
+        return 0;
+    }
+    if (now - ui.drawn >= 60u) {
+        ui.drawn = now;
+        scene_fire((float)(now - ui.intro_at) * 0.001f);
+    }
+    return 1;
 }
 
 void app_frame(void)
@@ -553,6 +590,8 @@ void app_frame(void)
         ann_say(t, 0, ANN_NOW);
     }
     ann_tick(now);
+    if (intro(now))
+        return;
     if (pct != last_pct || (ui.msg_until && now >= ui.msg_until) || (ui.cpu && now - last_cpu > 500u)) {
         last_pct = pct;
         last_cpu = now;

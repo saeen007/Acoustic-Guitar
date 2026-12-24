@@ -1,9 +1,21 @@
 # tools/build.py APP --host, then build/host/acoustic-guitar_host test/basic.txt OUT
 master 4096
-wait 1500
-expect root 7
-expect ringing 0
+wav intro.wav
+wait 1600
+shot fire1.png
+expect ringing >1
+expect owed 0
+wait 1900
+shot fire2.png
+expect ringing >4
+wait 3500
+wavstop
 shot start.png
+expect root 7
+tap HOME
+wait 700
+expect ringing 0
+wait 800
 # G chord on its key strums the shape 320003
 peakreset
 key 2 down 100
@@ -138,6 +150,15 @@ tap SAVE
 wait 50
 expect dirty 0
 reboot
+wait 700
+# a key during the camp fire skips it and plays
+expect ringing >0
+key 23 down 100
+wait 100
+key 23 up
+shot skipped.png
+expect note1 53
+expect ringing >4
 wait 1500
 expect capo 2
 expect pattern 8

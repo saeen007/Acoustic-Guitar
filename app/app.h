@@ -7,11 +7,13 @@
 #define APP_NAME "ACOUSTIC GUITAR"
 #define APP_SPLASH_RGB RGB(214, 140, 66)
 #define APP_BLOCK 256u                   /* frames per audio block: 5.8 ms */
+#define APP_SPLASH                       /* the camp fire (scene.h) from the first moment */
 #define APP_TOUCH                        /* velocity and pressure from the keys */
 
 enum { OBJ_SETTINGS, OBJ_PANEL, OBJ_NOBJ };
 #define APP_STORE_MAP {0xFC000u, 0xDC000u}
 
+void app_splash(void);
 void app_init(void);
 void app_render(int32_t *lr, uint32_t n, uint32_t master_q12);
 void app_panic(void);

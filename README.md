@@ -9,7 +9,14 @@ on an FM-1.
 
 The package lands in `builds/`. Install it as you install your other firmwares, and keep your stock V15 backup.
 
-## Chords (at power-on)
+## At power-on
+
+![The camp fire](docs/img/campfire.png)
+
+A camp fire burns for about five seconds while the guitar plays a short phrase. Press any key, button or knob to skip it;
+a key you press plays at once.
+
+## Chords (after the camp fire)
 
 | Keys | What they do |
 | --- | --- |

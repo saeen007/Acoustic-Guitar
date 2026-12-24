@@ -42,7 +42,7 @@ typedef struct {                         /* what the UI sets and the render read
 } hands_t;
 static hands_t hands = {0, 0, 96, 0};
 
-enum { HE_CHORD, HE_STRUM, HE_STRING, HE_NOTE, HE_OFF, HE_PRESS, HE_PLAY, HE_HUSH };
+enum { HE_CHORD, HE_STRUM, HE_STRING, HE_NOTE, HE_OFF, HE_PRESS, HE_PLAY, HE_HUSH, HE_INTRO };
 enum { ST_DOWN, ST_UP, ST_MUTE };
 typedef struct { uint8_t t, a, b, c; } ev_t;
 static ev_t evq[64];
@@ -67,7 +67,16 @@ static struct {
     uint32_t step;
     float clock, lfo, wheel, hand;
     uint32_t rnd;
+    int32_t intro;                       /* ticks into the start's phrase, -1 not playing */
 } pl;
+
+/* what the guitar plays by the fire: C with its D and G on top, picked, then a G let ring. ms, string, fret, velocity */
+static const struct { uint16_t ms; uint8_t s, f, v; } INTRO[] = {
+    {0, 1, 3, 84},     {300, 3, 0, 60},   {600, 4, 3, 72},   {900, 5, 3, 80},   {1200, 4, 3, 62},  {1500, 3, 0, 58},
+    {1800, 0, 3, 88},  {2100, 3, 0, 60},  {2400, 5, 2, 80},  {2700, 5, 3, 76},
+    {3150, 0, 3, 82},  {3180, 1, 2, 74},  {3210, 2, 0, 74},  {3240, 3, 0, 76},  {3272, 4, 3, 80},  {3306, 5, 3, 86},
+};
+#define NINTRO ((int)(sizeof INTRO / sizeof INTRO[0]))
 
 static uint32_t pl_rand(uint32_t n) { pl.rnd = pl.rnd * 1664525u + 1013904223u; return (pl.rnd >> 16) % n; }
 
@@ -256,6 +265,7 @@ static void player_reset(void)
         pl.press[s] = 0;
     }
     pl.playing = pl.sustain = pl.chorded = 0;
+    pl.intro = -1;
     pl.hand = 2.0f;
     pl.wheel = 0.0f;
     pl.rnd = 77u;
@@ -289,6 +299,7 @@ static void player_events(void)
             pl.clock = 0.0f;
             break;
         case HE_HUSH: hush(0.12f); break;
+        case HE_INTRO: pl.intro = e.a ? 0 : -1; break;
         default: break;
         }
     }
@@ -307,6 +318,13 @@ static void player_tick(void)
             pl.age[s]++;
         if (pl.out[s] >= 0 && pl.held[s] < 0 && pl.age[s] > 300u && gt_level(s) < 0.002f)
             midi_off(s);
+    }
+    if (pl.intro >= 0) {
+        for (s = 0; s < NINTRO; s++)
+            if ((int32_t)((float)INTRO[s].ms * (0.001f * GT_FS / (float)GT_TICK)) == pl.intro)
+                pluck(INTRO[s].s, GT_OPEN[INTRO[s].s] + INTRO[s].f, INTRO[s].v, 0, 0, 0);
+        if (++pl.intro > 6000)
+            pl.intro = -1;
     }
     if (pl.playing) {
         if (pl.clock <= 0.0f) {
