@@ -23,6 +23,7 @@ extern const uint8_t GT_OPEN[GT_STRINGS];     /* MIDI notes of the open strings,
 void gt_reset(void);
 /* string s at MIDI pitch note, vel 1..127, after `wait` ticks; mute: a dead, percussive stroke */
 void gt_pluck(int s, int note, int vel, uint32_t wait, int mute);
+void gt_vol(int s, float gain);           /* how loud the next plucks of string s are: 1 as modelled; the tone stays */
 void gt_damp(int s, float t60);          /* let string s die in about t60 seconds */
 void gt_bend(int s, float cents);
 float gt_level(int s);                   /* how much string s moves now, about 0..1 */

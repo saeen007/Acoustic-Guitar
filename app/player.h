@@ -39,8 +39,10 @@ static const pat_t PAT[] = {
 
 typedef struct {                         /* what the UI sets and the render reads: single bytes */
     volatile uint8_t capo, pattern, bpm, ring;
+    volatile uint8_t vol_chord, vol_note;    /* 0..100: strums and patterns; single strings and notes */
 } hands_t;
-static hands_t hands = {0, 0, 96, 0};
+static hands_t hands = {0, 0, 96, 0, 55, 90};
+#define VOL_UNITY 63
 
 enum { HE_CHORD, HE_STRUM, HE_STRING, HE_NOTE, HE_OFF, HE_PRESS, HE_PLAY, HE_HUSH, HE_INTRO };
 enum { ST_DOWN, ST_UP, ST_MUTE };
@@ -86,8 +88,9 @@ static void midi_off(int s)
         plat_midi_send(0x08u | 0x80u << 8 | (uint32_t)pl.out[s] << 16, TO_USB);
     pl.out[s] = -1;
 }
-static void pluck(int s, int note, int vel, uint32_t wait, int mute, int send)
+static void pluck(int s, int note, int vel, uint32_t wait, int mute, int send, int vol)
 {
+    float g = (float)vol * 0.01f;
     vel = clamp(vel, 1, 127);
     midi_off(s);
     if (send && !mute) {
@@ -95,6 +98,7 @@ static void pluck(int s, int note, int vel, uint32_t wait, int mute, int send)
         pl.out[s] = (int16_t)note;
     }
     pl.age[s] = 0;
+    gt_vol(s, 2.5f * g * g);             /* 100: 8 dB over the plain model */
     gt_pluck(s, note, vel, wait, mute);
 }
 static int chord_note(int s) { return GT_OPEN[s] + hands.capo + pl.fret[s]; }
@@ -131,7 +135,7 @@ static void strum(int how, int vel)
         s = list[how == ST_UP ? n - 1 - k : k];
         v = vel - (how == ST_UP ? k * 5 : 0) + (int)pl_rand(13) - 6;
         pl.held[s] = -1;
-        pluck(s, how == ST_MUTE ? GT_OPEN[s] + hands.capo + 2 : chord_note(s), v, wait, how == ST_MUTE, 1);
+        pluck(s, how == ST_MUTE ? GT_OPEN[s] + hands.capo + 2 : chord_note(s), v, wait, how == ST_MUTE, 1, hands.vol_chord);
         wait += gap - 1u + pl_rand(3);
     }
 }
@@ -167,7 +171,7 @@ static void pat_step(char c)
         s--;
     if (pl.fret[s] >= 0) {
         pl.held[s] = -1;
-        pluck(s, chord_note(s), v + (int)pl_rand(11) - 5, pl_rand(4), 0, 1);
+        pluck(s, chord_note(s), v + (int)pl_rand(11) - 5, pl_rand(4), 0, 1, hands.vol_chord);
     }
 }
 
@@ -217,7 +221,7 @@ static void note_on(int note, int vel, int send)
         pl.hand += ((float)(note - GT_OPEN[best]) - pl.hand) * 0.5f;
     pl.held[best] = (int16_t)key;
     pl.press[best] = 0;
-    pluck(best, note, vel, 0, 0, send);
+    pluck(best, note, vel, 0, 0, send, hands.vol_note);
 }
 static void note_off(int key)
 {
@@ -283,7 +287,7 @@ static void player_events(void)
         case HE_STRING:
             if (pl.fret[e.a] >= 0) {
                 pl.held[e.a] = -1;
-                pluck(e.a, chord_note(e.a), e.b, 0, 0, 1);
+                pluck(e.a, chord_note(e.a), e.b, 0, 0, 1, hands.vol_note);
             }
             break;
         case HE_NOTE: note_on(e.a, e.b, 1); break;
@@ -322,7 +326,7 @@ static void player_tick(void)
     if (pl.intro >= 0) {
         for (s = 0; s < NINTRO; s++)
             if ((int32_t)((float)INTRO[s].ms * (0.001f * GT_FS / (float)GT_TICK)) == pl.intro)
-                pluck(INTRO[s].s, GT_OPEN[INTRO[s].s] + INTRO[s].f, INTRO[s].v, 0, 0, 0);
+                pluck(INTRO[s].s, GT_OPEN[INTRO[s].s] + INTRO[s].f, INTRO[s].v, 0, 0, 0, VOL_UNITY);
         if (++pl.intro > 6000)
             pl.intro = -1;
     }

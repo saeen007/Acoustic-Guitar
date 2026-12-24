@@ -21,7 +21,7 @@ a key you press plays at once.
 | Keys | What they do |
 | --- | --- |
 | F3 to E4, the lower 12 | Pick the chord: F key = F, G key = G and so on. The key strums it too, harder when you hit it harder |
-| F4 G4 A4 B4 C5 D5 | The six strings, low E to high e |
+| F4 G4 A4 B4 C5 D5 | The six strings, low E to high e. Lit: the ones this chord uses. Dark: silent in this chord |
 | E5 / F5 / G5 | Strum down / strum up / muted chuck |
 | Black keys above F4 | The chord's kind: F# m, G# 7, A# maj7, C# m7, D# sus4, F# (top) sus2. Press it again for major |
 
@@ -51,6 +51,7 @@ key (F3 to C5) for vibrato. OCT- / OCT+ change the octave. ENV lets notes ring a
 | K2 TONE | Soft thumb to hard pick |
 | K3 SUSTAIN | Palm-muted at 0, natural at 70 |
 | K4 ROOM | The room's echo |
+| EDIT | Turns K1 and K2 into two volumes: K1 chords (strums and patterns), K2 notes (single strings, notes, MIDI). Press again for pluck and tone |
 | HOME | Stops everything and damps the strings |
 | SAVE | Keeps your settings (lit when something changed) |
 | GLO | Shows the processor load |

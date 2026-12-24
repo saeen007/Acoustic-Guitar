@@ -28,6 +28,7 @@ typedef struct {
     /* a pluck that waits */
     uint8_t p_note, p_vel, p_mute, p_set;
     uint32_t p_wait;
+    float p_gain;
     int32_t fade;                        /* the finger's touch before a new pluck: ticks left */
     /* the pluck going into the string */
     uint32_t e_n, e_len, e_wide;
@@ -139,6 +140,7 @@ void gt_reset(void)
         s->env = s->bend = s->bend_now = s->tens = 0.0f;
         s->e_n = s->e_len = 0;
         s->e_click = 0.0f;
+        s->p_gain = 1.0f;
         s->note = GT_OPEN[i];
     }
     for (i = 0; i < NM; i++)
@@ -161,6 +163,8 @@ void gt_pluck(int i, int note, int vel, uint32_t wait, int mute)
     s->p_wait = wait;
     s->p_set = 1;
 }
+
+void gt_vol(int i, float gain) { st[i].p_gain = gain; }
 
 void gt_damp(int i, float t60)
 {
@@ -199,7 +203,7 @@ static void strike(int i)
     fc *= 1.0f + 0.12f * noise();
     s->e_lp = 1.0f - fm_expf(-TWO_PI * fc / GT_FS);
     s->e_z1 = s->e_z2 = 0.0f;
-    s->e_amp = (0.06f + 0.94f * v * v) * 0.62f * (1.0f + 0.06f * noise());
+    s->e_amp = (0.06f + 0.94f * v * v) * 0.62f * (1.0f + 0.06f * noise()) * s->p_gain;
     s->e_noise = s->e_amp * (0.03f + 0.10f * tone);
     s->e_click = s->e_amp * (0.05f + 0.16f * tone) * (s->p_mute ? 2.2f : 1.0f);
     s->tens = ny ? 5.0f * v * v : 7.0f * v * v;              /* pulled tight, it starts a little sharp */

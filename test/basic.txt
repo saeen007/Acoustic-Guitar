@@ -48,10 +48,12 @@ tap HOME
 wait 700
 expect ringing 0
 expect owed 0
-# D leaves two strings out; the string keys play it
+# D leaves two strings out; the string keys play it, and only the four it uses are lit
+expect strings_lit 63
 tap ARP
 tapkey 9
 wait 50
+expect strings_lit 60
 expect ringing 0
 expect root 2
 key 12 down 100
@@ -144,6 +146,17 @@ midi 80 0C 00
 midi 80 7F 00
 midi B0 7B 00
 wait 500
+# EDIT: the chords' and the notes' volumes
+expect volc 55
+expect voln 90
+tap EDIT
+turn K1 -5
+turn K2 5
+expect volc 45
+expect voln 100
+wait 1500
+shot volumes.png
+tap EDIT
 # saved, and there after a restart
 turn K2 10
 tap SAVE
@@ -164,3 +177,5 @@ expect capo 2
 expect pattern 8
 expect mode 0
 expect tone >55
+expect volc 45
+expect voln 100

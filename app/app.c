@@ -13,7 +13,7 @@ typedef struct {
     uint8_t mode, automatic, ring, capo, pattern, bpm, root;
     int8_t octave;
     uint8_t qual[12];                    /* each root's chord, by pitch class from C */
-    uint8_t rsv[3];
+    uint8_t ver, vol_chord, vol_note;    /* ver 0: saved by 0.1, before the two volumes */
 } settings_t;
 static settings_t set;
 static uint8_t set_dirty, intro_due;     /* unsaved changes; the camp fire not shown yet */
@@ -21,7 +21,7 @@ static uint8_t set_dirty, intro_due;     /* unsaved changes; the camp fire not s
 /* ----------------------------------------------------------------- audio --- */
 void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
 {
-    static float now;
+    static float now, lim = 1.0f;        /* the volume and the limiter's gain, gliding */
     float l[GT_TICK], r[GT_TICK], gain = (float)master_q12 * (1.0f / 4096.0f);
     uint32_t i, k;
     float drive = gt_p.type == GT_NYLON ? 2.4f : 1.5f;
@@ -30,6 +30,20 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
     for (i = 0; i + GT_TICK <= n; i += GT_TICK) {
         player_tick();
         gt_tick(l, r);
+        {   /* the limiter: this tick's peak is known before it sounds, so the gain is down in time */
+            float pk = 0.0f, to, st;
+            for (k = 0; k < GT_TICK; k++)
+                pk = fm_maxf(pk, fm_maxf(fm_fabsf(l[k]), fm_fabsf(r[k])));
+            pk *= drive;
+            to = pk > 0.72f ? 0.72f / pk : 1.0f;
+            to = to < lim ? to : lim + (to - lim) * 0.004f;      /* back up in about 0.2 s */
+            st = (to - lim) / (float)GT_TICK;
+            for (k = 0; k < GT_TICK; k++) {
+                lim += st;
+                l[k] *= lim;
+                r[k] *= lim;
+            }
+        }
         for (k = 0; k < GT_TICK; k++) {
             float a = l[k] * drive, b = r[k] * drive;
             if (fm_fabsf(a) > 0.7f)              /* a hard strum's peaks, rounded */
@@ -54,7 +68,8 @@ static void settings_defaults(void)
 {
     static const uint8_t Q[12] = {Q_MAJ, Q_MIN, Q_MAJ, Q_MAJ, Q_MIN, Q_MAJ, Q_MIN, Q_MAJ, Q_MIN, Q_MIN, Q_MAJ, Q_MIN};
     uint32_t i;
-    set = (settings_t){.magic = SET_MAGIC, .snd = {GT_JUMBO, 45, 55, 70, 25}, .automatic = 1, .bpm = 96, .root = 7};
+    set = (settings_t){.magic = SET_MAGIC, .snd = {GT_JUMBO, 45, 55, 70, 25}, .automatic = 1, .bpm = 96, .root = 7,
+                       .ver = 1, .vol_chord = 55, .vol_note = 90};
     for (i = 0; i < 12u; i++)
         set.qual[i] = Q[i];
 }
@@ -67,7 +82,7 @@ static int settings_ok(void)
     return set.magic == SET_MAGIC && set.snd.type < GT_NTYPES && set.snd.pluck <= 100u && set.snd.tone <= 100u
            && set.snd.sustain <= 100u && set.snd.room <= 100u && set.mode <= 1u && set.automatic <= 1u && set.ring <= 1u
            && set.capo <= 7u && set.pattern < NPAT && set.bpm >= 40u && set.bpm <= 220u && set.root < 12u
-           && set.octave >= -1 && set.octave <= 1;
+           && set.vol_chord <= 100u && set.vol_note <= 100u && set.octave >= -1 && set.octave <= 1;
 }
 static void settings_use(void)
 {
@@ -76,12 +91,19 @@ static void settings_use(void)
     hands.pattern = set.pattern;
     hands.bpm = set.bpm;
     hands.ring = set.ring;
+    hands.vol_chord = set.vol_chord;
+    hands.vol_note = set.vol_note;
 }
 
 void app_init(void)
 {
     if (plat_store_load(OBJ_SETTINGS, &set, sizeof set) != (int)sizeof set || !settings_ok())
         settings_defaults();
+    if (!set.ver) {
+        set.ver = 1;
+        set.vol_chord = 55;
+        set.vol_note = 90;
+    }
     player_reset();
     gt_reset();
     settings_use();
@@ -106,6 +128,8 @@ static struct {
     uint32_t msg_until, keys, btn, drawn;
     uint8_t note_of[NKEYS], prs[NKEYS];  /* the note each held key plays (0: none) */
     uint8_t playing, cpu, redraw, moving;
+    uint8_t mix;                         /* EDIT: K1 and K2 are the two volumes */
+    uint32_t lit;                        /* the keys lit now */
     uint8_t intro;                       /* the camp fire is on */
     uint32_t intro_at;
     int32_t step;                        /* the pattern's step on the screen */
@@ -245,6 +269,10 @@ static void button(uint32_t k)
         set_dirty = 1;
         app_say("NOTES", set.ring ? "RING ON" : "STOP");
         break;
+    case B_EDIT:
+        ui.mix ^= 1u;
+        app_say("KNOBS", ui.mix ? "VOLUMES" : "SOUND");
+        break;
     case B_HOME:
         ui.playing = 0;
         post(HE_PLAY, 0, 0, 0);
@@ -289,8 +317,18 @@ static void turn(int k, int e)
         step_u8(&set.pattern, e, 0, NPAT - 1, 0);
         app_say("PATTERN", PAT[set.pattern].name);
         break;
-    case EN_K1: step_u8(&set.snd.pluck, 2 * e, 0, 100, "PLUCK AT"); break;
-    case EN_K2: step_u8(&set.snd.tone, 2 * e, 0, 100, "TONE"); break;
+    case EN_K1:
+        if (ui.mix) {
+            step_u8(&set.vol_chord, 2 * e, 0, 100, "CHORD VOL");
+            break;
+        }
+        step_u8(&set.snd.pluck, 2 * e, 0, 100, "PLUCK AT"); break;
+    case EN_K2:
+        if (ui.mix) {
+            step_u8(&set.vol_note, 2 * e, 0, 100, "NOTE VOL");
+            break;
+        }
+        step_u8(&set.snd.tone, 2 * e, 0, 100, "TONE"); break;
     case EN_K3: step_u8(&set.snd.sustain, 2 * e, 0, 100, "SUSTAIN"); break;
     case EN_K4: step_u8(&set.snd.room, 2 * e, 0, 100, "ROOM"); break;
     default: break;
@@ -342,14 +380,16 @@ static void input(void)
         lit |= 1u << ((set.root + 7u) % 12u);
         if (set.qual[set.root])
             lit |= 1u << Q_KEY[set.qual[set.root] - 1u];
-        for (k = 0; k < 6u; k++)
-            dim |= 1u << STR_KEY[k];
-        dim |= 1u << 23 | 1u << 24;
+        for (k = 0; k < 6u; k++)         /* the strings this chord uses; the others make no sound and stay dark */
+            if (shape_fret(set.qual[set.root], set.root, (int)k) >= 0)
+                lit |= 1u << STR_KEY[k];
+        dim |= 1u << 23 | 1u << 24 | 1u << K_MUTE;
     }
-    plat_lights(btn | (set_dirty ? 1u << B_SAVE : 0u) | (ui.playing ? LED_PLAY_GREEN : 0u)
+    ui.lit = lit;
+    plat_lights(btn | (ui.mix ? 1u << B_EDIT : 0u) | (set_dirty ? 1u << B_SAVE : 0u) | (ui.playing ? LED_PLAY_GREEN : 0u)
                     | (set.mode == M_CHORD && set.automatic ? 1u << B_ARP : 0u)
                     | (set.mode == M_NOTE && set.ring ? 1u << B_ENV : 0u),
-                lit, 1u << B_SEL | 1u << B_PLAY | 1u << B_ARP | 1u << B_ENV | 1u << B_HOME | 1u << B_SAVE | 1u << B_OCTDN
+                lit, 1u << B_SEL | 1u << B_PLAY | 1u << B_ARP | 1u << B_ENV | 1u << B_HOME | 1u << B_SAVE | 1u << B_EDIT | 1u << B_OCTDN
                     | 1u << B_OCTUP, dim & ~lit, 1);
 }
 void app_input_only(void) { input(); }
@@ -466,7 +506,8 @@ static void draw(void)
     int i, x;
     uint32_t now = plat_ms();
     static const char *const KN[4] = {"PLUCK", "TONE", "SUSTAIN", "ROOM"};
-    const uint8_t kv[4] = {set.snd.pluck, set.snd.tone, set.snd.sustain, set.snd.room};
+    static const char *const MN[2] = {"CHORDS", "NOTES"};
+    const uint8_t kv[4] = {ui.mix ? set.vol_chord : set.snd.pluck, ui.mix ? set.vol_note : set.snd.tone, set.snd.sustain, set.snd.room};
     cv_begin(240, 62, C_BLACK);
     x = cv_text(8, 3, &FONT_XS, TYPE_NAME[set.snd.type], C_DOT);
     if (set.capo && set.mode == M_CHORD) {
@@ -516,7 +557,7 @@ static void draw(void)
     cv_begin(240, 46, C_BLACK);
     for (i = 0; i < 4; i++) {
         x = 8 + i * 58;
-        cv_text(x, 2, &FONT_XS, KN[i], C_MUTED);
+        cv_text(x, 2, &FONT_XS, ui.mix && i < 2 ? MN[i] : KN[i], ui.mix && i < 2 ? C_CREAM : C_MUTED);
         cv_rect(x, 19, 50, 5, C_WOOD2);
         cv_rect(x, 19, (50 * kv[i] + 50) / 100, 5, C_DOT);
     }
@@ -629,10 +670,15 @@ int app_expect(const char *what, int *got)
     else if (!strcmp(what, "capo")) *got = set.capo;
     else if (!strcmp(what, "dirty")) *got = set_dirty;
     else if (!strcmp(what, "playing")) *got = pl.playing;
-    else if (!strcmp(what, "pattern")) *got = set.pattern;
+    else if (!strcmp(what, "volc")) *got = set.vol_chord;
+    else if (!strcmp(what, "voln")) *got = set.vol_note;
+    else if (!strcmp(what, "strings_lit")) {   /* a bit a string, low E first */
+        for (s = 0; s < 6; s++) n |= (int)(ui.lit >> STR_KEY[s] & 1u) << s;
+        *got = n;
+    } else if (!strcmp(what, "pattern")) *got = set.pattern;
     else if (!strcmp(what, "tone")) *got = set.snd.tone;
     else if (!strcmp(what, "ringing")) {     /* strings that sound */
-        for (s = 0; s < 6; s++) n += gt_level(s) > 0.01f;
+        for (s = 0; s < 6; s++) n += gt_level(s) > 0.03f;   /* (open strings hum along below that) */
         *got = n;
     } else if (!strcmp(what, "owed")) {      /* MIDI notes sent and not ended */
         for (s = 0; s < 6; s++) n += pl.out[s] >= 0;
