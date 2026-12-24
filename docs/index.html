@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acoustic Guitar for the M-VAVE FM-1</title>
+<meta name="description" content="Turns the M-VAVE FM-1 pocket synth into an acoustic guitar and a practice partner: chords, strumming, scales, looping chord lists and drums. Free and open source.">
+<meta property="og:image" content="https://saeen007.github.io/Acoustic-Guitar/poster.jpg">
+<link rel="icon" href="card.png">
+<link rel="stylesheet" href="play/fonts/fonts.css">
+<style>
+:root { color-scheme: dark; --ground: #14100D; --ink: #F8ECD4; --muted: #BBA88F; --rule: #3A2C22; --amber: #FFB048; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 "Barlow", system-ui, sans-serif; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: "Barlow Semi Condensed", "Barlow", sans-serif; font-weight: 700; line-height: 1.12; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); }
+p { max-width: 62ch; } a { color: var(--amber); } a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.top { display: grid; grid-template-columns: 1fr 240px; gap: 24px 48px; align-items: center; margin: 48px 0 40px; }
+.top img { width: 100%; height: auto; image-rendering: pixelated; border-radius: 10px; }
+.lead { font-size: 1.28rem; line-height: 1.5; margin: 16px 0 24px; max-width: 40ch; }
+.go { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.go a { padding: 11px 20px; border: 2px solid var(--rule); border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 600; }
+.go a:hover { border-color: var(--amber); } .go a.first { background: var(--amber); border-color: var(--amber); color: #14100D; }
+video { width: 100%; display: block; border-radius: 10px; background: #000; }
+section { margin: 72px 0; } h2 { font-size: 2rem; margin-bottom: 8px; }
+.row { display: grid; grid-template-columns: 240px 1fr; gap: 20px 40px; align-items: center; margin: 40px 0; }
+.row img { width: 100%; height: auto; image-rendering: pixelated; display: block; border-radius: 10px; }
+.row h3 { font-size: 1.55rem; } .row p { margin: 8px 0 0; color: var(--muted); } .row strong { color: var(--ink); font-weight: 600; }
+.steps { padding-left: 1.2em; max-width: 62ch; } .steps li { margin: 8px 0; }
+footer { border-top: 2px solid var(--rule); padding: 24px 0 48px; color: var(--muted); font-size: .95rem; }
+@media (max-width: 720px) { .top, .row { grid-template-columns: 1fr; } .top img, .row img { max-width: 240px; } .top { margin-top: 32px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="top">
+    <div>
+      <h1>Acoustic Guitar</h1>
+      <p class="lead">Turns the M-VAVE FM-1 pocket synth into an acoustic guitar, and into a band to practise your own guitar with.</p>
+      <p class="go"><a class="first" href="play/">Play in your browser</a><a href="https://github.com/saeen007/Acoustic-Guitar/releases/latest">Get the firmware</a><a href="cheatsheet.html">Cheat sheet</a></p>
+    </div>
+    <img src="card.png" width="240" height="240" alt="The FM-1's start screen: a camp fire at night, a tent, and a guitar leaning on a tree">
+  </div>
+  <video controls playsinline preload="metadata" poster="poster.jpg" src="acoustic-guitar-tour.mp4"></video>
+</header>
+<main>
+<section>
+  <h2>Play it</h2>
+  <div class="row"><img src="img/strings.png" width="240" height="240" alt="A chord shape on a guitar neck, its strings moving">
+    <div><h3>Strum with one key</h3><p>The low keys are chords, in the shapes a guitarist uses. Strum down, up or muted, or pick the strings one by one. Press <strong>PLAY</strong> and it strums or fingerpicks in one of nine patterns while you change chords.</p></div></div>
+  <div class="row"><img src="img/circle.png" width="240" height="240" alt="A circle of chords with the seven of G major lit and numbered">
+    <div><h3>Find the chords that fit</h3><p>Pick a key, and the circle shows its chords, numbered and named. Their keys light up, so every one you press belongs. <strong>Ten scales,</strong> from major and blues to Dorian and harmonic minor.</p></div></div>
+</section>
+<section>
+  <h2>Practise with it</h2>
+  <div class="row"><img src="img/list-play.png" width="240" height="240" alt="A large Am, its beats, and F coming next">
+    <div><h3>A backing band on a loop</h3><p>Make a list of chords, say how many bars each lasts, and it loops with a count-in, a click and drums. The screen is large enough to read with both hands on your own guitar. Keep eight lists.</p></div></div>
+  <div class="row"><img src="img/solo.png" width="240" height="240" alt="A blues scale on a guitar neck, with the chord's notes in white">
+    <div><h3>See what to play over it</h3><p>Your scale is laid out on a guitar neck while the chords go by. The notes of the current chord turn <strong>white</strong>, so you always know where to land.</p></div></div>
+</section>
+<section>
+  <h2>The sound</h2>
+  <p>Nothing is sampled. Six strings and a wooden body are modelled in code, as a jumbo, a parlor or a nylon-string guitar. You choose where and how hard to pluck. Six drum grooves, swing, chorus, echo, reverb and an EQ go on top.</p>
+</section>
+<section id="install">
+  <h2>Put it on your FM-1</h2>
+  <ol class="steps">
+    <li>Back up what you have now, samples included. You install at your own risk.</li>
+    <li>Download the <code>.fwsc</code> file from the <a href="https://github.com/saeen007/Acoustic-Guitar/releases/latest">latest release</a>.</li>
+    <li>Install it with the FM-1 updater, like any other firmware.</li>
+  </ol>
+  <p>Press SAVE to keep your settings and lists when you switch off. It doesn't read other firmwares' projects or samples. MIDI works over USB both ways, and in through the TRS jack.</p>
+</section>
+</main>
+<footer>By Junaid Syed. Free and open source (MPL-2.0): <a href="https://github.com/saeen007/Acoustic-Guitar">source on GitHub</a>. Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita. An independent project, not affiliated with M-VAVE.</footer>
+</div>
+</body>
+</html>

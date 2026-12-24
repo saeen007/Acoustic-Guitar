@@ -1,13 +1,19 @@
 # Acoustic Guitar for the M-VAVE FM-1
 
-Six modelled strings on a modelled guitar body. Nothing is sampled. Version 0.1: tested in the simulator only, not yet
-on an FM-1.
+![The start screen](docs/card.png)
 
-## Build and install
+Turns the FM-1 pocket synth into an acoustic guitar, and into a band to practise your own guitar with. Six strings and a
+wooden body, modelled in code; nothing is sampled. By Junaid Syed.
 
-    ./build.sh          # or: BASE=/path/to/fm1-base ./build.sh
+**[Play it in your browser](https://saeen007.github.io/Acoustic-Guitar/play/)** ·
+**[Watch the video](https://saeen007.github.io/Acoustic-Guitar/)** ·
+**[Get the firmware](https://github.com/saeen007/Acoustic-Guitar/releases/latest)** ·
+**[Cheat sheet](https://saeen007.github.io/Acoustic-Guitar/cheatsheet.html)**
 
-The package lands in `builds/`. Install it as you install your other firmwares, and keep your stock V15 backup.
+## Install
+
+Back up what you have, samples included. Download the `.fwsc` file from the latest release and install it with the FM-1
+updater, like any other firmware, at your own risk. It doesn't read other firmwares' projects or samples.
 
 ## At power-on
 
@@ -127,7 +133,13 @@ They can be turned while a chord list plays.
 | SAVE | Keeps your settings (lit when something changed) |
 | GLO | Shows the processor load |
 
-MIDI: USB in and out, TRS in. Notes in play the guitar, with pitch bend and the sustain pedal. No Bluetooth in 0.1.
+MIDI: USB in and out, TRS in. Notes in play the guitar, with pitch bend and the sustain pedal. No Bluetooth.
+
+## Build
+
+    ./build.sh          # a test build into builds/; BASE=/path/to/fm1-base if it is not in ~/fm1-base
+
+The browser version: `python3 tools/build.py acoustic-guitar --web` in fm1-base, then `python3 app/tools/make_site.py` here.
 
 ## Test
 

@@ -1,0 +1,11 @@
+{
+  "what": "An acoustic guitar and practice partner. Strum real chord shapes with one key, or pick the strings. Find a key's chords on a circle, see scales on a guitar neck, and loop chord lists with drums while you solo on your own guitar. Modelled in code, no samples.",
+  "author": "Junaid Syed",
+  "kinds": ["synth"],
+  "play": "https://saeen007.github.io/Acoustic-Guitar/play/",
+  "cheat": "https://saeen007.github.io/Acoustic-Guitar/cheatsheet.html",
+  "video": "https://raw.githubusercontent.com/saeen007/Acoustic-Guitar/main/docs/acoustic-guitar-tour.mp4",
+  "image": "docs/card.png",
+  "color": "#FFB048",
+  "sounds": "none – all synthesised"
+}
