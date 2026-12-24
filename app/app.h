@@ -10,8 +10,8 @@
 #define APP_SPLASH                       /* the camp fire (scene.h) from the first moment */
 #define APP_TOUCH                        /* velocity and pressure from the keys */
 
-enum { OBJ_SETTINGS, OBJ_PANEL, OBJ_NOBJ };
-#define APP_STORE_MAP {0xFC000u, 0xDC000u}
+enum { OBJ_SETTINGS, OBJ_PANEL, OBJ_LISTS, OBJ_NOBJ };
+#define APP_STORE_MAP {0xFC000u, 0xDC000u, 0xDE000u}
 
 void app_splash(void);
 void app_init(void);

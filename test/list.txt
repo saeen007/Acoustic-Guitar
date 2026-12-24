@@ -1,0 +1,171 @@
+# the chord list: made, played with its count-in, looped, kept
+master 4096
+wait 1200
+tap HOME
+wait 600
+tap SEQ
+wait 1400
+expect mode 2
+expect slot 0
+expect listn 3
+shot list.png
+# the starter list: Am two bars, F, G at 96: a bar is 2.5 s
+wav list.wav
+tap PLAY
+wait 700
+expect pos -1
+shot count.png
+wait 1950
+expect pos 0
+expect note1 45
+shot play1.png
+wait 4700
+expect pos 0
+wait 400
+expect pos 1
+expect note0 41
+shot play2.png
+# it is not changed while it plays
+key 0 down 90
+wait 40
+key 0 up
+expect listn 3
+wait 2350
+expect pos 2
+wait 2500
+expect pos 0
+expect playing 1
+wavstop
+tap PLAY
+wait 100
+expect playing 0
+wait 1300
+# a list of our own in slot 2: C, G7 for half a bar, Am, Em with the cursor and FX
+turn K4 1
+expect slot 1
+expect listn 0
+wait 1400
+shot empty.png
+tap PLAY
+wait 100
+expect playing 0
+tapkey 7
+tapkey 2
+tapkey 15
+expect qual 0
+expect listn 2
+turn K2 -1
+expect half 1
+turn K2 9
+expect half 16
+turn K2 -8
+expect half 1
+tapkey 4
+tapkey 11
+turn K2 1
+expect half 4
+expect listn 4
+wait 1400
+shot own.png
+# into the middle, and out again
+turn K1 -2
+expect listcur 1
+tapkey 9
+expect listn 5
+expect listcur 2
+expect half 2
+tap FX
+expect listn 4
+expect listcur 2
+turn SELECT 24
+turn K3 10
+tap PLAY
+# at 120 a bar is 2 s: count, C 2, G7 1, Am 2, Em 4
+wait 2100
+expect bpm 120
+expect pos 0
+wait 2000
+expect pos 1
+expect note0 43
+wait 1000
+expect pos 2
+wait 2000
+expect pos 3
+wait 4000
+expect pos 0
+# HOME stops it; its tempo is its own
+tap HOME
+wait 700
+expect playing 0
+expect ringing 0
+expect owed 0
+tap SEQ
+wait 50
+expect mode 0
+expect bpm 96
+tap SEQ
+expect bpm 120
+# 32 at most
+turn K4 1
+tapkey 0
+tapkey 1
+tapkey 2
+tapkey 3
+tapkey 4
+tapkey 5
+tapkey 6
+tapkey 7
+tapkey 8
+tapkey 9
+tapkey 10
+tapkey 11
+tapkey 0
+tapkey 1
+tapkey 2
+tapkey 3
+tapkey 4
+tapkey 5
+tapkey 6
+tapkey 7
+tapkey 8
+tapkey 9
+tapkey 10
+tapkey 11
+tapkey 0
+tapkey 1
+tapkey 2
+tapkey 3
+tapkey 4
+tapkey 5
+tapkey 6
+tapkey 7
+tapkey 8
+tapkey 9
+expect listn 32
+wait 1500
+shot full.png
+tap SAVE
+wait 100
+expect dirty 0
+reboot
+wait 1500
+expect mode 2
+expect slot 2
+expect listn 32
+turn K4 -1
+expect listn 4
+expect listcur 0
+expect half 2
+# held, FX clears it
+press FX
+wait 1200
+release FX
+expect listn 0
+turn K4 -1
+expect listn 3
+tap PLAY
+wait 6000
+tap SEL
+wait 700
+expect mode 0
+expect playing 0

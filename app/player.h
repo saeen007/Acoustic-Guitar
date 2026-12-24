@@ -39,10 +39,20 @@ static const pat_t PAT[] = {
 
 typedef struct {                         /* what the UI sets and the render reads: single bytes */
     volatile uint8_t capo, pattern, bpm, ring;
+    volatile uint8_t click;              /* the metronome, 0 off .. 100 */
     volatile uint8_t vol_chord, vol_note;    /* 0..100: strums and patterns; single strings and notes */
 } hands_t;
-static hands_t hands = {0, 0, 96, 0, 55, 90};
+static hands_t hands = {0, 0, 96, 0, 0, 55, 90};
 #define VOL_UNITY 63
+
+/* the chord lists: what the guitar plays over and over while someone practises. The main loop changes one only while it
+ * is not playing */
+#define NLISTS 8
+#define LIST_MAX 32
+typedef struct { uint8_t root, qual, half; } step_t;             /* half: how long, in half bars, 1..16 */
+typedef struct { uint8_t n, pattern, bpm, capo; step_t st[LIST_MAX]; } list_t;
+typedef struct { uint32_t magic; uint8_t cur, click, rsv[2]; list_t l[NLISTS]; } lists_t;
+static lists_t lists;
 
 enum { HE_CHORD, HE_STRUM, HE_STRING, HE_NOTE, HE_OFF, HE_PRESS, HE_PLAY, HE_HUSH, HE_INTRO };
 enum { ST_DOWN, ST_UP, ST_MUTE };
@@ -69,6 +79,10 @@ static struct {
     uint8_t by_pattern;                  /* the pattern is plucking, not a hand */
     uint8_t chorded, playing, sustain;
     uint32_t step;
+    uint8_t from_list;                   /* playing the list, not one chord */
+    volatile uint8_t pos;                /* the list's chord now */
+    volatile uint16_t left, count;       /* sixteenths left of it; of the count-in */
+    float clk_amp, clk_ph, clk_inc;      /* the click sounding now */
     float clock, lfo, wheel, hand;
     uint32_t rnd;
     int32_t intro;                       /* ticks into the start's phrase, -1 not playing */
@@ -304,8 +318,17 @@ static void player_events(void)
                     pl.press[s] = e.b;
             break;
         case HE_PLAY:
-            pl.playing = e.a;
+            pl.playing = e.a != 0;
+            pl.from_list = e.a == 2u;
             pl.step = 0;
+            pl.left = 0;
+            pl.pos = 255;                /* (the next one is the first) */
+            pl.count = 0;
+            if (pl.from_list) {
+                const char *p = PAT[hands.pattern].step;
+                while (p[pl.count])
+                    pl.count++;
+            }
             pl.clock = 0.0f;
             break;
         case HE_HUSH: hush(0.12f); break;
@@ -313,6 +336,44 @@ static void player_events(void)
         default: break;
         }
     }
+}
+
+static void click(int accent, int vol)
+{
+    float g = (float)vol * 0.01f;
+    pl.clk_amp = 0.55f * g * g * (accent ? 1.0f : 0.7f);
+    pl.clk_ph = 0.0f;
+    pl.clk_inc = (accent ? 1760.0f : 1320.0f) / GT_FS;
+}
+
+/* a sixteenth of the list, a bar of n: the count-in, then its chords in turn, each from the pattern's start */
+static void list_step(const char *p, uint32_t n)
+{
+    const list_t *l = &lists.l[lists.cur];
+    if (!l->n) {
+        pl.playing = 0;
+        return;
+    }
+    if (pl.count) {
+        if (!(pl.count & 3u))
+            click(pl.count == n, hands.click > 60u ? hands.click : 60);
+        pl.count--;
+        return;
+    }
+    if (!pl.left) {
+        const step_t *t;
+        pl.pos = pl.pos == 255u || pl.pos + 1u >= l->n ? 0 : (uint8_t)(pl.pos + 1u);
+        t = &l->st[pl.pos];
+        chord(t->root, t->qual);
+        pl.left = (uint16_t)(t->half * n / 2u);
+        pl.step = 0;
+    }
+    pl.step %= n;
+    if (hands.click && !(pl.step & 3u))
+        click(pl.step == 0, hands.click);
+    pat_step(p[pl.step]);
+    pl.step++;
+    pl.left--;
 }
 
 static void player_tick(void)
@@ -344,11 +405,15 @@ static void player_tick(void)
             uint32_t n = 0;
             while (p[n])
                 n++;
-            pl.step %= n;
             pl.by_pattern = 1;
-            pat_step(p[pl.step]);
+            if (pl.from_list)
+                list_step(p, n);
+            else {
+                pl.step %= n;
+                pat_step(p[pl.step]);
+                pl.step++;
+            }
             pl.by_pattern = 0;
-            pl.step++;
             pl.clock += 15.0f * GT_FS / ((float)hands.bpm * (float)GT_TICK);
         }
         pl.clock -= 1.0f;

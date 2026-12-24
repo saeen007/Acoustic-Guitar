@@ -6,7 +6,8 @@
 #include "player.h"
 
 #define SET_MAGIC 0x31544741u            /* "AGT1" */
-enum { M_CHORD, M_NOTE };
+#define LISTS_MAGIC 0x314C4741u          /* "AGL1" */
+enum { M_CHORD, M_NOTE, M_LIST };
 typedef struct {
     uint32_t magic;
     gt_params_t snd;
@@ -44,6 +45,15 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
                 r[k] *= lim;
             }
         }
+        if (pl.clk_amp > 1e-4f)
+            for (k = 0; k < GT_TICK; k++) {      /* the click, past the guitar's limiter */
+                float c = pl.clk_amp * fm_sin_turns(pl.clk_ph) / drive;
+                pl.clk_ph += pl.clk_inc;
+                pl.clk_ph -= pl.clk_ph >= 1.0f ? 1.0f : 0.0f;
+                pl.clk_amp *= 0.9965f;
+                l[k] += c;
+                r[k] += c;
+            }
         for (k = 0; k < GT_TICK; k++) {
             float a = l[k] * drive, b = r[k] * drive;
             if (fm_fabsf(a) > 0.7f)              /* a hard strum's peaks, rounded */
@@ -80,16 +90,50 @@ static int settings_ok(void)
         if (set.qual[i] >= NQ)
             return 0;
     return set.magic == SET_MAGIC && set.snd.type < GT_NTYPES && set.snd.pluck <= 100u && set.snd.tone <= 100u
-           && set.snd.sustain <= 100u && set.snd.room <= 100u && set.mode <= 1u && set.automatic <= 1u && set.ring <= 1u
+           && set.snd.sustain <= 100u && set.snd.room <= 100u && set.mode <= M_LIST && set.automatic <= 1u && set.ring <= 1u
            && set.capo <= 7u && set.pattern < NPAT && set.bpm >= 40u && set.bpm <= 220u && set.root < 12u
            && set.vol_chord <= 100u && set.vol_note <= 100u && set.octave >= -1 && set.octave <= 1;
 }
+static list_t *list(void) { return &lists.l[lists.cur]; }
+/* the list has a pattern, a tempo and a capo of its own */
+static uint8_t *p_pattern(void) { return set.mode == M_LIST ? &list()->pattern : &set.pattern; }
+static uint8_t *p_bpm(void) { return set.mode == M_LIST ? &list()->bpm : &set.bpm; }
+static uint8_t *p_capo(void) { return set.mode == M_LIST ? &list()->capo : &set.capo; }
+
+static void lists_defaults(void)
+{
+    uint32_t i;
+    lists = (lists_t){.magic = LISTS_MAGIC};
+    for (i = 0; i < NLISTS; i++)
+        lists.l[i].bpm = 96;
+    lists.l[0].n = 3;                    /* one to start from: Am two bars, F, G */
+    lists.l[0].st[0] = (step_t){9, Q_MIN, 4};
+    lists.l[0].st[1] = (step_t){5, Q_MAJ, 2};
+    lists.l[0].st[2] = (step_t){7, Q_MAJ, 2};
+}
+static int lists_ok(void)
+{
+    uint32_t i, k;
+    if (lists.magic != LISTS_MAGIC || lists.cur >= NLISTS || lists.click > 100u)
+        return 0;
+    for (i = 0; i < NLISTS; i++) {
+        const list_t *l = &lists.l[i];
+        if (l->n > LIST_MAX || l->pattern >= NPAT || l->bpm < 40u || l->bpm > 220u || l->capo > 7u)
+            return 0;
+        for (k = 0; k < l->n; k++)
+            if (l->st[k].root >= 12u || l->st[k].qual >= NQ || l->st[k].half < 1u || l->st[k].half > 16u)
+                return 0;
+    }
+    return 1;
+}
+
 static void settings_use(void)
 {
     gt_p = set.snd;
-    hands.capo = set.capo;
-    hands.pattern = set.pattern;
-    hands.bpm = set.bpm;
+    hands.capo = *p_capo();
+    hands.pattern = *p_pattern();
+    hands.bpm = *p_bpm();
+    hands.click = lists.click;
     hands.ring = set.ring;
     hands.vol_chord = set.vol_chord;
     hands.vol_note = set.vol_note;
@@ -99,6 +143,8 @@ void app_init(void)
 {
     if (plat_store_load(OBJ_SETTINGS, &set, sizeof set) != (int)sizeof set || !settings_ok())
         settings_defaults();
+    if (plat_store_load(OBJ_LISTS, &lists, sizeof lists) != (int)sizeof lists || !lists_ok())
+        lists_defaults();
     if (!set.ver) {
         set.ver = 1;
         set.vol_chord = 55;
@@ -127,6 +173,8 @@ static struct {
     char msg[2][24];
     uint32_t msg_until, keys, btn, drawn;
     uint8_t note_of[NKEYS], prs[NKEYS];  /* the note each held key plays (0: none) */
+    uint8_t cur, wiped;                  /* the list's chord under the knobs; FX held cleared it */
+    uint32_t fx_at, beat;                /* when FX went down; the beat on the screen */
     uint8_t playing, cpu, redraw, moving;
     uint8_t mix;                         /* EDIT: K1 and K2 are the two volumes */
     uint32_t fresh, far, key_at[NKEYS];  /* keys pressed this pass; a remote's; when each was pressed */
@@ -184,16 +232,32 @@ static void say_int(const char *a, int v)
     cat_int(t, v);
     app_say(a, t);
 }
-static void chord_name(char *t)
+static void name_of(char *t, uint32_t root, uint32_t qual)
 {
     t[0] = 0;
-    cat(t, PC_NAME[set.root]);
-    cat(t, Q_NAME[set.qual[set.root]]);
+    cat(t, PC_NAME[root]);
+    cat(t, Q_NAME[qual]);
+}
+/* the chord in hand: the one picked, or in LIST mode the list's, playing or under the knobs */
+static step_t chord_now(void)
+{
+    step_t t = {set.root, set.qual[set.root], 2};
+    if (set.mode == M_LIST && list()->n) {
+        uint32_t i = ui.playing && pl.pos < list()->n ? pl.pos : ui.cur;
+        t = list()->st[i < list()->n ? i : 0];
+    }
+    return t;
+}
+static void chord_name(char *t)
+{
+    step_t c = chord_now();
+    name_of(t, c.root, c.qual);
 }
 static void chord_post(void)
 {
     char t[12];
-    post(HE_CHORD, set.root, set.qual[set.root], 0);
+    step_t c = chord_now();
+    post(HE_CHORD, c.root, c.qual, 0);
     ui.redraw = 1;
     if (ann_on()) {
         chord_name(t);
@@ -207,9 +271,58 @@ static void chord_post(void)
 static const uint8_t STR_KEY[6] = {12, 14, 16, 18, 19, 21};
 static const uint8_t Q_KEY[6] = {13, 15, 17, 20, 22, 25};    /* m 7 maj7 m7 sus4 sus2; again: major */
 
+static int list_busy(void)               /* a list is changed only while it is not playing */
+{
+    if (ui.playing)
+        app_say("STOP", "TO EDIT");
+    return ui.playing;
+}
+static void list_add(uint32_t root)
+{
+    list_t *l = list();
+    uint32_t i, at = l->n ? ui.cur + 1u : 0;
+    if (l->n >= LIST_MAX) {
+        app_say("LIST", "FULL");
+        return;
+    }
+    for (i = l->n; i > at; i--)
+        l->st[i] = l->st[i - 1u];
+    l->st[at] = (step_t){(uint8_t)root, set.qual[root], 2};
+    l->n++;
+    ui.cur = (uint8_t)at;
+    set_dirty = 1;
+}
+static void list_remove(void)
+{
+    list_t *l = list();
+    uint32_t i;
+    if (!l->n)
+        return;
+    l->n--;
+    for (i = ui.cur; i < l->n; i++)
+        l->st[i] = l->st[i + 1u];
+    if (ui.cur && ui.cur >= l->n)
+        ui.cur--;
+    set_dirty = 1;
+}
+static void stop(void)
+{
+    if (ui.playing)
+        post(HE_PLAY, 0, 0, 0);
+    ui.playing = 0;
+}
+
 static void chord_key(uint32_t k, uint32_t v)
 {
     uint32_t i;
+    if (set.mode == M_LIST && k < 12u) {
+        if (list_busy())
+            return;
+        list_add((k + 5u) % 12u);
+        chord_post();
+        post(HE_STRUM, ST_DOWN, v, 0);
+        return;
+    }
     if (k < 12u) {
         set.root = (uint8_t)((k + 5u) % 12u);
         chord_post();
@@ -222,10 +335,15 @@ static void chord_key(uint32_t k, uint32_t v)
             post(HE_STRING, i, v, 0);
         if (k == Q_KEY[i]) {
             uint8_t *q = &set.qual[set.root];
+            if (set.mode == M_LIST) {
+                if (list_busy() || !list()->n)
+                    return;
+                q = &list()->st[ui.cur].qual;
+            }
             *q = *q == i + 1u ? Q_MAJ : (uint8_t)(i + 1u);
             set_dirty = 1;
             chord_post();
-            if (set.automatic && !ui.playing)
+            if ((set.automatic || set.mode == M_LIST) && !ui.playing)
                 post(HE_STRUM, ST_DOWN, v, 0);
         }
     }
@@ -252,14 +370,44 @@ static void button(uint32_t k)
     int v;
     switch (k) {
     case B_SEL:
-        set.mode ^= 1u;
+        if (set.mode == M_LIST)
+            stop();
+        set.mode = set.mode == M_CHORD ? M_NOTE : M_CHORD;
         set_dirty = 1;
+        if (set.mode == M_CHORD)
+            chord_post();
         app_say("MODE", set.mode == M_CHORD ? "CHORDS" : "NOTES");
         break;
+    case B_SEQ:
+        stop();
+        set.mode = set.mode == M_LIST ? M_CHORD : M_LIST;
+        set_dirty = 1;
+        ui.cur = list()->n ? (uint8_t)(list()->n - 1u) : 0;
+        chord_post();
+        app_say("MODE", set.mode == M_LIST ? "CHORD LIST" : "CHORDS");
+        break;
+    case B_FX:
+        if (set.mode != M_LIST || list_busy())
+            break;
+        ui.fx_at = plat_ms();
+        ui.wiped = 0;
+        app_say(list()->n ? "REMOVED" : "LIST", list()->n ? "" : "EMPTY");
+        list_remove();
+        chord_post();
+        break;
     case B_PLAY:
+        if (set.mode == M_LIST && !list()->n) {
+            app_say("ADD", "A CHORD FIRST");
+            break;
+        }
         ui.playing ^= 1u;
-        post(HE_PLAY, ui.playing, 0, 0);
-        app_say(ui.playing ? "PLAY" : "STOP", PAT[set.pattern].name);
+        settings_use();
+        post(HE_PLAY, ui.playing ? (set.mode == M_LIST ? 2u : 1u) : 0u, 0, 0);
+        if (set.mode == M_LIST && ui.playing) {
+            ui.redraw = 1;               /* (the count-in's own screen says it) */
+            ui.msg_until = 0;
+        } else
+            app_say(ui.playing ? "PLAY" : "STOP", PAT[*p_pattern()].name);
         break;
     case B_ARP:
         set.automatic ^= 1u;
@@ -286,7 +434,8 @@ static void button(uint32_t k)
         ui.redraw = 1;
         break;
     case B_SAVE:
-        if (plat_store_save(OBJ_SETTINGS, &set, sizeof set) == 0) {
+        v = plat_store_save(OBJ_SETTINGS, &set, sizeof set);
+        if (plat_store_save(OBJ_LISTS, &lists, sizeof lists) == 0 && v == 0) {
             set_dirty = 0;
             app_say("SAVED", "");
         } else
@@ -294,8 +443,8 @@ static void button(uint32_t k)
         break;
     case B_OCTDN: case B_OCTUP:
         v = k == B_OCTUP ? 1 : -1;
-        if (set.mode == M_CHORD)
-            step_u8(&set.capo, v, 0, 7, "CAPO");
+        if (set.mode != M_NOTE)
+            step_u8(p_capo(), v, 0, 7, "CAPO");
         else {
             v = clamp(set.octave + v, -1, 1);
             set_dirty |= v != set.octave;
@@ -307,17 +456,63 @@ static void button(uint32_t k)
     }
 }
 
+static void bars_text(char *t, uint32_t half)
+{
+    if (half == 1u)
+        cat(t, "1/2 BAR");
+    else {
+        cat_int(t, (int)half / 2);
+        cat(t, half > 2u ? " BARS" : " BAR");
+    }
+}
+static int list_turn(int k, int e)       /* LIST mode's own knobs; 0: not one of them */
+{
+    list_t *l = list();
+    char t[12] = "";
+    int v;
+    if (ui.mix && k != EN_K3 && k != EN_K4)
+        return 0;
+    switch (k) {
+    case EN_K1:                          /* which chord */
+        if (list_busy() || !l->n)
+            return 1;
+        ui.cur = (uint8_t)clamp((int)ui.cur + e, 0, l->n - 1);
+        chord_post();
+        return 1;
+    case EN_K2:                          /* how long: half a bar, then 1..8 bars */
+        if (list_busy() || !l->n)
+            return 1;
+        v = clamp(l->st[ui.cur].half / 2 + e, 0, 8);
+        l->st[ui.cur].half = (uint8_t)(v ? v * 2 : 1);
+        set_dirty = 1;
+        bars_text(t, l->st[ui.cur].half);
+        app_say(t, "");
+        return 1;
+    case EN_K3: step_u8(&lists.click, 5 * e, 0, 100, "CLICK"); return 1;
+    case EN_K4:
+        stop();
+        step_u8(&lists.cur, e, 0, NLISTS - 1, 0);
+        say_int("LIST", lists.cur + 1);
+        ui.cur = 0;
+        chord_post();
+        return 1;
+    default: return 0;
+    }
+}
+
 static void turn(int k, int e)
 {
+    if (set.mode == M_LIST && list_turn(k, e))
+        return;
     switch (k) {
-    case EN_SELECT: step_u8(&set.bpm, e, 40, 220, "TEMPO"); break;
+    case EN_SELECT: step_u8(p_bpm(), e, 40, 220, "TEMPO"); break;
     case EN_ALGO:
         step_u8(&set.snd.type, e, 0, GT_NTYPES - 1, 0);
         app_say("GUITAR", TYPE_NAME[set.snd.type]);
         break;
     case EN_PRESET:
-        step_u8(&set.pattern, e, 0, NPAT - 1, 0);
-        app_say("PATTERN", PAT[set.pattern].name);
+        step_u8(p_pattern(), e, 0, NPAT - 1, 0);
+        app_say("PATTERN", PAT[*p_pattern()].name);
         break;
     case EN_K1:
         if (ui.mix) {
@@ -350,7 +545,7 @@ static void key_down(uint32_t k, uint32_t v)
     if (ui.note_of[k])
         post(HE_OFF, ui.note_of[k], 0, 0);
     ui.note_of[k] = 0;
-    if (set.mode == M_CHORD)
+    if (set.mode != M_NOTE)
         chord_key(k, v);
     else {
         ui.note_of[k] = (uint8_t)(53 + (int)k + 12 * set.octave);
@@ -417,6 +612,15 @@ static void input(void)
     for (k = 0; k < NB; k++)
         if ((btn >> k & 1u) && !(ui.btn >> k & 1u))
             button(k);
+    if ((btn & 1u << B_FX) && set.mode == M_LIST && !ui.playing && !ui.wiped && ui.fx_at && plat_ms() - ui.fx_at > 1000u) {
+        ui.wiped = 1;                    /* held: the whole list goes */
+        list()->n = 0;
+        ui.cur = 0;
+        set_dirty = 1;
+        app_say("LIST", "CLEARED");
+    }
+    if (!(btn & 1u << B_FX))
+        ui.fx_at = 0;
     for (k = 0; k < NE; k++)
         if ((e = plat_enc((int)k)) != 0)
             turn((int)k, e);
@@ -427,20 +631,21 @@ static void input(void)
         ui.touched = 1;
     ui.btn = btn;
     lit = ui.keys;
-    if (set.mode == M_CHORD) {
-        lit |= 1u << ((set.root + 7u) % 12u);
-        if (set.qual[set.root])
-            lit |= 1u << Q_KEY[set.qual[set.root] - 1u];
+    if (set.mode != M_NOTE) {
+        step_t c = chord_now();
+        lit |= 1u << ((c.root + 7u) % 12u);
+        if (c.qual)
+            lit |= 1u << Q_KEY[c.qual - 1u];
         for (k = 0; k < 6u; k++)         /* the strings this chord uses; the others make no sound and stay dark */
-            if (shape_fret(set.qual[set.root], set.root, (int)k) >= 0)
+            if (shape_fret(c.qual, c.root, (int)k) >= 0)
                 lit |= 1u << STR_KEY[k];
         dim |= 1u << 23 | 1u << 24 | 1u << K_MUTE;
     }
     ui.lit = lit;
     plat_lights(btn | (ui.mix ? 1u << B_EDIT : 0u) | (set_dirty ? 1u << B_SAVE : 0u) | (ui.playing ? LED_PLAY_GREEN : 0u)
                     | (set.mode == M_CHORD && set.automatic ? 1u << B_ARP : 0u)
-                    | (set.mode == M_NOTE && set.ring ? 1u << B_ENV : 0u),
-                lit, 1u << B_SEL | 1u << B_PLAY | 1u << B_ARP | 1u << B_ENV | 1u << B_HOME | 1u << B_SAVE | 1u << B_EDIT | 1u << B_OCTDN
+                    | (set.mode == M_NOTE && set.ring ? 1u << B_ENV : 0u) | (set.mode == M_LIST ? 1u << B_SEQ : 0u),
+                lit, 1u << B_SEL | 1u << B_PLAY | 1u << B_ARP | 1u << B_ENV | 1u << B_HOME | 1u << B_SAVE | 1u << B_EDIT | 1u << B_SEQ | (set.mode == M_LIST ? 1u << B_FX : 0u) | 1u << B_OCTDN
                     | 1u << B_OCTUP, dim & ~lit, 1);
 }
 void app_input_only(void) { input(); }
@@ -528,10 +733,10 @@ static void draw_neck(void)              /* the canvas from screen row 62: 240 x
  * playing now lit */
 static void draw_steps(void)
 {
-    const char *p = PAT[set.pattern].step;
+    const char *p = PAT[*p_pattern()].step;
     int i, k;
     cv_begin(240, 14, C_BLACK);
-    for (i = 0; p[i] && set.mode == M_CHORD; i++) {
+    for (i = 0; p[i] && set.mode != M_NOTE; i++) {
         int x = 15 + i * 14;
         char c = p[i];
         uint16_t col = ui.playing && i == ui.step ? C_WHITE : c == 'D' || c == 'U' || c == 'B' ? C_DOT : C_MUTED;
@@ -551,6 +756,144 @@ static void draw_steps(void)
     cv_blit(0, 226);
 }
 
+/* ---- the list's screens */
+static void draw_grid(void)              /* the list while it is made: 118 rows from 62, four chords a row */
+{
+    const list_t *l = list();
+    int i, top = ui.cur / 4 > 2 ? ui.cur / 4 - 2 : 0;
+    char t[12];
+    cv_begin(240, 118, C_BLACK);
+    if (!l->n) {
+        cv_text(8, 24, &FONT_B, "PRESS A CHORD KEY", C_CREAM);
+        cv_text(8, 52, &FONT_XS, "F3 TO E4 ADD CHORDS TO THE LIST", C_MUTED);
+    }
+    for (i = top * 4; i < l->n && i < top * 4 + 12; i++) {
+        int x = 8 + (i % 4) * 57, y = (i / 4 - top) * 39, on = i == ui.cur;
+        const step_t *c = &l->st[i];
+        name_of(t, c->root, c->qual);
+        cv_rect(x, y, 53, 35, on ? C_DOT : C_WOOD);
+        cv_text(x + 5, text_w(&FONT_B, t) > 46 ? y + 3 : y - 1, text_w(&FONT_B, t) > 46 ? &FONT_XS : &FONT_B, t,
+                on ? C_BLACK : C_CREAM);
+        t[0] = 0;
+        bars_text(t, c->half);
+        cv_text(x + 5, y + 19, &FONT_XS, t, on ? C_BLACK : C_DOT);
+    }
+    cv_blit(0, 62);
+}
+
+/* a word as large as fits, 108 rows: written once at the canvas's corner, then spread over it from the far end */
+static void draw_huge(int y, const char *t, uint16_t c)
+{
+    int w = text_w(&FONT_L, t), k = w * 3 <= 236 ? 3 : w * 2 <= 236 ? 2 : 1, x0 = (240 - w * k) / 2, y0 = (108 - 36 * k) / 2, i, j;
+    cv_begin(240, 108, C_BLACK);
+    cv_text(0, 0, &FONT_L, t, c);
+    for (j = 107; j >= 0; j--)
+        for (i = 239; i >= 0; i--) {
+            int sx = i - x0, sy = j - y0;
+            cv_px[j * 240 + i] = sx >= 0 && sy >= 0 && sx < w * k && sy < 36 * k ? cv_px[sy / k * 240 + sx / k] : 0;
+        }
+    cv_blit(0, (uint32_t)y);
+}
+
+static uint32_t play_beat(void)          /* what the playing screen shows, as a number: it changes, the screen does */
+{
+    return pl.count ? 0x8000u | pl.count / 4u : (uint32_t)pl.pos << 8 | pl.left / 4u;
+}
+static void draw_beats(void)             /* the chord's beats: gone, now, to come; 24 rows from 128 */
+{
+    const list_t *l = list();
+    int n = 0, bar = 0, i, w, left = pl.left / 4 + 1;
+    const char *p = PAT[l->pattern].step;
+    while (p[bar])
+        bar++;
+    if (pl.pos < l->n)
+        n = l->st[pl.pos].half * bar / 8;
+    if (pl.count) {
+        n = bar / 4;
+        left = (pl.count + 3) / 4;
+    }
+    n = clamp(n, 1, 32);
+    w = 224 / n > 28 ? 28 : 224 / n;
+    cv_begin(240, 24, C_BLACK);
+    for (i = 0; i < n; i++) {
+        int x = 120 - n * w / 2 + i * w, big = i == n - left;
+        cv_rect(x + 1, big ? 2 : 6, w - 2, big ? 18 : 10, big ? C_WHITE : i < n - left ? C_WOOD2 : C_DOT);
+        if (i && i % (bar / 4) == 0)     /* a bar begins */
+            cv_rect(x - 1, 0, 1, 22, C_MUTED);
+    }
+    cv_blit(0, 128);
+}
+
+static void draw_play(void)              /* read from across a room, both hands on another guitar */
+{
+    const list_t *l = list();
+    char t[32] = "";
+    uint32_t in = pl.count, pos = pl.pos < l->n ? pl.pos : 0;
+    const step_t *c = &l->st[pos], *nx = in || pl.pos >= l->n ? &l->st[0] : &l->st[pos + 1u < l->n ? pos + 1u : 0];
+    int x, i, bars = 0, at = 8;
+    cv_begin(240, 20, C_BLACK);
+    if (plat_ms() < ui.msg_until) {
+        x = cv_text(8, 3, &FONT_XS, ui.msg[0], C_CREAM);
+        cv_text(x + 6, 3, &FONT_XS, ui.msg[1], C_DOT);
+    } else {
+        cat(t, "LIST ");
+        cat_int(t, lists.cur + 1);
+        x = cv_text(8, 3, &FONT_XS, t, C_DOT);
+        if (l->capo) {
+            t[0] = 0;
+            cat(t, "CAPO ");
+            cat_int(t, l->capo);
+            cv_text(x + 12, 3, &FONT_XS, t, C_CREAM);
+        }
+    }
+    t[0] = 0;
+    if (ui.cpu) {
+        cat(t, "CPU ");
+        cat_int(t, (int)plat_cpu_pct());
+        cat(t, "%");
+    } else {
+        cat(t, PAT[l->pattern].name);
+        cat(t, "  ");
+        cat_int(t, l->bpm);
+    }
+    cv_text(232 - text_w(&FONT_XS, t), 3, &FONT_XS, t, C_MUTED);
+    cv_blit(0, 0);
+    t[0] = 0;
+    if (in || pl.pos >= l->n) {          /* the count-in: 1 2 3 4 */
+        const char *p = PAT[l->pattern].step;
+        while (p[bars])
+            bars++;
+        cat_int(t, in ? bars / 4 - ((int)in + 3) / 4 + 1 : 1);
+        draw_huge(20, t, C_DOT);
+    } else {
+        name_of(t, c->root, c->qual);
+        draw_huge(20, t, C_CREAM);
+    }
+    keys_poll();
+    draw_beats();
+    cv_begin(240, 74, C_BLACK);
+    x = cv_text(8, 18, &FONT_B, in ? "FIRST" : "NEXT", C_MUTED);
+    name_of(t, nx->root, nx->qual);
+    x = cv_text(x + 12, 10, &FONT_L, t, C_DOT);
+    t[0] = 0;
+    bars_text(t, nx->half);
+    cv_text(232 - text_w(&FONT_XS, t), 24, &FONT_XS, t, C_MUTED);
+    bars = 0;
+    for (i = 0; i < l->n; i++)
+        bars += l->st[i].half;
+    for (i = 0; i < l->n; i++) {         /* the whole list, each chord as wide as it is long */
+        int to = 8;
+        int k, sum = 0;
+        for (k = 0; k <= i; k++)
+            sum += l->st[k].half;
+        to += 224 * sum / bars;
+        cv_rect(at, 58, to - at > 2 ? to - at - 1 : 1, 8, !in && i == (int)pos ? C_WHITE : C_WOOD);
+        at = to;
+    }
+    cv_blit(0, 152);
+    draw_steps();
+}
+
 static void draw(void)
 {
     char t[32] = "";
@@ -558,12 +901,27 @@ static void draw(void)
     uint32_t now = plat_ms();
     static const char *const KN[4] = {"PLUCK", "TONE", "SUSTAIN", "ROOM"};
     static const char *const MN[2] = {"CHORDS", "NOTES"};
-    const uint8_t kv[4] = {ui.mix ? set.vol_chord : set.snd.pluck, ui.mix ? set.vol_note : set.snd.tone, set.snd.sustain, set.snd.room};
+    static const char *const LN[4] = {"CHORD", "BARS", "CLICK", "LIST"};
+    const char *const *kn = set.mode == M_LIST ? LN : KN;
+    uint8_t kv[4] = {ui.mix ? set.vol_chord : set.snd.pluck, ui.mix ? set.vol_note : set.snd.tone, set.snd.sustain, set.snd.room};
+    if (set.mode == M_LIST && ui.playing) {
+        draw_play();
+        return;
+    }
+    if (set.mode == M_LIST) {
+        const list_t *l = list();
+        if (!ui.mix) {
+            kv[0] = l->n ? (uint8_t)((ui.cur + 1) * 100 / l->n) : 0;
+            kv[1] = l->n ? (uint8_t)(l->st[ui.cur].half * 100 / 16) : 0;
+        }
+        kv[2] = lists.click;
+        kv[3] = (uint8_t)((lists.cur + 1) * 100 / NLISTS);
+    }
     cv_begin(240, 62, C_BLACK);
     x = cv_text(8, 3, &FONT_XS, TYPE_NAME[set.snd.type], C_DOT);
-    if (set.capo && set.mode == M_CHORD) {
+    if (*p_capo() && set.mode != M_NOTE) {
         cat(t, "CAPO ");
-        cat_int(t, set.capo);
+        cat_int(t, *p_capo());
         cv_text(x + 12, 3, &FONT_XS, t, C_CREAM);
     }
     t[0] = 0;
@@ -571,6 +929,9 @@ static void draw(void)
         cat(t, "CPU ");
         cat_int(t, (int)plat_cpu_pct());
         cat(t, "%");
+    } else if (set.mode == M_LIST) {
+        cat(t, "LIST ");
+        cat_int(t, lists.cur + 1);
     } else
         cat(t, set.mode == M_CHORD ? "CHORDS" : "NOTES");
     cv_text(232 - text_w(&FONT_XS, t), 3, &FONT_XS, t, C_MUTED);
@@ -579,7 +940,16 @@ static void draw(void)
         cv_text(x + 8, 28, &FONT_B, ui.msg[1], C_DOT);
     } else {
         t[0] = 0;
-        if (set.mode == M_CHORD) {
+        if (set.mode == M_LIST) {
+            if (list()->n) {
+                chord_name(t);
+                cv_text(8, 21, &FONT_L, t, C_CREAM);
+                t[0] = 0;
+                bars_text(t, list()->st[ui.cur].half);
+                cv_text(232 - text_w(&FONT_B, t), 28, &FONT_B, t, C_DOT);
+            } else
+                cv_text(8, 28, &FONT_B, "EMPTY LIST", C_MUTED);
+        } else if (set.mode == M_CHORD) {
             chord_name(t);
             cv_text(8, 21, &FONT_L, t, C_CREAM);
             if (ui.playing) {
@@ -605,20 +975,23 @@ static void draw(void)
     }
     cv_blit(0, 0);
     keys_poll();
-    draw_neck();
+    if (set.mode == M_LIST)
+        draw_grid();
+    else
+        draw_neck();
     keys_poll();
     cv_begin(240, 46, C_BLACK);
     for (i = 0; i < 4; i++) {
         x = 8 + i * 58;
-        cv_text(x, 2, &FONT_XS, ui.mix && i < 2 ? MN[i] : KN[i], ui.mix && i < 2 ? C_CREAM : C_MUTED);
+        cv_text(x, 2, &FONT_XS, ui.mix && i < 2 ? MN[i] : kn[i], ui.mix && i < 2 ? C_CREAM : C_MUTED);
         cv_rect(x, 19, 50, 5, C_WOOD2);
         cv_rect(x, 19, (50 * kv[i] + 50) / 100, 5, C_DOT);
     }
     t[0] = 0;
-    if (set.mode == M_CHORD) {
-        cat(t, PAT[set.pattern].name);
+    if (set.mode != M_NOTE) {
+        cat(t, PAT[*p_pattern()].name);
         cat(t, "  ");
-        cat_int(t, set.bpm);
+        cat_int(t, *p_bpm());
         cat(t, " BPM");
     } else {
         cat(t, "OCTAVE ");
@@ -680,8 +1053,8 @@ void app_frame(void)
     if (ann_on() && ann_where()) {
         char t[48] = APP_NAME ". ", c[12];
         chord_name(c);
-        cat(t, set.mode == M_CHORD ? "CHORDS. " : "NOTES. ");
-        cat(t, set.mode == M_CHORD ? c : "");
+        cat(t, set.mode == M_CHORD ? "CHORDS. " : set.mode == M_LIST ? "CHORD LIST. " : "NOTES. ");
+        cat(t, set.mode != M_NOTE ? c : "");
         ann_say(t, 0, ANN_NOW);
     }
     ann_tick(now);
@@ -700,12 +1073,24 @@ void app_frame(void)
         if (!ui.redraw)
             draw_steps();
     }
+    if (set.mode == M_LIST && ui.playing) {
+        uint32_t b = play_beat();
+        if (b != ui.beat) {
+            if ((b ^ ui.beat) & 0xFF00u || b & 0x8000u)
+                ui.redraw = 1;           /* another chord, or the count-in's next number */
+            else if (!ui.redraw)
+                draw_beats();
+            ui.beat = b;
+        }
+    }
     if (ui.redraw) {
         ui.redraw = 0;
         draw();
         ui.drawn = now;
         return;
     }
+    if (set.mode == M_LIST)
+        return;
     for (s = 0; s < 6 && !ui.moving; s++)
         ui.moving = gt_level(s) > 0.022f;
     if (ui.moving && now - ui.drawn >= 50u) {    /* the strings swing: the neck alone, 20 times a second */
@@ -722,6 +1107,12 @@ int app_expect(const char *what, int *got)
     else if (!strcmp(what, "qual")) *got = set.qual[set.root];
     else if (!strcmp(what, "mode")) *got = set.mode;
     else if (!strcmp(what, "capo")) *got = set.capo;
+    else if (!strcmp(what, "listn")) *got = list()->n;
+    else if (!strcmp(what, "listcur")) *got = ui.cur;
+    else if (!strcmp(what, "half")) *got = list()->st[ui.cur].half;
+    else if (!strcmp(what, "pos")) *got = pl.count ? -1 : pl.pos;
+    else if (!strcmp(what, "slot")) *got = lists.cur;
+    else if (!strcmp(what, "bpm")) *got = hands.bpm;
     else if (!strcmp(what, "dirty")) *got = set_dirty;
     else if (!strcmp(what, "playing")) *got = pl.playing;
     else if (!strcmp(what, "volc")) *got = set.vol_chord;
