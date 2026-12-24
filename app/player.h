@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: MPL-2.0 */
 /* The hands: chord shapes, strums, patterns, and which string plays a note. All of it runs in the audio interrupt;
  * the main loop only posts events (post). Included by app.c. */
-enum { Q_MAJ, Q_MIN, Q_7, Q_MAJ7, Q_MIN7, Q_SUS4, Q_SUS2, NQ };
-static const char *const Q_NAME[NQ] = {"", "m", "7", "maj7", "m7", "sus4", "sus2"};
+enum { Q_MAJ, Q_MIN, Q_7, Q_MAJ7, Q_MIN7, Q_SUS4, Q_SUS2, Q_DIM, NQ };
+static const char *const Q_NAME[NQ] = {"", "m", "7", "maj7", "m7", "sus4", "sus2", "dim"};
 static const char *const PC_NAME[12] = {"C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"};
 
 /* the frets, low E to high e, as guitarists finger them; x: not played; a, b: 10, 11 */
@@ -14,6 +14,7 @@ static const char SHAPE[NQ][12][7] = {
     {"x35343", "x46454", "xx0211", "x68676", "022030", "131111", "242222", "353333", "464444", "x02010", "x13121", "x20202"},
     {"x33011", "x46674", "xx0233", "x68896", "022200", "133311", "244422", "330013", "466644", "x02230", "x13341", "x24452"},
     {"x30033", "x46644", "xx0230", "x68866", "024400", "xx3011", "x9bb99", "300033", "xbddbb", "x02200", "x13311", "x24422"},
+    {"x3454x", "x4565x", "xx0131", "xx1242", "xx2353", "xx3464", "xx4575", "xx5686", "xx6797", "x0121x", "x1232x", "x2343x"},
 };
 static int shape_fret(int q, int pc, int s)
 {
@@ -37,12 +38,27 @@ static const pat_t PAT[] = {
 };
 #define NPAT ((int)(sizeof PAT / sizeof PAT[0]))
 
+/* the drums' grooves: a bar of four beats, and one of three for a pattern in three. Kick x o (softer); snare x o, r the
+ * side stick; hats x o, O open, shaker s i. swing: at least this much of it */
+typedef struct { const char *name; uint8_t swing; const char *k4, *s4, *h4, *k3, *s3, *h3; } groove_t;
+static const groove_t GROOVE[] = {
+    {"OFF", 0, "", "", "", "", "", ""},
+    {"SOFT", 0, "x.......x.o.....", "....r.......r...", "s.i.s.i.s.i.s.i.", "x...........", "....r...r...", "s.i.s.i.s.i."},
+    {"POP", 0, "x.....x.x.......", "....x.......x...", "x.o.x.o.x.o.x.o.", "x.........o.", "....x...x...", "x.o.x.o.x.o."},
+    {"ROCK", 0, "x.......x.x.....", "....x.......x...", "x.x.x.x.x.x.x.x.", "x.....x.....", "........x...", "x.x.x.x.x.x."},
+    {"SHUFFLE", 100, "x.......x.....o.", "....x.......x...", "x.o.x.o.x.o.x.o.", "x.....o.....", "....x...x...", "x.o.x.o.x.o."},
+    {"COUNTRY", 0, "x.......x.......", "o.oxo.oxo.oxo.ox", "", "x...........", "o.oxo.oxo.ox", ""},
+    {"FUNK", 0, "x.x.......x..x..", "....x..o.o..x..o", "xoxoxoxoxoxoxoO.", "x.x.....x...", "....x..o.o..", "xoxoxoxoxoxo"},
+};
+#define NGROOVE ((int)(sizeof GROOVE / sizeof GROOVE[0]))
+
 typedef struct {                         /* what the UI sets and the render reads: single bytes */
     volatile uint8_t capo, pattern, bpm, ring;
     volatile uint8_t click;              /* the metronome, 0 off .. 100 */
+    volatile uint8_t groove, vol_drum, swing, fills;
     volatile uint8_t vol_chord, vol_note;    /* 0..100: strums and patterns; single strings and notes */
 } hands_t;
-static hands_t hands = {0, 0, 96, 0, 0, 55, 90};
+static hands_t hands = {.bpm = 96, .vol_drum = 60, .vol_chord = 55, .vol_note = 90};
 #define VOL_UNITY 63
 
 /* the chord lists: what the guitar plays over and over while someone practises. The main loop changes one only while it
@@ -82,6 +98,8 @@ static struct {
     uint8_t from_list;                   /* playing the list, not one chord */
     volatile uint8_t pos;                /* the list's chord now */
     volatile uint16_t left, count;       /* sixteenths left of it; of the count-in */
+    uint32_t bar;                        /* bars played, for the drums' fills */
+    uint8_t filled;                      /* the last bar ended in one */
     float clk_amp, clk_ph, clk_inc;      /* the click sounding now */
     float clock, lfo, wheel, hand;
     uint32_t rnd;
@@ -324,6 +342,8 @@ static void player_events(void)
             pl.left = 0;
             pl.pos = 255;                /* (the next one is the first) */
             pl.count = 0;
+            pl.bar = 0;
+            pl.filled = 0;
             if (pl.from_list) {
                 const char *p = PAT[hands.pattern].step;
                 while (p[pl.count])
@@ -346,6 +366,49 @@ static void click(int accent, int vol)
     pl.clk_inc = (accent ? 1760.0f : 1320.0f) / GT_FS;
 }
 
+static char at_step(const char *p, uint32_t k)
+{
+    uint32_t i;
+    for (i = 0; i < k && p[i]; i++)
+        ;
+    return p[i];
+}
+/* the drums' sixteenth k of a bar of n; every fourth bar ends in a fill, and an open hat marks what follows */
+static void drum_step(uint32_t k, uint32_t n)
+{
+    const groove_t *g = &GROOVE[hands.groove < NGROOVE ? hands.groove : 0];
+    int three = n == 12u, fill = hands.fills && (pl.bar & 3u) == 3u && k + 4u >= n, v = (int)pl_rand(11) - 5;
+    char c;
+    if (!hands.groove)
+        return;
+    c = at_step(three ? g->k3 : g->k4, k);
+    if (c == 'x' || c == 'o')
+        dr_hit(DR_KICK, (c == 'x' ? 112 : 84) + v);
+    c = at_step(three ? g->s3 : g->s4, k);
+    if (fill) {
+        int up = (int)(k + 4u - n) * 9;
+        dr_hit(hands.groove == 1u ? DR_STICK : DR_SNARE, 74 + up + v);
+    } else if (c == 'x' || c == 'o')
+        dr_hit(DR_SNARE, (c == 'x' ? 104 : 50) + v);
+    else if (c == 'r')
+        dr_hit(DR_STICK, 100 + v);
+    c = at_step(three ? g->h3 : g->h4, k);
+    if (k == 0 && pl.filled && hands.groove != 1u)
+        c = 'O';
+    if (c == 'x' || c == 'o')
+        dr_hit(DR_HAT, (c == 'x' ? 96 : 66) + v);
+    else if (c == 'O')
+        dr_hit(DR_OPEN, 96 + v);
+    else if (c == 's' || c == 'i')
+        dr_hit(DR_SHAKER, (c == 's' ? 98 : 72) + v);
+    if (k == 0)
+        pl.filled = 0;
+    if (fill)
+        pl.filled = 1;
+    if (k + 1u == n)
+        pl.bar++;
+}
+
 /* a sixteenth of the list, a bar of n: the count-in, then its chords in turn, each from the pattern's start */
 static void list_step(const char *p, uint32_t n)
 {
@@ -366,11 +429,14 @@ static void list_step(const char *p, uint32_t n)
         t = &l->st[pl.pos];
         chord(t->root, t->qual);
         pl.left = (uint16_t)(t->half * n / 2u);
+        if (!pl.pos)
+            pl.bar = 0;                  /* the fills keep to the list's own fours */
         pl.step = 0;
     }
     pl.step %= n;
     if (hands.click && !(pl.step & 3u))
         click(pl.step == 0, hands.click);
+    drum_step(pl.step, n);
     pat_step(p[pl.step]);
     pl.step++;
     pl.left--;
@@ -402,7 +468,7 @@ static void player_tick(void)
     if (pl.playing) {
         if (pl.clock <= 0.0f) {
             const char *p = PAT[hands.pattern].step;
-            uint32_t n = 0;
+            uint32_t n = 0, counting = pl.count;
             while (p[n])
                 n++;
             pl.by_pattern = 1;
@@ -410,11 +476,18 @@ static void player_tick(void)
                 list_step(p, n);
             else {
                 pl.step %= n;
+                drum_step(pl.step, n);
                 pat_step(p[pl.step]);
                 pl.step++;
             }
             pl.by_pattern = 0;
-            pl.clock += 15.0f * GT_FS / ((float)hands.bpm * (float)GT_TICK);
+            {   /* swung, the first half of each beat is the longer: at 100, two thirds of it */
+                uint32_t sw = GROOVE[hands.groove < NGROOVE ? hands.groove : 0].swing, at = (pl.step + 3u) & 3u;
+                float f = (float)(sw > hands.swing ? sw : hands.swing) * (1.0f / 300.0f);
+                if (counting)
+                    f = 0.0f;
+                pl.clock += 15.0f * GT_FS / ((float)hands.bpm * (float)GT_TICK) * (at < 2u ? 1.0f + f : 1.0f - f);
+            }
         }
         pl.clock -= 1.0f;
     }

@@ -23,7 +23,7 @@ a key you press plays at once.
 | F3 to E4, the lower 12 | Pick the chord: F key = F, G key = G and so on. The key strums it too, harder when you hit it harder |
 | F4 G4 A4 B4 C5 D5 | The six strings, low E to high e. Lit: the ones this chord uses. Dark: silent in this chord |
 | E5 / F5 / G5 | Strum down / strum up / muted chuck |
-| Black keys above F4 | The chord's kind: F# m, G# 7, A# maj7, C# m7, D# sus4, F# (top) sus2. Press it again for major |
+| Black keys above F4 | The chord's kind: F# m, G# 7, A# maj7, C# m7, D# sus4, F# (top) sus2. Press it again for major. Diminished chords come from the key circle (LFO) |
 
 Each root remembers its kind. They start as the ones used most: Em, Am, Bm, F#m, C#m and Abm are minor, the rest major.
 
@@ -62,7 +62,38 @@ WALTZ pattern a bar is three beats. List 1 starts as Am, F, G. SEQ again goes ba
 ## Notes (press SEL)
 
 All 27 keys play single notes, each on the string a guitarist would likely use, six at once. Press harder into a held
-key (F3 to C5) for vibrato. OCT- / OCT+ change the octave. ENV lets notes ring after you let go.
+key (F3 to C5) for vibrato. OCT- / OCT+ change the octave. ARP lets notes ring after you let go.
+
+## Which chords go together (press LFO, in any mode)
+
+![The circle](docs/img/circle.png)
+
+Pick a key and the circle shows its seven chords, numbered 1 to 7, with their types: majors outside, minors inside, the
+diminished one in the middle. The chord in hand is white. Their keys light up on the keyboard and each gives the right
+type by itself, so any lit key sounds right. It works in the chord list too: every chord you add comes with its type.
+In NOTES the key's scale lights up instead.
+
+| Knob | What it does |
+| --- | --- |
+| K1 KEY | Moves round the circle: C, G, D, A and so on |
+| K2 SCALE | Left major, right minor (the natural minor) |
+| K3 7THS | Left plain chords, right sevenths |
+
+A black key above F4 still changes the chord in hand, such as 5 to a 7 in a minor key. LFO again brings your own chord
+types back.
+
+## Drums (press ENV, in any mode)
+
+They play with PLAY, along with the strumming or the chord list.
+
+| Knob | What it does |
+| --- | --- |
+| K1 DRUMS | Off, Soft, Pop, Rock, Shuffle, Country, Funk |
+| K2 VOLUME | The drums' own volume |
+| K3 SWING | Straight to a full shuffle, for the guitar and the drums. The Shuffle groove always swings |
+| K4 FILLS | A fill at the end of every fourth bar |
+
+For drums alone, press EDIT and turn the chords' volume (K1) down. With the WALTZ pattern they play in three.
 
 ## Effects (press FX, in any mode)
 

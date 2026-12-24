@@ -1,0 +1,83 @@
+# the circle in use, then the drums
+master 4096
+wait 1200
+tap HOME
+wait 500
+tap LFO
+turn K1 1
+wait 1500
+expect key 1
+key 4 down 100
+wait 60
+key 4 up
+expect handroot 9
+expect kind 1
+shot circle-g.png
+# a black key changes its kind for now; the root's own is kept
+tapkey 15
+expect kind 2
+tap LFO
+expect kind 1
+# E minor: the same circle; and in a list, the key's chords go in with their kinds
+tap LFO
+turn K2 1
+turn K3 1
+wait 1500
+shot circle-em.png
+tapkey 1
+expect kind 7
+wait 1500
+shot circle-dim.png
+turn K3 -1
+tap SEQ
+turn K4 1
+tapkey 11
+expect listn 4
+expect kind 1
+tapkey 2
+expect kind 0
+tapkey 1
+expect kind 7
+wait 1500
+shot circle-list.png
+tap REC
+tap REC
+tap REC
+expect listn 3
+tap LFO
+tap SEQ
+# notes: the scale is lit; ARP lets notes ring there
+tap LFO
+tap SEL
+wait 1500
+shot circle-notes.png
+tap ARP
+expect ring 1
+tap ARP
+tap SEL
+tap LFO
+# the drums
+tap ENV
+turn K1 3
+expect groove 3
+wait 1500
+shot drums.png
+peakreset
+tap PLAY
+wait 12000
+expect playing 1
+expect peak_db_max 0
+turn K1 -9
+expect groove 0
+tap PLAY
+turn K1 9
+expect groove 6
+turn PRESET 4
+tap PLAY
+wait 4000
+tap HOME
+tap SAVE
+reboot
+wait 1500
+expect groove 6
+expect key 1

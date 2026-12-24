@@ -4,6 +4,7 @@
 #include "fastmath.h"
 #include "guitar.h"
 #include "fx.h"
+#include "drums.h"
 #include "player.h"
 
 #define SET_MAGIC 0x31544741u            /* "AGT1" */
@@ -17,8 +18,11 @@ typedef struct {
     uint8_t qual[12];                    /* each root's chord, by pitch class from C */
     uint8_t ver, vol_chord, vol_note;    /* ver 0: saved by 0.1, before the two volumes; 1: before the effects */
     uint8_t fx[NFX];                     /* 0..100; the EQ's middle is 50 */
+    uint8_t key, minor, sevenths;        /* the key: its place on the circle of fifths, 0 C (A minor) .. 11 F (D minor) */
+    uint8_t groove, vol_drum, swing, fills, rsv;
 } settings_t;
-#define SETTINGS_OLD 32                  /* its size before the effects */
+#define SETTINGS_V0 32                   /* its size before the effects */
+#define SETTINGS_V2 36                   /* and before the key and the drums */
 static settings_t set;
 static uint8_t set_dirty, intro_due;     /* unsaved changes; the camp fire not shown yet */
 
@@ -35,6 +39,10 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
         player_tick();
         gt_tick(l, r);
         fx_tick(l, r, set.fx, hands.bpm);
+        {
+            float g = (float)hands.vol_drum * 0.01f;
+            dr_tick(l, r, 1.45f * g * g / drive);
+        }
         {   /* the limiter: this tick's peak is known before it sounds, so the gain is down in time */
             float pk = 0.0f, to, st;
             for (k = 0; k < GT_TICK; k++)
@@ -74,6 +82,7 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
 void app_panic(void)
 {
     gt_reset();
+    dr_reset();
     fx_reset();
     player_reset();
 }
@@ -84,7 +93,7 @@ static void settings_defaults(void)
     static const uint8_t Q[12] = {Q_MAJ, Q_MIN, Q_MAJ, Q_MAJ, Q_MIN, Q_MAJ, Q_MIN, Q_MAJ, Q_MIN, Q_MIN, Q_MAJ, Q_MIN};
     uint32_t i;
     set = (settings_t){.magic = SET_MAGIC, .snd = {GT_JUMBO, 45, 55, 70, 25}, .automatic = 1, .bpm = 96, .root = 7,
-                       .ver = 2, .vol_chord = 55, .vol_note = 90, .fx = {0, 0, 0, 50}};
+                       .ver = 3, .vol_chord = 55, .vol_note = 90, .fx = {0, 0, 0, 50}, .vol_drum = 60, .fills = 1};
     for (i = 0; i < 12u; i++)
         set.qual[i] = Q[i];
 }
@@ -97,6 +106,9 @@ static int settings_ok(void)
     for (i = 0; i < NFX; i++)
         if (set.fx[i] > 100u)
             return 0;
+    if (set.key >= 12u || set.minor > 1u || set.sevenths > 1u || set.groove >= NGROOVE || set.vol_drum > 100u || set.swing > 100u
+        || set.fills > 1u)
+        return 0;
     return set.magic == SET_MAGIC && set.snd.type < GT_NTYPES && set.snd.pluck <= 100u && set.snd.tone <= 100u
            && set.snd.sustain <= 100u && set.snd.room <= 100u && set.mode <= M_LIST && set.automatic <= 1u && set.ring <= 1u
            && set.capo <= 7u && set.pattern < NPAT && set.bpm >= 40u && set.bpm <= 220u && set.root < 12u
@@ -143,6 +155,10 @@ static void settings_use(void)
     hands.bpm = *p_bpm();
     hands.click = lists.click;
     hands.ring = set.ring;
+    hands.groove = set.groove;
+    hands.vol_drum = set.vol_drum;
+    hands.swing = set.swing;
+    hands.fills = set.fills;
     hands.vol_chord = set.vol_chord;
     hands.vol_note = set.vol_note;
 }
@@ -150,9 +166,14 @@ static void settings_use(void)
 void app_init(void)
 {
     int got = plat_store_load(OBJ_SETTINGS, &set, sizeof set);
-    if (got == SETTINGS_OLD) {
+    if (got == SETTINGS_V0) {
         set.fx[FX_CHORUS] = set.fx[FX_ECHO] = set.fx[FX_HALL] = 0;
         set.fx[FX_EQ] = 50;
+    }
+    if (got == SETTINGS_V0 || got == SETTINGS_V2) {
+        set.key = set.minor = set.sevenths = set.groove = set.swing = set.rsv = 0;
+        set.vol_drum = 60;
+        set.fills = 1;
         got = (int)sizeof set;
     }
     if (got != (int)sizeof set || !settings_ok())
@@ -163,9 +184,10 @@ void app_init(void)
         set.vol_chord = 55;
         set.vol_note = 90;
     }
-    set.ver = 2;
+    set.ver = 3;
     player_reset();
     gt_reset();
+    dr_reset();
     fx_reset();
     settings_use();
     intro_due = 1;
@@ -184,7 +206,7 @@ void app_init(void)
 #include "scene.h"
 #define INTRO_MS 5200u
 
-enum { P_SOUND, P_VOL, P_FX };
+enum { P_SOUND, P_VOL, P_FX, P_KEY, P_DRUM };
 static struct {
     char msg[2][24];
     uint32_t msg_until, keys, btn, drawn;
@@ -192,7 +214,9 @@ static struct {
     uint8_t cur, wiped;                  /* the list's chord under the knobs; REC held cleared it */
     uint32_t del_at, beat;               /* when REC went down; the beat on the screen */
     uint8_t playing, cpu, redraw, moving;
-    uint8_t mix;                         /* the knobs' page: 0 the sound, P_VOL (EDIT) K1 and K2 the volumes, P_FX */
+    uint8_t mix;                         /* the knobs' page: 0 the sound, P_VOL (EDIT) K1 and K2 the volumes, P_FX,
+                                          * P_KEY (LFO: the circle of the key's chords), P_DRUM (ENV) */
+    uint8_t kind;                        /* with the circle on: the kind of the chord in hand */
     uint32_t fresh, far, key_at[NKEYS];  /* keys pressed this pass; a remote's; when each was pressed */
     uint8_t touched;
     uint32_t lit;                        /* the keys lit now */
@@ -248,10 +272,53 @@ static void say_int(const char *a, int v)
     cat_int(t, v);
     app_say(a, t);
 }
+/* ---- the key and its seven chords. On the circle of fifths they sit together: the key's place p and its two
+ * neighbours, major outside, minor inside, and the diminished one at p */
+static uint32_t c5_major(uint32_t p) { return p * 7u % 12u; }
+static uint32_t c5_minor(uint32_t p) { return (p * 7u + 9u) % 12u; }
+static uint32_t c5_dim(uint32_t p) { return (p * 7u + 11u) % 12u; }
+
+/* root in the key: its number 1..7 and *q its kind; 0 outside it */
+static int key_degree(uint32_t root, uint8_t *q)
+{
+    static const uint8_t OUT[2][3] = {{4, 1, 5}, {6, 3, 7}}, IN[2][3] = {{2, 6, 3}, {4, 1, 5}};
+    uint32_t i;
+    for (i = 0; i < 3u; i++) {
+        uint32_t p = (set.key + 11u + i) % 12u;
+        if (c5_major(p) == root) {
+            *q = !set.sevenths ? Q_MAJ : i == 2u ? Q_7 : Q_MAJ7;
+            return OUT[set.minor][i];
+        }
+        if (c5_minor(p) == root) {
+            *q = set.sevenths ? Q_MIN7 : Q_MIN;
+            return IN[set.minor][i];
+        }
+    }
+    if (c5_dim(set.key) == root) {
+        *q = Q_DIM;
+        return set.minor ? 2 : 7;
+    }
+    return 0;
+}
+/* the kind a chord key gives: the key's own with the circle on, else the one the root remembers */
+static uint8_t kind_for(uint32_t root)
+{
+    uint8_t q = set.qual[root];
+    if (ui.mix == P_KEY)
+        key_degree(root, &q);
+    return q;
+}
+/* spelled as the key spells them: sharps from C round to F#, flats the other way */
+static const char *pc_name(uint32_t pc)
+{
+    static const char *const SHARP[12] = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"},
+                             *const FLAT[12] = {"C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"};
+    return ui.mix != P_KEY ? PC_NAME[pc] : set.key < 7u ? SHARP[pc] : FLAT[pc];
+}
 static void name_of(char *t, uint32_t root, uint32_t qual)
 {
     t[0] = 0;
-    cat(t, PC_NAME[root]);
+    cat(t, pc_name(root));
     cat(t, Q_NAME[qual]);
 }
 /* the chord in hand: the one picked, or in LIST mode the list's, playing or under the knobs */
@@ -261,7 +328,8 @@ static step_t chord_now(void)
     if (set.mode == M_LIST && list()->n) {
         uint32_t i = ui.playing && pl.pos < list()->n ? pl.pos : ui.cur;
         t = list()->st[i < list()->n ? i : 0];
-    }
+    } else if (ui.mix == P_KEY)
+        t.qual = ui.kind;
     return t;
 }
 static void chord_name(char *t)
@@ -303,7 +371,7 @@ static void list_add(uint32_t root)
     }
     for (i = l->n; i > at; i--)
         l->st[i] = l->st[i - 1u];
-    l->st[at] = (step_t){(uint8_t)root, set.qual[root], 2};
+    l->st[at] = (step_t){(uint8_t)root, kind_for(root), 2};
     l->n++;
     ui.cur = (uint8_t)at;
     set_dirty = 1;
@@ -341,6 +409,7 @@ static void chord_key(uint32_t k, uint32_t v)
     }
     if (k < 12u) {
         set.root = (uint8_t)((k + 5u) % 12u);
+        ui.kind = kind_for(set.root);
         chord_post();
         if (set.automatic && !ui.playing)
             post(HE_STRUM, ST_DOWN, v, 0);
@@ -350,7 +419,7 @@ static void chord_key(uint32_t k, uint32_t v)
         if (k == STR_KEY[i])
             post(HE_STRING, i, v, 0);
         if (k == Q_KEY[i]) {
-            uint8_t *q = &set.qual[set.root];
+            uint8_t *q = ui.mix == P_KEY ? &ui.kind : &set.qual[set.root];
             if (set.mode == M_LIST) {
                 if (list_busy() || !list()->n)
                     return;
@@ -381,6 +450,19 @@ static void step_u8(uint8_t *p, int d, int lo, int hi, const char *name)
         say_int(name, v);
 }
 
+/* a page button: its page on, or the mode's own knobs back */
+static void page(uint32_t p, const char *name)
+{
+    int was = ui.mix == P_KEY;
+    ui.mix = ui.mix == p ? P_SOUND : (uint8_t)p;
+    if (was || ui.mix == P_KEY) {        /* the chord in hand takes its kind from the key, or from its own again */
+        ui.kind = kind_for(set.root);
+        if (!ui.playing && set.mode != M_NOTE)
+            chord_post();
+    }
+    app_say("KNOBS", ui.mix ? name : set.mode == M_LIST ? "LIST" : "SOUND");
+}
+
 static void button(uint32_t k)
 {
     int v;
@@ -397,15 +479,15 @@ static void button(uint32_t k)
     case B_SEQ:
         stop();
         set.mode = set.mode == M_LIST ? M_CHORD : M_LIST;
-        ui.mix = P_SOUND;                /* each mode opens on its own knobs */
+        if (ui.mix != P_KEY)
+            ui.mix = P_SOUND;            /* each mode opens on its own knobs, or keeps the circle */
         set_dirty = 1;
         ui.cur = list()->n ? (uint8_t)(list()->n - 1u) : 0;
         chord_post();
         app_say("MODE", set.mode == M_LIST ? "CHORD LIST" : "CHORDS");
         break;
     case B_FX:
-        ui.mix = ui.mix == P_FX ? P_SOUND : P_FX;
-        app_say("KNOBS", ui.mix ? "EFFECTS" : set.mode == M_LIST ? "LIST" : "SOUND");
+        page(P_FX, "EFFECTS");
         break;
     case B_REC:
         if (set.mode != M_LIST || list_busy())
@@ -431,18 +513,24 @@ static void button(uint32_t k)
             app_say(ui.playing ? "PLAY" : "STOP", PAT[*p_pattern()].name);
         break;
     case B_ARP:
+        if (set.mode == M_NOTE) {
+            set.ring ^= 1u;
+            set_dirty = 1;
+            app_say("NOTES", set.ring ? "RING ON" : "STOP");
+            break;
+        }
         set.automatic ^= 1u;
         set_dirty = 1;
         app_say("CHORD KEYS", set.automatic ? "STRUM" : "SILENT");
         break;
     case B_ENV:
-        set.ring ^= 1u;
-        set_dirty = 1;
-        app_say("NOTES", set.ring ? "RING ON" : "STOP");
+        page(P_DRUM, "DRUMS");
+        break;
+    case B_LFO:
+        page(P_KEY, "KEY");
         break;
     case B_EDIT:
-        ui.mix = ui.mix == P_VOL ? P_SOUND : P_VOL;
-        app_say("KNOBS", ui.mix ? "VOLUMES" : set.mode == M_LIST ? "LIST" : "SOUND");
+        page(P_VOL, "VOLUMES");
         break;
     case B_HOME:
         ui.playing = 0;
@@ -491,7 +579,7 @@ static int list_turn(int k, int e)       /* LIST mode's own knobs; 0: not one of
     list_t *l = list();
     char t[12] = "";
     int v;
-    if (ui.mix == P_FX || (ui.mix && k != EN_K3 && k != EN_K4))
+    if (ui.mix >= P_FX || (ui.mix && k != EN_K3 && k != EN_K4))
         return 0;
     switch (k) {
     case EN_K1:                          /* which chord */
@@ -525,6 +613,40 @@ static void turn(int k, int e)
 {
     if (set.mode == M_LIST && list_turn(k, e))
         return;
+    if (ui.mix == P_KEY && k >= EN_K1 && k <= EN_K4) {
+        char t[16] = "";
+        int up = e > 0;
+        if (k == EN_K1)
+            set.key = (uint8_t)(((int)set.key + e % 12 + 12) % 12);      /* round the circle, no end to it */
+        else if (k == EN_K2)
+            set.minor = (uint8_t)up;
+        else if (k == EN_K3)
+            set.sevenths = (uint8_t)up;
+        else
+            return;
+        set_dirty = 1;
+        cat(t, pc_name(set.minor ? c5_minor(set.key) : c5_major(set.key)));
+        cat(t, set.minor ? " MINOR" : " MAJOR");
+        if (k == EN_K3)
+            app_say("CHORDS", set.sevenths ? "7THS" : "PLAIN");
+        else
+            app_say("KEY", t);
+        return;
+    }
+    if (ui.mix == P_DRUM && k >= EN_K1 && k <= EN_K4) {
+        if (k == EN_K1) {
+            step_u8(&set.groove, e, 0, NGROOVE - 1, 0);
+            app_say("DRUMS", GROOVE[set.groove].name);
+        } else if (k == EN_K2)
+            step_u8(&set.vol_drum, 2 * e, 0, 100, "DRUM VOL");
+        else if (k == EN_K3)
+            step_u8(&set.swing, 5 * e, 0, 100, "SWING");
+        else {
+            step_u8(&set.fills, e, 0, 1, 0);
+            app_say("FILLS", set.fills ? "ON" : "OFF");
+        }
+        return;
+    }
     if (ui.mix == P_FX && k >= EN_K1 && k <= EN_K4) {
         static const char *const FN[NFX] = {"CHORUS", "ECHO", "REVERB", 0};
         uint32_t i = (uint32_t)(k - EN_K1);
@@ -669,17 +791,24 @@ static void input(void)
         step_t c = chord_now();
         lit |= 1u << ((c.root + 7u) % 12u);
         if (c.qual)
-            lit |= 1u << Q_KEY[c.qual - 1u];
+            lit |= c.qual <= 6u ? 1u << Q_KEY[c.qual - 1u] : 0u;
         for (k = 0; k < 6u; k++)         /* the strings this chord uses; the others make no sound and stay dark */
             if (shape_fret(c.qual, c.root, (int)k) >= 0)
                 lit |= 1u << STR_KEY[k];
         dim |= 1u << 23 | 1u << 24 | 1u << K_MUTE;
     }
+    if (ui.mix == P_KEY)                 /* the key's own: seven chords, or in NOTES its scale all the way up */
+        for (k = 0; k < (set.mode == M_NOTE ? (uint32_t)NKEYS : 12u); k++) {
+            uint8_t q;
+            if (key_degree((k + 5u) % 12u, &q))
+                lit |= 1u << k;
+        }
     ui.lit = lit;
-    plat_lights(btn | (ui.mix == P_VOL ? 1u << B_EDIT : 0u) | (ui.mix == P_FX ? 1u << B_FX : 0u) | (set_dirty ? 1u << B_SAVE : 0u) | (ui.playing ? LED_PLAY_GREEN : 0u)
+    plat_lights(btn | (ui.mix == P_VOL ? 1u << B_EDIT : 0u) | (ui.mix == P_FX ? 1u << B_FX : 0u) | (ui.mix == P_KEY ? 1u << B_LFO : 0u)
+                    | (ui.mix == P_DRUM ? 1u << B_ENV : 0u) | (set_dirty ? 1u << B_SAVE : 0u) | (ui.playing ? LED_PLAY_GREEN : 0u)
                     | (set.mode == M_CHORD && set.automatic ? 1u << B_ARP : 0u)
-                    | (set.mode == M_NOTE && set.ring ? 1u << B_ENV : 0u) | (set.mode == M_LIST ? 1u << B_SEQ : 0u),
-                lit, 1u << B_SEL | 1u << B_PLAY | 1u << B_ARP | 1u << B_ENV | 1u << B_HOME | 1u << B_SAVE | 1u << B_EDIT | 1u << B_SEQ | 1u << B_FX | (set.mode == M_LIST ? 1u << B_REC : 0u) | 1u << B_OCTDN
+                    | (set.mode == M_NOTE && set.ring ? 1u << B_ARP : 0u) | (set.mode == M_LIST ? 1u << B_SEQ : 0u),
+                lit, 1u << B_SEL | 1u << B_PLAY | 1u << B_ARP | 1u << B_ENV | 1u << B_LFO | 1u << B_HOME | 1u << B_SAVE | 1u << B_EDIT | 1u << B_SEQ | 1u << B_FX | (set.mode == M_LIST ? 1u << B_REC : 0u) | 1u << B_OCTDN
                     | 1u << B_OCTUP, dim & ~lit, 1);
 }
 void app_input_only(void) { input(); }
@@ -815,6 +944,95 @@ static void draw_grid(void)              /* the list while it is made: 118 rows 
     cv_blit(0, 62);
 }
 
+/* the circle of fifths, turned so the key is at the top: majors outside, their minors inside, and at the hub the
+ * diminished one. The key's seven chords are lit and numbered; the one in hand is white. Rows 0 to 180 */
+#define WC_X 120
+#define WC_Y 91
+static void wheel_cell(int x, int y, uint32_t root, uint32_t q, int deg, uint16_t ink)
+{
+    /* the unlit ones as a printed circle has them */
+    static const char *const MAJ[12] = {"C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"},
+                             *const MIN[12] = {"C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "Bb", "B"};
+    char t[12] = "", n[2] = {(char)('0' + deg), 0};
+    cat(t, deg ? pc_name(root) : q == Q_MIN ? MIN[root] : MAJ[root]);
+    cat(t, q == Q_MIN ? "m" : q == Q_DIM ? "dim" : "");
+    if (deg)
+        cv_text(x - text_w(&FONT_XS, n) / 2, y - 15, &FONT_XS, n, ink);
+    cv_text(x - text_w(&FONT_XS, t) / 2, deg ? y - 2 : y - 8, &FONT_XS, t, ink);
+}
+static void draw_circle(void)
+{
+    static const float SX[12] = {0, .5f, .866f, 1, .866f, .5f, 0, -.5f, -.866f, -1, -.866f, -.5f};
+    step_t in = chord_now();
+    int y0, x, y, i;
+    uint8_t q;
+    char t[16];
+    for (y0 = 0; y0 < 180; y0 += 90) {
+        cv_begin(240, 90, C_BLACK);
+        for (y = 0; y < 90; y++)
+            for (x = WC_X - 89; x <= WC_X + 89; x++) {
+                int dx = x - WC_X, dy = WC_Y - (y + y0), rr = dx * dx + dy * dy, ring, k, gap;
+                float ax = fm_fabsf((float)dx), ay = fm_fabsf((float)dy), z, a;
+                uint16_t c;
+                if (rr > 88 * 88)
+                    continue;
+                if (rr < 28 * 28) {
+                    cv_px[y * 240 + x] = swap16(in.root == c5_dim(set.key) && set.mode != M_NOTE ? C_WHITE : RGB(150, 84, 120));
+                    continue;
+                }
+                if (rr < 30 * 30 || (rr >= 58 * 58 && rr < 60 * 60))
+                    continue;            /* the lines between the rings */
+                z = ax < ay ? ax / ay : ay / ax;                 /* the angle from the top, clockwise, in twelfths */
+                a = z * (0.9724f - 0.1919f * z * z);
+                a = ax < ay ? a : 1.5708f - a;
+                a = dy < 0 ? 3.14159f - a : a;
+                a = dx < 0 ? 6.28318f - a : a;
+                a = a * 1.90986f + 0.5f;
+                k = (int)a;
+                z = a - (float)k;
+                gap = z < 0.02f || z > 0.98f;
+                k %= 12;
+                if (gap)
+                    continue;
+                ring = rr >= 60 * 60;
+                if (k <= 1 || k == 11) {
+                    uint32_t p = (set.key + (uint32_t)k) % 12u, root = ring ? c5_major(p) : c5_minor(p);
+                    c = root == in.root && set.mode != M_NOTE ? C_WHITE : ring ? C_DOT : RGB(222, 116, 50);
+                } else
+                    c = ring ? C_WOOD2 : RGB(40, 24, 18);
+                cv_px[y * 240 + x] = swap16(c);
+            }
+        for (i = 0; i < 12; i++) {
+            uint32_t p = (set.key + (uint32_t)i) % 12u;
+            float s = SX[i], c = SX[(i + 3) % 12];
+            int on = i <= 1 || i == 11;
+            uint16_t ink = on ? C_BLACK : C_MUTED;
+            wheel_cell(WC_X + (int)(73.0f * s), WC_Y - (int)(73.0f * c) - y0, c5_major(p), Q_MAJ, on ? key_degree(c5_major(p), &q) : 0, ink);
+            wheel_cell(WC_X + (int)(44.5f * s), WC_Y - (int)(44.5f * c) - y0, c5_minor(p), Q_MIN, on ? key_degree(c5_minor(p), &q) : 0, ink);
+        }
+        wheel_cell(WC_X, WC_Y - y0, c5_dim(set.key), Q_DIM, set.minor ? 2 : 7, in.root == c5_dim(set.key) && set.mode != M_NOTE ? C_BLACK : C_WHITE);
+        if (!y0) {
+            t[0] = 0;
+            if (set.mode != M_NOTE) {    /* the chord in hand, and its number */
+                name_of(t, in.root, in.qual);
+                cv_text(4, 0, &FONT_B, t, C_CREAM);
+                if (set.mode == M_LIST) {
+                    t[0] = 0;
+                    cat_int(t, list()->n);
+                    cat(t, " IN LIST");
+                    cv_text(4, 26, &FONT_XS, t, C_MUTED);
+                }
+            }
+            t[0] = 0;
+            cat(t, pc_name(set.minor ? c5_minor(set.key) : c5_major(set.key)));
+            cv_text(236 - text_w(&FONT_B, t), 0, &FONT_B, t, C_DOT);
+            cv_text(236 - text_w(&FONT_XS, set.minor ? "MINOR" : "MAJOR"), 26, &FONT_XS, set.minor ? "MINOR" : "MAJOR", C_DOT);
+        }
+        cv_blit(0, (uint32_t)y0);
+        keys_poll();
+    }
+}
+
 /* a word as large as fits, 108 rows: written once at the canvas's corner, then spread over it from the far end */
 static void draw_huge(int y, const char *t, uint16_t c)
 {
@@ -930,7 +1148,7 @@ static void draw_play(void)              /* read from across a room, both hands 
 
 static void draw(void)
 {
-    char t[32] = "";
+    char t[52] = "";
     int i, x;
     uint32_t now = plat_ms();
     static const char *const KN[4] = {"PLUCK", "TONE", "SUSTAIN", "ROOM"};
@@ -948,7 +1166,23 @@ static void draw(void)
         for (i = 0; i < 4; i++)
             kv[i] = set.fx[i];
     }
-    if (set.mode == M_LIST && ui.mix != P_FX) {
+    if (ui.mix == P_KEY) {
+        static const char *const KY[4] = {"KEY", "SCALE", "7THS", ""};
+        kn = KY;
+        kv[0] = (uint8_t)((set.key + 1) * 100 / 12);
+        kv[1] = set.minor ? 100 : 50;
+        kv[2] = set.sevenths ? 100 : 0;
+        kv[3] = 0;
+    }
+    if (ui.mix == P_DRUM) {
+        static const char *const DN[4] = {"DRUMS", "VOLUME", "SWING", "FILLS"};
+        kn = DN;
+        kv[0] = (uint8_t)(set.groove * 100 / (NGROOVE - 1));
+        kv[1] = set.vol_drum;
+        kv[2] = set.swing;
+        kv[3] = set.fills ? 100 : 0;
+    }
+    if (set.mode == M_LIST && ui.mix < P_FX) {
         const list_t *l = list();
         if (!ui.mix) {
             kv[0] = l->n ? (uint8_t)((ui.cur + 1) * 100 / l->n) : 0;
@@ -956,6 +1190,10 @@ static void draw(void)
         }
         kv[2] = lists.click;
         kv[3] = (uint8_t)((lists.cur + 1) * 100 / NLISTS);
+    }
+    if (ui.mix == P_KEY) {
+        draw_circle();
+        goto knobs;
     }
     cv_begin(240, 62, C_BLACK);
     x = cv_text(8, 3, &FONT_XS, TYPE_NAME[set.snd.type], C_DOT);
@@ -1020,12 +1258,14 @@ static void draw(void)
     else
         draw_neck();
     keys_poll();
+knobs:
     cv_begin(240, 46, C_BLACK);
     for (i = 0; i < 4; i++) {
         x = 8 + i * 58;
         cv_text(x, 2, &FONT_XS, ui.mix == P_VOL && i < 2 ? MN[i] : kn[i],
-                ui.mix == P_FX || (ui.mix && i < 2) ? C_CREAM : C_MUTED);
-        cv_rect(x, 19, 50, 5, C_WOOD2);
+                ui.mix >= P_FX || (ui.mix && i < 2) ? C_CREAM : C_MUTED);
+        if (*kn[i])
+            cv_rect(x, 19, 50, 5, C_WOOD2);
         if (ui.mix == P_FX && i == FX_EQ) {      /* from the middle, either way */
             cv_rect(x + (kv[i] < 50 ? kv[i] / 2 : 25), 19, (kv[i] < 50 ? 50 - kv[i] : kv[i] - 50) / 2, 5, C_DOT);
             cv_rect(x + 24, 17, 2, 9, C_CREAM);
@@ -1037,11 +1277,19 @@ static void draw(void)
         cat(t, PAT[*p_pattern()].name);
         cat(t, "  ");
         cat_int(t, *p_bpm());
-        cat(t, " BPM");
+        cat(t, set.groove ? "  + " : " BPM");
+        cat(t, set.groove ? GROOVE[set.groove].name : "");
+        cat(t, set.groove ? " DRUMS" : "");
     } else {
         cat(t, "OCTAVE ");
         cat_int(t, set.octave);
         cat(t, set.ring ? "   RING ON" : "");
+    }
+    if (ui.mix == P_KEY && now < ui.msg_until) {     /* (the circle has the message's usual place) */
+        t[0] = 0;
+        cat(t, ui.msg[0]);
+        cat(t, " ");
+        cat(t, ui.msg[1]);
     }
     cv_text(8, 27, &FONT_XS, t, C_CREAM);
     t[0] = 0;
@@ -1134,7 +1382,7 @@ void app_frame(void)
         ui.drawn = now;
         return;
     }
-    if (set.mode == M_LIST)
+    if (set.mode == M_LIST || ui.mix == P_KEY)
         return;
     for (s = 0; s < 6 && !ui.moving; s++)
         ui.moving = gt_level(s) > 0.022f;
@@ -1157,6 +1405,12 @@ int app_expect(const char *what, int *got)
     else if (!strcmp(what, "half")) *got = list()->st[ui.cur].half;
     else if (!strcmp(what, "pos")) *got = pl.count ? -1 : pl.pos;
     else if (!strncmp(what, "fx", 2) && what[2] >= '0' && what[2] <= '3') *got = set.fx[what[2] - '0'];
+    else if (!strcmp(what, "key")) *got = set.key;
+    else if (!strcmp(what, "kind")) *got = chord_now().qual;
+    else if (!strcmp(what, "handroot")) *got = chord_now().root;
+    else if (!strcmp(what, "lit12")) *got = (int)(ui.lit & 0xFFFu);
+    else if (!strcmp(what, "groove")) *got = set.groove;
+    else if (!strcmp(what, "ring")) *got = set.ring;
     else if (!strcmp(what, "slot")) *got = lists.cur;
     else if (!strcmp(what, "bpm")) *got = hands.bpm;
     else if (!strcmp(what, "dirty")) *got = set_dirty;
