@@ -1,0 +1,557 @@
+master 4096
+wait 1000
+tap HOME
+wait 800
+key 2 down 100
+wait 40
+key 2 up
+wait 60
+key 14 down 90
+wait 107
+key 14 up
+wait 35
+key 14 down 90
+wait 78
+key 14 up
+wait 29
+key 14 down 90
+wait 108
+key 14 up
+wait 33
+wait 50
+key 19 down 90
+wait 74
+key 19 up
+wait 37
+key 19 down 90
+wait 70
+key 19 up
+wait 33
+key 19 down 90
+wait 86
+key 19 up
+wait 35
+wait 24
+key 14 down 90
+wait 100
+key 14 up
+wait 35
+key 14 down 90
+wait 105
+key 14 up
+wait 33
+key 14 down 90
+wait 95
+key 14 up
+wait 38
+wait 19
+key 14 down 90
+wait 110
+key 14 up
+wait 22
+key 14 down 90
+wait 103
+key 14 up
+wait 30
+key 14 down 90
+wait 70
+key 14 up
+wait 39
+wait 59
+key 12 down 90
+wait 80
+key 12 up
+wait 36
+key 12 down 90
+wait 72
+key 12 up
+wait 27
+key 12 down 90
+wait 71
+key 12 up
+wait 26
+wait 40
+key 2 down 100
+wait 40
+key 2 up
+wait 60
+key 19 down 90
+wait 94
+key 19 up
+wait 40
+key 19 down 90
+wait 97
+key 19 up
+wait 30
+key 19 down 90
+wait 106
+key 19 up
+wait 32
+wait 18
+key 16 down 90
+wait 76
+key 16 up
+wait 19
+key 16 down 90
+wait 78
+key 16 up
+wait 33
+key 16 down 90
+wait 83
+key 16 up
+wait 26
+wait 53
+key 18 down 90
+wait 110
+key 18 up
+wait 27
+key 18 down 90
+wait 96
+key 18 up
+wait 34
+key 18 down 90
+wait 94
+key 18 up
+wait 36
+wait 32
+key 19 down 90
+wait 107
+key 19 up
+wait 31
+key 19 down 90
+wait 107
+key 19 up
+wait 25
+key 19 down 90
+wait 91
+key 19 up
+wait 39
+wait 11
+key 16 down 90
+wait 108
+key 16 up
+wait 39
+key 16 down 90
+wait 80
+key 16 up
+wait 40
+key 16 down 90
+wait 90
+key 16 up
+wait 35
+wait 46
+key 2 down 100
+wait 40
+key 2 up
+wait 60
+key 19 down 90
+wait 76
+key 19 up
+wait 40
+key 19 down 90
+wait 83
+key 19 up
+wait 38
+key 19 down 90
+wait 106
+key 19 up
+wait 26
+wait 28
+key 12 down 90
+wait 74
+key 12 up
+wait 33
+key 12 down 90
+wait 110
+key 12 up
+wait 33
+key 12 down 90
+wait 75
+key 12 up
+wait 29
+wait 14
+key 18 down 90
+wait 79
+key 18 up
+wait 18
+key 18 down 90
+wait 88
+key 18 up
+wait 31
+key 18 down 90
+wait 96
+key 18 up
+wait 21
+wait 12
+key 19 down 90
+wait 109
+key 19 up
+wait 19
+key 19 down 90
+wait 94
+key 19 up
+wait 40
+key 19 down 90
+wait 107
+key 19 up
+wait 28
+wait 45
+key 16 down 90
+wait 102
+key 16 up
+wait 25
+key 16 down 90
+wait 72
+key 16 up
+wait 27
+key 16 down 90
+wait 70
+key 16 up
+wait 20
+wait 16
+key 2 down 100
+wait 40
+key 2 up
+wait 60
+key 19 down 90
+wait 104
+key 19 up
+wait 19
+key 19 down 90
+wait 82
+key 19 up
+wait 31
+key 19 down 90
+wait 88
+key 19 up
+wait 37
+wait 26
+key 14 down 90
+wait 72
+key 14 up
+wait 28
+key 14 down 90
+wait 90
+key 14 up
+wait 29
+key 14 down 90
+wait 78
+key 14 up
+wait 30
+wait 34
+key 18 down 90
+wait 103
+key 18 up
+wait 30
+key 18 down 90
+wait 108
+key 18 up
+wait 39
+key 18 down 90
+wait 105
+key 18 up
+wait 21
+wait 49
+key 19 down 90
+wait 87
+key 19 up
+wait 31
+key 19 down 90
+wait 110
+key 19 up
+wait 40
+key 19 down 90
+wait 85
+key 19 up
+wait 27
+wait 37
+key 16 down 90
+wait 103
+key 16 up
+wait 27
+key 16 down 90
+wait 105
+key 16 up
+wait 28
+key 16 down 90
+wait 70
+key 16 up
+wait 31
+wait 47
+key 2 down 100
+wait 40
+key 2 up
+wait 60
+key 16 down 90
+wait 71
+key 16 up
+wait 30
+key 16 down 90
+wait 109
+key 16 up
+wait 36
+key 16 down 90
+wait 110
+key 16 up
+wait 22
+wait 13
+key 21 down 90
+wait 110
+key 21 up
+wait 28
+key 21 down 90
+wait 99
+key 21 up
+wait 29
+key 21 down 90
+wait 92
+key 21 up
+wait 37
+wait 55
+key 16 down 90
+wait 101
+key 16 up
+wait 18
+key 16 down 90
+wait 107
+key 16 up
+wait 19
+key 16 down 90
+wait 71
+key 16 up
+wait 29
+wait 26
+key 21 down 90
+wait 99
+key 21 up
+wait 27
+key 21 down 90
+wait 107
+key 21 up
+wait 37
+key 21 down 90
+wait 90
+key 21 up
+wait 23
+wait 33
+key 14 down 90
+wait 90
+key 14 up
+wait 29
+key 14 down 90
+wait 108
+key 14 up
+wait 26
+key 14 down 90
+wait 89
+key 14 up
+wait 30
+wait 16
+key 2 down 100
+wait 40
+key 2 up
+wait 60
+key 12 down 90
+wait 106
+key 12 up
+wait 39
+key 12 down 90
+wait 78
+key 12 up
+wait 27
+key 12 down 90
+wait 102
+key 12 up
+wait 25
+wait 51
+key 16 down 90
+wait 85
+key 16 up
+wait 28
+key 16 down 90
+wait 81
+key 16 up
+wait 39
+key 16 down 90
+wait 97
+key 16 up
+wait 38
+wait 54
+key 12 down 90
+wait 76
+key 12 up
+wait 37
+key 12 down 90
+wait 90
+key 12 up
+wait 28
+key 12 down 90
+wait 84
+key 12 up
+wait 32
+wait 20
+key 12 down 90
+wait 91
+key 12 up
+wait 38
+key 12 down 90
+wait 83
+key 12 up
+wait 36
+key 12 down 90
+wait 98
+key 12 up
+wait 26
+wait 24
+key 12 down 90
+wait 72
+key 12 up
+wait 34
+key 12 down 90
+wait 82
+key 12 up
+wait 28
+key 12 down 90
+wait 106
+key 12 up
+wait 23
+wait 27
+key 2 down 100
+wait 40
+key 2 up
+wait 60
+key 16 down 90
+wait 75
+key 16 up
+wait 37
+key 16 down 90
+wait 92
+key 16 up
+wait 36
+key 16 down 90
+wait 78
+key 16 up
+wait 31
+wait 28
+key 19 down 90
+wait 87
+key 19 up
+wait 32
+key 19 down 90
+wait 92
+key 19 up
+wait 38
+key 19 down 90
+wait 96
+key 19 up
+wait 27
+wait 36
+key 19 down 90
+wait 96
+key 19 up
+wait 19
+key 19 down 90
+wait 96
+key 19 up
+wait 22
+key 19 down 90
+wait 82
+key 19 up
+wait 18
+wait 40
+key 19 down 90
+wait 102
+key 19 up
+wait 31
+key 19 down 90
+wait 105
+key 19 up
+wait 40
+key 19 down 90
+wait 84
+key 19 up
+wait 19
+wait 57
+key 18 down 90
+wait 103
+key 18 up
+wait 27
+key 18 down 90
+wait 104
+key 18 up
+wait 28
+key 18 down 90
+wait 84
+key 18 up
+wait 20
+wait 47
+key 2 down 100
+wait 40
+key 2 up
+wait 60
+key 16 down 90
+wait 77
+key 16 up
+wait 25
+key 16 down 90
+wait 72
+key 16 up
+wait 19
+key 16 down 90
+wait 102
+key 16 up
+wait 24
+wait 37
+key 19 down 90
+wait 73
+key 19 up
+wait 18
+key 19 down 90
+wait 100
+key 19 up
+wait 21
+key 19 down 90
+wait 80
+key 19 up
+wait 34
+wait 29
+key 14 down 90
+wait 71
+key 14 up
+wait 34
+key 14 down 90
+wait 104
+key 14 up
+wait 31
+key 14 down 90
+wait 73
+key 14 up
+wait 37
+wait 17
+key 16 down 90
+wait 78
+key 16 up
+wait 26
+key 16 down 90
+wait 104
+key 16 up
+wait 33
+key 16 down 90
+wait 73
+key 16 up
+wait 29
+wait 24
+key 14 down 90
+wait 77
+key 14 up
+wait 35
+key 14 down 90
+wait 77
+key 14 up
+wait 23
+key 14 down 90
+wait 85
+key 14 up
+wait 26
+wait 18
+wait 500

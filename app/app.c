@@ -129,6 +129,8 @@ static struct {
     uint8_t note_of[NKEYS], prs[NKEYS];  /* the note each held key plays (0: none) */
     uint8_t playing, cpu, redraw, moving;
     uint8_t mix;                         /* EDIT: K1 and K2 are the two volumes */
+    uint32_t fresh, far, key_at[NKEYS];  /* keys pressed this pass; a remote's; when each was pressed */
+    uint8_t touched;
     uint32_t lit;                        /* the keys lit now */
     uint8_t intro;                       /* the camp fire is on */
     uint32_t intro_at;
@@ -335,35 +337,83 @@ static void turn(int k, int e)
     }
 }
 
-static void input(void)
+static void key_down(uint32_t k, uint32_t v)
 {
-    uint32_t keys, btn = plat_buttons(), k, lit, dim = 0;
-    int32_t e;
-    touch_poll();
-    keys = touch_keys();
-    if (ui.intro && ((keys & ~ui.keys) || (btn & ~ui.btn)))
+    uint32_t now = plat_ms();
+    if (ui.intro)
         post(HE_INTRO, 0, 0, 0);         /* before what was pressed plays */
+    ui.fresh |= 1u << k;
+    if ((ui.keys >> k & 1u) && now - ui.key_at[k] < 45u)
+        return;                          /* the contact bounced: one press */
+    ui.key_at[k] = now;
+    ui.prs[k] = 0;
+    if (ui.note_of[k])
+        post(HE_OFF, ui.note_of[k], 0, 0);
+    ui.note_of[k] = 0;
+    if (set.mode == M_CHORD)
+        chord_key(k, v);
+    else {
+        ui.note_of[k] = (uint8_t)(53 + (int)k + 12 * set.octave);
+        post(HE_NOTE, ui.note_of[k], v, 0);
+    }
+}
+static void key_up(uint32_t k)
+{
+    if (ui.note_of[k])                   /* the note it started, whatever the mode or octave now */
+        post(HE_OFF, ui.note_of[k], 0, 0);
+    ui.note_of[k] = 0;
+}
+
+/* Every press and release, in order. The sensed keys come as events, queued by the scan: a key let go and pressed
+ * again while the screen was being drawn is two notes, where reading what is held would see nothing change. The top
+ * row has no queue, so this is called between the pieces of a drawing too. */
+static void keys_poll(void)
+{
+    touch_ev_t e;
+    uint32_t k, now_held = plat_keys(), far = plat_remote_keys();
+    while (touch_take(&e)) {
+        if (e.type == TOUCH_PRESS) {
+            key_down(e.key, e.vel);
+            ui.keys |= 1u << e.key;
+        } else if (ui.keys >> e.key & 1u) {
+            key_up(e.key);
+            ui.keys &= ~(1u << e.key);
+        }
+    }
     for (k = 0; k < NKEYS; k++) {
-        uint32_t bit = 1u << k;
-        if ((keys & bit) && !(ui.keys & bit)) {
-            uint32_t v = touch_vel(k);
-            v = v ? v : 90u;
-            ui.prs[k] = 0;
-            if (set.mode == M_CHORD)
-                chord_key(k, v);
-            else {
-                ui.note_of[k] = (uint8_t)(53 + (int)k + 12 * set.octave);
-                post(HE_NOTE, ui.note_of[k], v, 0);
-            }
-        } else if (!(keys & bit) && (ui.keys & bit)) {
-            if (ui.note_of[k])               /* the note it started, whatever the mode or octave now */
-                post(HE_OFF, ui.note_of[k], 0, 0);
-            ui.note_of[k] = 0;
-        } else if ((keys & bit) && ui.note_of[k] && touch_pressure(k) != ui.prs[k]) {
+        uint32_t bit = 1u << k, was = ui.keys & bit, on;
+        if (touch_sensed(k)) {           /* (a remote's or the mirror's key has no event) */
+            on = far & bit;
+            if (on == (ui.far & bit))
+                continue;
+        } else
+            on = now_held & bit;
+        if (on && !was) {
+            uint32_t v = touch_sensed(k) ? 90u : touch_vel(k);
+            key_down(k, v ? v : 90u);
+            ui.keys |= bit;
+        } else if (!on && was) {
+            key_up(k);
+            ui.keys &= ~bit;
+        }
+    }
+    ui.far = far;
+    touch_update();
+    for (k = 0; k < NKEYS; k++)
+        if ((ui.keys >> k & 1u) && ui.note_of[k] && touch_pressure(k) != ui.prs[k]) {
             ui.prs[k] = touch_pressure(k);
             post(HE_PRESS, ui.note_of[k], ui.prs[k], 0);
         }
-    }
+}
+
+static void input(void)
+{
+    uint32_t btn = plat_buttons(), k, lit, dim = 0, before = ui.keys;
+    int32_t e;
+    ui.fresh = 0;
+    if (ui.intro && (btn & ~ui.btn))
+        post(HE_INTRO, 0, 0, 0);
+    keys_poll();
     for (k = 0; k < NB; k++)
         if ((btn >> k & 1u) && !(ui.btn >> k & 1u))
             button(k);
@@ -371,11 +421,12 @@ static void input(void)
         if ((e = plat_enc((int)k)) != 0)
             turn((int)k, e);
     settings_use();
-    if (keys != ui.keys || btn != ui.btn)
+    if (before != ui.keys || ui.fresh || btn != ui.btn)
         ui.redraw = 1;
-    ui.keys = keys;
+    if (ui.fresh)
+        ui.touched = 1;
     ui.btn = btn;
-    lit = keys;
+    lit = ui.keys;
     if (set.mode == M_CHORD) {
         lit |= 1u << ((set.root + 7u) % 12u);
         if (set.qual[set.root])
@@ -553,7 +604,9 @@ static void draw(void)
         }
     }
     cv_blit(0, 0);
+    keys_poll();
     draw_neck();
+    keys_poll();
     cv_begin(240, 46, C_BLACK);
     for (i = 0; i < 4; i++) {
         x = 8 + i * 58;
@@ -590,6 +643,7 @@ void app_ui_init(void)
     if (intro_due) {                /* once a power-on: this is also called to show the screen again */
         intro_due = 0;
         ui.intro = 1;
+        ui.touched = 0;
         ui.msg_until = 0;
         scene_all(0.0f);
         ui.intro_at = ui.drawn = plat_ms();
@@ -602,7 +656,7 @@ void app_ui_init(void)
 /* the fire burns until its time is up, or anything is touched: that key or knob does its work at once */
 static int intro(uint32_t now)
 {
-    int touched = ui.keys || ui.btn || ui.msg_until;
+    int touched = ui.touched || ui.btn || ui.msg_until;
     if (!ui.intro)
         return 0;
     if (touched || now - ui.intro_at >= INTRO_MS) {

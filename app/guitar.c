@@ -21,6 +21,7 @@ typedef struct {
 typedef struct {
     pol_t pol[2];
     uint32_t w;
+    float was;                           /* env as the finger landed for the next pluck */
     float env;                           /* peak follower */
     float bend, bend_now, tens;          /* cents: asked, gliding, and the pluck's own tension */
     float t0, t4;                        /* decay times (T60) at the bottom and at 4 kHz */
@@ -29,6 +30,7 @@ typedef struct {
     uint8_t p_note, p_vel, p_mute, p_set;
     uint32_t p_wait;
     float p_gain;
+    uint8_t p_over;
     int32_t fade;                        /* the finger's touch before a new pluck: ticks left */
     /* the pluck going into the string */
     uint32_t e_n, e_len, e_wide;
@@ -141,6 +143,7 @@ void gt_reset(void)
         s->e_n = s->e_len = 0;
         s->e_click = 0.0f;
         s->p_gain = 1.0f;
+        s->p_over = 0;
         s->note = GT_OPEN[i];
     }
     for (i = 0; i < NM; i++)
@@ -164,7 +167,11 @@ void gt_pluck(int i, int note, int vel, uint32_t wait, int mute)
     s->p_set = 1;
 }
 
-void gt_vol(int i, float gain) { st[i].p_gain = gain; }
+void gt_vol(int i, float gain, int over)
+{
+    st[i].p_gain = gain;
+    st[i].p_over = (uint8_t)over;
+}
 
 void gt_damp(int i, float t60)
 {
@@ -203,12 +210,15 @@ static void strike(int i)
     fc *= 1.0f + 0.12f * noise();
     s->e_lp = 1.0f - fm_expf(-TWO_PI * fc / GT_FS);
     s->e_z1 = s->e_z2 = 0.0f;
-    s->e_amp = (0.06f + 0.94f * v * v) * 0.62f * (1.0f + 0.06f * noise()) * s->p_gain;
+    s->e_amp = (0.14f + 0.86f * v * v) * 0.62f * (1.0f + 0.06f * noise()) * s->p_gain;
+    if (s->p_over && s->on && !s->open && !s->p_mute)
+        s->e_amp = fm_maxf(s->e_amp, fm_minf(s->was, 1.6f));
     s->e_noise = s->e_amp * (0.03f + 0.10f * tone);
     s->e_click = s->e_amp * (0.05f + 0.16f * tone) * (s->p_mute ? 2.2f : 1.0f);
     s->tens = ny ? 5.0f * v * v : 7.0f * v * v;              /* pulled tight, it starts a little sharp */
     s->bend_now = s->bend;
     s->pol[0].z = s->pol[1].z = 0.0f;
+    s->was = 0.0f;
     if (!s->on)
         s->env = 0.0f;
     s->on = 1;
@@ -241,8 +251,8 @@ static void string_tick(int i, float *out, float *clk, const float *symp, float 
         c[k][3] = x * (x - 1.0f) * (x - 2.0f) * (1.0f / 6.0f);
     }
     if (s->fade > 0) {                           /* the finger lands on a ringing string before it plucks it */
-        fade = (float)s->fade * 0.25f;
-        fstep = -0.25f / (float)GT_TICK;
+        fade = (float)(s->fade - 1) * (1.0f / 3.0f);     /* 4, 3, 2: from 1 to 0, then the pluck */
+        fstep = -1.0f / (3.0f * (float)GT_TICK);
     }
     keep = pick ? 0.0f : 1.0f;                   /* the old vibration goes while the new one comes in */
     g0 = p0->g * (1.0f - a0);
@@ -317,9 +327,10 @@ void gt_tick(float *l, float *r)
         if (s->p_set) {
             if (s->p_wait)
                 s->p_wait--;
-            else if (s->on && s->env > 0.003f && s->fade == 0)
-                s->fade = 4;                     /* 3 ms of finger first */
-            else if (s->fade <= 1) {
+            else if (s->on && s->env > 0.003f && s->fade == 0) {
+                s->fade = 4;                     /* 2 ms of finger first */
+                s->was = s->env;
+            } else if (s->fade <= 1) {
                 s->fade = 0;
                 s->p_set = 0;
                 strike(i);
