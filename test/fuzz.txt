@@ -1,0 +1,3037 @@
+master 4096
+wait 900
+key 11 down 35 17
+wait 111
+tap GLO
+wait 65
+key 19 down 11 42
+wait 94
+key 22 up
+wait 21
+key 1 down 15 16
+wait 100
+tap OCT-
+wait 96
+midi E0 00 34
+wait 87
+key 25 up
+wait 117
+key 8 down 44 5
+wait 91
+midi B0 40 0E
+wait 115
+key 15 down 18 3
+wait 55
+turn K4 -9 10
+wait 77
+key 24 down 75 25
+wait 43
+key 2 down 18 69
+wait 65
+key 15 up
+wait 9
+key 20 down 98 11
+wait 23
+midi 90 0D 7F
+wait 35
+tap SEQ
+wait 110
+key 8 down 95 73
+wait 16
+turn K1 -2 10
+wait 21
+tap FX
+wait 95
+key 21 down 67 75
+wait 112
+key 18 down 47 57
+wait 52
+key 18 up
+wait 103
+tap FX
+wait 56
+key 7 up
+wait 105
+key 20 down 37 13
+wait 4
+key 17 up
+wait 45
+turn ALGO 12 10
+wait 95
+key 20 up
+wait 66
+key 17 up
+wait 22
+tap EDIT
+wait 4
+key 25 down 23 33
+wait 16
+tap FX
+wait 7
+key 6 up
+wait 79
+key 25 down 46 36
+wait 62
+tap ENV
+wait 12
+turn PRESET -9 10
+wait 9
+key 4 up
+wait 76
+midi 80 46 00
+wait 99
+tap SEQ
+wait 64
+key 1 down 36 67
+wait 23
+turn K4 -9 10
+wait 21
+turn ALGO -9 10
+wait 26
+key 14 up
+wait 11
+key 15 down 76 33
+wait 84
+key 18 up
+wait 68
+key 20 up
+wait 9
+turn K3 -2 10
+wait 14
+key 15 up
+wait 114
+tap FX
+wait 87
+tap GLO
+wait 32
+turn ALGO 1 10
+wait 106
+midi B0 40 3E
+wait 5
+tap SEL
+wait 79
+key 13 down 53 75
+wait 11
+key 19 down 97 23
+wait 9
+key 19 up
+wait 4
+turn SELECT 1 10
+wait 11
+turn SELECT 3 10
+wait 58
+tap HOME
+wait 62
+turn SELECT 1 10
+wait 86
+key 24 down 17 24
+wait 14
+key 3 down 10 82
+wait 48
+key 0 down 60 80
+wait 48
+turn SELECT -2 10
+wait 1
+key 16 down 88 25
+wait 57
+key 19 up
+wait 8
+midi B0 40 50
+wait 78
+turn K3 -9 10
+wait 88
+key 9 up
+wait 101
+midi B0 40 01
+wait 113
+midi E0 00 18
+wait 4
+key 7 up
+wait 63
+tap OCT+
+wait 115
+key 6 up
+wait 60
+key 18 up
+wait 24
+key 1 down 42 11
+wait 41
+key 6 up
+wait 85
+midi 90 56 7F
+wait 58
+midi B0 40 36
+wait 90
+key 10 up
+wait 61
+key 23 down 42 97
+wait 60
+turn PRESET 12 10
+wait 27
+key 0 down 126 40
+wait 12
+key 5 up
+wait 84
+turn K1 12 10
+wait 65
+turn K2 1 10
+wait 46
+midi 80 52 00
+wait 118
+key 5 down 103 78
+wait 74
+key 9 up
+wait 62
+key 24 down 87 54
+wait 35
+key 16 down 58 61
+wait 23
+key 23 down 87 44
+wait 70
+key 11 down 4 74
+wait 69
+turn K3 -9 10
+wait 59
+key 6 down 96 69
+wait 116
+key 16 up
+wait 2
+turn SELECT 1 10
+wait 64
+key 11 up
+wait 56
+tap LFO
+wait 72
+key 5 down 124 75
+wait 115
+key 7 down 99 60
+wait 98
+key 21 down 70 42
+wait 23
+key 22 down 110 75
+wait 85
+turn PRESET -2 10
+wait 43
+key 1 down 10 51
+wait 59
+key 22 down 6 40
+wait 108
+key 18 up
+wait 109
+turn K2 -2 10
+wait 107
+key 12 up
+wait 62
+turn K4 12 10
+wait 13
+key 15 up
+wait 48
+tap OCT+
+wait 45
+key 6 up
+wait 40
+midi 90 34 7F
+wait 111
+key 14 up
+wait 40
+key 0 up
+wait 120
+key 20 down 45 41
+wait 71
+tap ENV
+wait 95
+midi 90 0C 7F
+wait 27
+key 26 up
+wait 46
+key 24 down 91 9
+wait 91
+key 13 down 121 22
+wait 32
+tap ARP
+wait 74
+turn PRESET -2 10
+wait 115
+tap REC
+wait 66
+key 13 up
+wait 36
+key 9 up
+wait 96
+turn SELECT 1 10
+wait 106
+turn K3 -2 10
+wait 53
+key 14 up
+wait 66
+midi 80 10 00
+wait 83
+key 22 up
+wait 64
+key 13 up
+wait 25
+midi B0 40 2B
+wait 78
+key 9 down 91 1
+wait 76
+tap LFO
+wait 57
+tap HOME
+wait 65
+key 5 up
+wait 19
+turn K1 -2 10
+wait 26
+key 9 up
+wait 104
+turn K3 1 10
+wait 88
+key 14 up
+wait 106
+key 13 up
+wait 10
+turn ALGO 12 10
+wait 69
+tap PLAY
+wait 63
+tap ARP
+wait 64
+midi 90 48 7F
+wait 57
+turn SELECT 12 10
+wait 90
+key 17 down 22 35
+wait 109
+turn K2 3 10
+wait 114
+key 24 down 48 41
+wait 21
+tap GLO
+wait 90
+turn PRESET 3 10
+wait 11
+midi E0 00 48
+wait 117
+key 18 down 33 38
+wait 78
+key 15 up
+wait 30
+key 26 down 49 57
+wait 27
+key 21 down 114 15
+wait 11
+key 21 down 111 36
+wait 62
+midi 90 72 7F
+wait 94
+key 26 down 12 34
+wait 16
+turn K4 -2 10
+wait 33
+tap EDIT
+wait 29
+key 22 down 125 86
+wait 64
+tap LFO
+wait 53
+midi E0 00 77
+wait 32
+key 2 down 33 34
+wait 94
+turn K4 -9 10
+wait 78
+tap ENV
+wait 59
+key 19 up
+wait 51
+key 26 down 43 17
+wait 44
+turn ALGO 1 10
+wait 70
+midi 90 1B 7F
+wait 11
+key 18 down 60 47
+wait 87
+key 20 up
+wait 33
+tap GLO
+wait 21
+key 9 up
+wait 79
+key 26 down 108 15
+wait 31
+tap OCT-
+wait 115
+key 22 down 24 78
+wait 81
+midi 80 6B 00
+wait 92
+turn PRESET 12 10
+wait 84
+key 13 down 20 35
+wait 83
+key 4 up
+wait 1
+key 3 up
+wait 83
+key 7 down 101 61
+wait 67
+tap GLO
+wait 107
+key 5 down 87 43
+wait 96
+key 2 up
+wait 91
+key 15 down 3 91
+wait 96
+turn ALGO 1 10
+wait 104
+turn PRESET 12 10
+wait 10
+key 25 down 27 86
+wait 12
+key 6 up
+wait 107
+tap REC
+wait 74
+tap SEQ
+wait 46
+key 17 up
+wait 19
+key 11 down 89 10
+wait 98
+key 0 down 120 33
+wait 23
+key 1 up
+wait 90
+key 6 up
+wait 69
+key 23 up
+wait 29
+key 8 up
+wait 74
+key 14 down 21 60
+wait 55
+key 5 down 43 59
+wait 86
+key 2 down 106 47
+wait 33
+key 8 up
+wait 57
+key 25 down 125 50
+wait 38
+tap OCT+
+wait 66
+midi E0 00 27
+wait 26
+key 1 up
+wait 93
+midi 90 74 7F
+wait 105
+key 11 down 92 77
+wait 96
+key 24 up
+wait 8
+midi E0 00 74
+wait 30
+key 12 up
+wait 14
+key 20 up
+wait 78
+key 16 down 38 44
+wait 3
+turn K4 -2 10
+wait 53
+key 24 up
+wait 46
+key 17 up
+wait 44
+tap SAVE
+wait 3
+key 7 up
+wait 92
+key 20 up
+wait 62
+tap LFO
+wait 115
+key 12 up
+wait 113
+midi E0 00 11
+wait 55
+tap EDIT
+wait 60
+tap LFO
+wait 50
+key 21 up
+wait 70
+key 24 down 8 9
+wait 107
+key 6 down 116 12
+wait 75
+key 11 up
+wait 118
+key 9 down 16 64
+wait 115
+key 6 up
+wait 29
+midi E0 00 19
+wait 50
+key 25 down 35 99
+wait 110
+key 14 up
+wait 48
+key 1 up
+wait 11
+tap PLAY
+wait 77
+key 3 up
+wait 29
+tap REC
+wait 4
+turn K1 1 10
+wait 59
+turn SELECT 3 10
+wait 32
+key 26 down 73 40
+wait 70
+key 18 down 7 80
+wait 80
+key 24 down 91 43
+wait 43
+key 1 down 120 82
+wait 120
+tap FX
+wait 51
+tap LFO
+wait 76
+tap REC
+wait 87
+midi 90 3D 7F
+wait 7
+key 6 down 58 11
+wait 117
+key 16 up
+wait 11
+key 2 down 4 1
+wait 108
+key 17 down 92 49
+wait 50
+turn SELECT 12 10
+wait 78
+key 12 down 99 20
+wait 13
+turn K4 12 10
+wait 21
+key 7 down 80 25
+wait 110
+key 6 down 61 75
+wait 28
+key 9 up
+wait 54
+midi E0 00 17
+wait 45
+midi E0 00 5C
+wait 109
+key 25 down 88 75
+wait 59
+key 14 down 66 44
+wait 20
+midi 90 43 7F
+wait 63
+key 17 down 13 48
+wait 55
+key 24 down 31 27
+wait 96
+key 6 down 59 52
+wait 2
+turn PRESET 1 10
+wait 76
+tap ENV
+wait 12
+midi 90 10 7F
+wait 64
+turn K3 3 10
+wait 56
+key 11 up
+wait 69
+midi E0 00 21
+wait 100
+key 24 down 60 25
+wait 84
+key 13 down 5 8
+wait 83
+turn SELECT 3 10
+wait 103
+key 4 down 35 68
+wait 66
+midi 80 26 00
+wait 108
+turn ALGO 3 10
+wait 74
+turn K2 -2 10
+wait 69
+key 22 down 65 91
+wait 25
+key 14 down 5 4
+wait 20
+midi 90 4C 7F
+wait 10
+tap OCT+
+wait 40
+key 2 down 47 99
+wait 91
+midi B0 40 30
+wait 32
+midi 80 52 00
+wait 83
+turn K1 3 10
+wait 45
+key 10 up
+wait 93
+midi 80 54 00
+wait 35
+key 13 down 111 100
+wait 118
+key 3 down 5 50
+wait 74
+tap GLO
+wait 3
+key 2 down 20 58
+wait 56
+key 1 up
+wait 60
+midi 80 3F 00
+wait 111
+tap SEQ
+wait 103
+turn K2 12 10
+wait 87
+key 14 down 86 28
+wait 22
+turn K2 1 10
+wait 110
+key 20 up
+wait 79
+key 12 down 51 57
+wait 72
+turn K3 12 10
+wait 57
+key 2 down 64 84
+wait 113
+key 16 up
+wait 4
+midi 80 1E 00
+wait 51
+tap EDIT
+wait 97
+tap GLO
+wait 117
+key 7 up
+wait 118
+tap ARP
+wait 106
+key 21 down 56 73
+wait 45
+turn K3 -9 10
+wait 83
+key 2 up
+wait 24
+key 6 down 29 53
+wait 118
+midi 80 40 00
+wait 56
+tap OCT-
+wait 41
+tap SAVE
+wait 71
+tap GLO
+wait 84
+key 13 down 107 18
+wait 53
+turn K2 12 10
+wait 97
+turn PRESET 12 10
+wait 54
+key 7 down 52 53
+wait 113
+key 24 up
+wait 69
+turn K4 -2 10
+wait 86
+tap REC
+wait 51
+tap LFO
+wait 48
+turn K2 1 10
+wait 55
+turn SELECT -9 10
+wait 87
+key 9 up
+wait 51
+midi 90 28 7F
+wait 111
+turn SELECT 1 10
+wait 50
+key 14 down 61 73
+wait 119
+tap FX
+wait 49
+key 9 down 74 65
+wait 5
+key 13 down 61 29
+wait 105
+key 23 up
+wait 31
+key 18 down 17 100
+wait 81
+key 1 down 49 54
+wait 116
+tap ENV
+wait 87
+key 24 up
+wait 105
+turn SELECT -9 10
+wait 71
+tap REC
+wait 114
+key 1 up
+wait 31
+midi 80 1E 00
+wait 48
+tap SAVE
+wait 70
+turn K2 3 10
+wait 6
+turn ALGO 3 10
+wait 46
+midi E0 00 33
+wait 12
+tap SEQ
+wait 47
+key 14 down 13 30
+wait 10
+key 25 up
+wait 90
+key 18 down 115 56
+wait 32
+turn K1 -9 10
+wait 71
+key 24 up
+wait 36
+turn K2 3 10
+wait 67
+turn K1 -2 10
+wait 36
+tap OCT+
+wait 119
+key 25 up
+wait 40
+tap LFO
+wait 13
+midi 80 5E 00
+wait 74
+key 0 down 107 22
+wait 60
+key 12 up
+wait 107
+key 16 up
+wait 54
+key 12 down 45 28
+wait 88
+turn K1 1 10
+wait 61
+tap FX
+wait 70
+key 8 up
+wait 120
+key 1 down 99 49
+wait 32
+tap LFO
+wait 43
+key 6 down 66 96
+wait 116
+turn SELECT 3 10
+wait 87
+turn SELECT 1 10
+wait 21
+midi 80 1A 00
+wait 29
+key 8 up
+wait 75
+key 15 up
+wait 110
+tap ENV
+wait 70
+tap ARP
+wait 85
+key 13 up
+wait 45
+key 17 down 73 99
+wait 118
+turn ALGO 1 10
+wait 109
+turn K2 12 10
+wait 85
+turn PRESET -2 10
+wait 83
+midi 80 09 00
+wait 44
+turn SELECT 12 10
+wait 5
+key 7 down 28 78
+wait 2
+key 12 down 48 14
+wait 40
+key 11 down 61 46
+wait 12
+tap PLAY
+wait 41
+turn K4 1 10
+wait 111
+tap SAVE
+wait 30
+tap REC
+wait 101
+tap SEL
+wait 106
+turn SELECT 1 10
+wait 93
+key 2 up
+wait 115
+turn K3 12 10
+wait 120
+key 4 up
+wait 11
+midi 90 7E 7F
+wait 69
+key 5 up
+wait 102
+key 26 up
+wait 1
+turn K3 3 10
+wait 92
+key 1 down 67 12
+wait 102
+key 21 up
+wait 69
+turn K3 -9 10
+wait 24
+key 21 up
+wait 59
+tap ENV
+wait 56
+key 15 down 83 59
+wait 69
+key 16 down 5 90
+wait 109
+key 18 up
+wait 106
+key 22 down 30 35
+wait 101
+turn SELECT -9 10
+wait 94
+key 17 down 18 92
+wait 8
+tap ARP
+wait 47
+key 8 down 18 83
+wait 116
+tap ARP
+wait 62
+midi B0 40 56
+wait 36
+turn K3 -2 10
+wait 86
+key 1 up
+wait 44
+tap OCT+
+wait 47
+key 15 down 127 37
+wait 39
+key 26 down 111 58
+wait 29
+turn K2 12 10
+wait 59
+key 9 down 54 8
+wait 117
+key 22 down 23 45
+wait 48
+key 11 down 62 71
+wait 60
+key 14 up
+wait 103
+turn K3 3 10
+wait 114
+key 22 up
+wait 41
+key 2 down 125 40
+wait 114
+turn K3 3 10
+wait 62
+midi 90 02 7F
+wait 17
+midi E0 00 3B
+wait 40
+turn ALGO 3 10
+wait 105
+key 8 down 79 20
+wait 22
+tap ENV
+wait 25
+key 0 up
+wait 76
+key 14 up
+wait 68
+key 22 up
+wait 13
+key 19 down 42 57
+wait 114
+midi B0 40 79
+wait 3
+turn K3 1 10
+wait 15
+midi 80 3F 00
+wait 36
+turn K2 3 10
+wait 107
+key 16 down 29 29
+wait 115
+key 9 up
+wait 14
+tap SEQ
+wait 54
+key 12 up
+wait 87
+turn K3 -2 10
+wait 107
+key 4 down 69 98
+wait 72
+key 11 down 125 51
+wait 89
+tap SAVE
+wait 45
+key 15 up
+wait 100
+tap ENV
+wait 105
+key 11 down 117 47
+wait 89
+key 15 up
+wait 112
+tap OCT+
+wait 120
+key 14 down 93 41
+wait 94
+key 23 up
+wait 85
+tap ENV
+wait 80
+key 23 down 123 90
+wait 55
+key 17 down 81 67
+wait 74
+key 15 down 108 1
+wait 91
+key 21 up
+wait 83
+key 26 up
+wait 95
+midi E0 00 7D
+wait 75
+turn K1 12 10
+wait 76
+key 24 up
+wait 44
+turn ALGO 12 10
+wait 37
+tap LFO
+wait 12
+key 11 up
+wait 119
+turn K2 3 10
+wait 29
+key 4 up
+wait 36
+key 10 up
+wait 95
+key 1 down 5 75
+wait 71
+key 9 up
+wait 51
+key 4 up
+wait 39
+turn K1 3 10
+wait 59
+key 11 up
+wait 46
+key 20 down 60 29
+wait 17
+tap ARP
+wait 5
+turn K4 -2 10
+wait 54
+turn PRESET 3 10
+wait 40
+tap ARP
+wait 91
+tap GLO
+wait 64
+turn ALGO 12 10
+wait 58
+key 18 up
+wait 55
+key 7 down 81 64
+wait 7
+turn PRESET 1 10
+wait 79
+midi 90 49 7F
+wait 8
+key 11 down 47 15
+wait 12
+key 5 down 2 84
+wait 117
+turn K3 -2 10
+wait 111
+key 19 down 3 67
+wait 100
+turn PRESET -2 10
+wait 94
+turn K4 -2 10
+wait 87
+key 21 down 23 80
+wait 66
+key 12 down 9 1
+wait 112
+key 5 up
+wait 91
+turn K3 3 10
+wait 49
+midi E0 00 4C
+wait 112
+key 1 down 47 67
+wait 82
+key 24 up
+wait 38
+key 20 down 15 32
+wait 1
+tap SEQ
+wait 26
+midi E0 00 32
+wait 35
+key 1 up
+wait 119
+key 3 down 62 75
+wait 32
+turn K3 3 10
+wait 39
+key 17 down 32 27
+wait 109
+tap PLAY
+wait 63
+key 8 up
+wait 81
+turn PRESET 3 10
+wait 73
+key 16 up
+wait 51
+key 25 up
+wait 67
+key 22 up
+wait 108
+midi B0 40 75
+wait 86
+tap SEL
+wait 77
+turn K3 3 10
+wait 110
+key 14 up
+wait 42
+midi 90 2F 7F
+wait 88
+turn SELECT 12 10
+wait 113
+key 1 down 56 52
+wait 113
+key 9 up
+wait 77
+key 23 down 84 31
+wait 6
+midi E0 00 43
+wait 109
+key 24 up
+wait 22
+key 0 up
+wait 93
+midi 90 4B 7F
+wait 113
+tap PLAY
+wait 108
+key 15 up
+wait 45
+key 22 up
+wait 69
+tap HOME
+wait 89
+key 9 up
+wait 20
+turn PRESET 1 10
+wait 55
+key 25 up
+wait 79
+key 5 up
+wait 56
+key 19 up
+wait 30
+key 2 down 109 81
+wait 119
+key 26 down 12 14
+wait 110
+key 26 up
+wait 9
+key 3 down 5 7
+wait 63
+key 14 down 87 64
+wait 6
+key 16 up
+wait 52
+midi E0 00 6C
+wait 97
+key 10 down 27 56
+wait 98
+tap ENV
+wait 57
+turn PRESET 1 10
+wait 22
+key 7 up
+wait 32
+key 12 down 124 72
+wait 99
+key 5 down 14 11
+wait 1
+turn K2 -2 10
+wait 108
+turn SELECT 3 10
+wait 53
+key 1 up
+wait 1
+key 21 up
+wait 89
+key 15 down 50 7
+wait 65
+key 1 down 12 54
+wait 63
+turn K2 3 10
+wait 76
+midi B0 40 38
+wait 51
+midi 80 37 00
+wait 20
+tap ENV
+wait 14
+turn ALGO 12 10
+wait 91
+key 23 up
+wait 64
+turn PRESET 1 10
+wait 119
+key 14 up
+wait 53
+turn ALGO 12 10
+wait 74
+turn K4 12 10
+wait 47
+turn K3 -9 10
+wait 58
+key 9 down 44 76
+wait 82
+midi 80 62 00
+wait 48
+midi 90 6D 7F
+wait 117
+key 24 up
+wait 77
+key 15 up
+wait 97
+key 26 up
+wait 43
+key 10 up
+wait 67
+key 13 down 1 38
+wait 45
+key 5 down 119 36
+wait 105
+midi E0 00 21
+wait 57
+key 17 up
+wait 57
+key 25 up
+wait 120
+key 23 down 40 81
+wait 50
+key 25 up
+wait 4
+tap SEQ
+wait 13
+key 26 up
+wait 109
+midi 90 17 7F
+wait 113
+key 3 up
+wait 6
+key 25 up
+wait 74
+key 8 up
+wait 78
+key 11 up
+wait 49
+key 3 up
+wait 102
+tap REC
+wait 70
+key 19 down 99 1
+wait 11
+tap EDIT
+wait 30
+key 24 up
+wait 75
+turn K2 -2 10
+wait 62
+tap FX
+wait 16
+key 10 up
+wait 63
+key 5 down 90 62
+wait 107
+key 11 down 82 80
+wait 115
+tap PLAY
+wait 114
+key 18 up
+wait 16
+tap SAVE
+wait 117
+turn PRESET 1 10
+wait 19
+midi 90 47 7F
+wait 68
+tap SAVE
+wait 31
+tap OCT+
+wait 34
+key 23 down 71 2
+wait 99
+turn K2 12 10
+wait 70
+key 21 down 102 34
+wait 5
+key 8 down 5 21
+wait 94
+key 1 down 124 74
+wait 36
+tap SEQ
+wait 92
+key 6 down 125 70
+wait 95
+key 17 down 7 56
+wait 99
+key 10 down 69 21
+wait 31
+key 3 down 15 22
+wait 26
+midi 90 53 7F
+wait 78
+key 17 up
+wait 103
+tap OCT+
+wait 68
+key 2 up
+wait 30
+key 9 down 69 35
+wait 17
+key 1 up
+wait 112
+turn PRESET -2 10
+wait 53
+midi B0 40 55
+wait 92
+tap EDIT
+wait 50
+key 4 down 84 88
+wait 93
+tap ARP
+wait 17
+key 10 down 92 81
+wait 43
+turn K3 -2 10
+wait 60
+midi E0 00 1E
+wait 2
+midi 90 27 7F
+wait 87
+tap SEL
+wait 17
+midi B0 40 25
+wait 65
+key 19 up
+wait 30
+turn ALGO 3 10
+wait 100
+key 0 down 118 88
+wait 3
+key 11 down 67 57
+wait 3
+key 1 up
+wait 40
+tap OCT-
+wait 24
+midi E0 00 7B
+wait 113
+key 16 up
+wait 65
+midi E0 00 5C
+wait 5
+turn K2 1 10
+wait 4
+key 19 up
+wait 78
+key 9 down 35 41
+wait 23
+key 16 down 82 17
+wait 86
+key 10 up
+wait 85
+key 19 down 73 0
+wait 77
+tap ENV
+wait 100
+key 23 up
+wait 72
+key 9 up
+wait 40
+turn PRESET 1 10
+wait 79
+turn K4 -2 10
+wait 11
+key 1 down 102 91
+wait 93
+key 18 up
+wait 115
+tap ARP
+wait 85
+turn K3 12 10
+wait 40
+key 13 up
+wait 42
+turn K4 12 10
+wait 33
+key 18 down 13 3
+wait 2
+key 26 down 28 55
+wait 89
+key 20 down 84 73
+wait 16
+key 21 down 68 54
+wait 85
+turn K4 1 10
+wait 3
+key 8 down 79 95
+wait 58
+key 12 down 74 67
+wait 66
+key 8 down 107 65
+wait 108
+key 6 up
+wait 71
+key 14 up
+wait 108
+midi 90 4D 7F
+wait 78
+key 14 down 16 29
+wait 22
+tap HOME
+wait 25
+key 20 down 6 51
+wait 102
+key 24 down 1 45
+wait 116
+key 4 down 88 58
+wait 112
+key 2 down 19 28
+wait 41
+midi E0 00 09
+wait 37
+key 15 down 17 15
+wait 15
+turn K3 12 10
+wait 70
+key 10 up
+wait 3
+turn K1 -2 10
+wait 88
+key 9 down 6 48
+wait 62
+key 17 down 122 33
+wait 87
+key 0 down 24 0
+wait 113
+midi 80 3D 00
+wait 113
+midi E0 00 0F
+wait 120
+key 8 up
+wait 66
+midi E0 00 74
+wait 92
+tap OCT+
+wait 8
+key 19 up
+wait 25
+key 18 up
+wait 74
+key 14 up
+wait 53
+key 5 down 5 30
+wait 112
+turn ALGO 3 10
+wait 9
+key 10 down 12 51
+wait 88
+tap SAVE
+wait 84
+turn K4 12 10
+wait 64
+turn SELECT -2 10
+wait 48
+key 21 up
+wait 83
+key 8 up
+wait 108
+midi 90 07 7F
+wait 71
+key 4 down 113 6
+wait 30
+key 12 up
+wait 70
+key 7 up
+wait 115
+key 0 up
+wait 107
+turn ALGO 1 10
+wait 57
+tap OCT-
+wait 6
+key 6 down 93 64
+wait 50
+key 11 up
+wait 24
+key 6 up
+wait 49
+key 16 up
+wait 78
+key 12 up
+wait 40
+key 15 down 58 65
+wait 54
+turn K2 12 10
+wait 22
+midi 80 0F 00
+wait 30
+turn K4 1 10
+wait 89
+tap LFO
+wait 33
+key 21 up
+wait 22
+key 20 up
+wait 93
+midi 90 60 7F
+wait 119
+key 1 down 21 41
+wait 49
+turn K3 -9 10
+wait 44
+tap SEQ
+wait 117
+key 25 down 112 31
+wait 80
+turn SELECT 1 10
+wait 85
+turn K1 1 10
+wait 17
+key 15 up
+wait 50
+turn SELECT -2 10
+wait 21
+key 19 down 71 9
+wait 34
+key 9 up
+wait 113
+key 22 up
+wait 11
+turn PRESET -9 10
+wait 53
+tap GLO
+wait 37
+key 13 up
+wait 28
+key 3 down 5 92
+wait 64
+key 9 down 113 20
+wait 30
+tap SEL
+wait 109
+key 16 up
+wait 56
+key 24 up
+wait 63
+key 20 up
+wait 11
+turn K4 12 10
+wait 21
+turn K3 12 10
+wait 5
+tap OCT-
+wait 9
+key 15 down 92 17
+wait 4
+key 1 down 99 89
+wait 17
+midi 90 1A 7F
+wait 11
+midi E0 00 40
+wait 49
+tap SEQ
+wait 23
+key 0 down 7 61
+wait 5
+key 17 down 120 84
+wait 29
+key 8 up
+wait 58
+key 4 up
+wait 42
+key 15 down 30 62
+wait 78
+turn PRESET 3 10
+wait 86
+key 10 down 107 24
+wait 61
+key 16 up
+wait 34
+midi E0 00 5B
+wait 20
+tap ENV
+wait 76
+key 26 up
+wait 102
+key 2 down 39 79
+wait 103
+turn ALGO -9 10
+wait 6
+tap OCT+
+wait 70
+turn K1 -9 10
+wait 115
+key 21 up
+wait 115
+key 15 down 86 88
+wait 65
+key 12 down 61 64
+wait 30
+turn ALGO 1 10
+wait 53
+key 24 up
+wait 81
+key 0 down 45 21
+wait 119
+midi B0 40 3B
+wait 24
+key 10 up
+wait 24
+midi 90 6C 7F
+wait 46
+tap SEQ
+wait 26
+turn K3 1 10
+wait 112
+midi 90 69 7F
+wait 103
+key 20 up
+wait 107
+midi 90 0E 7F
+wait 58
+key 22 up
+wait 72
+turn K3 -9 10
+wait 63
+key 22 up
+wait 41
+turn PRESET 12 10
+wait 26
+tap EDIT
+wait 95
+key 25 down 35 39
+wait 73
+key 19 up
+wait 111
+turn K3 1 10
+wait 83
+turn K1 1 10
+wait 97
+turn ALGO 12 10
+wait 14
+midi B0 40 60
+wait 100
+key 14 down 63 82
+wait 8
+key 5 up
+wait 91
+turn K3 1 10
+wait 79
+tap REC
+wait 49
+midi E0 00 44
+wait 36
+turn SELECT 3 10
+wait 55
+key 10 down 81 1
+wait 109
+tap SEQ
+wait 107
+key 10 up
+wait 9
+key 26 up
+wait 6
+key 4 down 87 4
+wait 25
+key 21 up
+wait 80
+key 26 up
+wait 16
+midi E0 00 6B
+wait 50
+key 25 up
+wait 6
+key 5 down 36 44
+wait 107
+key 25 up
+wait 66
+key 0 down 69 97
+wait 13
+tap EDIT
+wait 97
+key 5 up
+wait 98
+midi 90 27 7F
+wait 108
+key 12 up
+wait 23
+key 13 down 25 74
+wait 19
+key 10 down 58 27
+wait 10
+key 8 down 28 9
+wait 97
+key 0 up
+wait 24
+key 11 down 19 41
+wait 41
+key 16 up
+wait 44
+turn SELECT 12 10
+wait 62
+midi 80 46 00
+wait 50
+key 12 up
+wait 20
+key 18 up
+wait 97
+key 5 up
+wait 43
+tap OCT+
+wait 118
+key 20 up
+wait 112
+turn PRESET 3 10
+wait 66
+turn K3 -9 10
+wait 40
+tap REC
+wait 55
+key 8 down 112 76
+wait 28
+key 5 down 120 62
+wait 83
+tap EDIT
+wait 92
+key 11 up
+wait 6
+tap EDIT
+wait 71
+key 16 down 25 16
+wait 65
+turn K3 12 10
+wait 116
+key 0 down 110 36
+wait 5
+key 20 down 60 30
+wait 77
+key 26 up
+wait 100
+midi B0 40 7A
+wait 22
+key 8 down 33 7
+wait 45
+key 6 up
+wait 105
+key 13 down 56 30
+wait 50
+key 22 up
+wait 96
+tap REC
+wait 4
+key 10 up
+wait 23
+midi 90 47 7F
+wait 108
+key 11 up
+wait 6
+midi 80 67 00
+wait 32
+key 25 up
+wait 9
+turn K3 3 10
+wait 15
+key 21 down 83 11
+wait 110
+tap SEL
+wait 23
+key 25 up
+wait 93
+key 4 down 76 30
+wait 58
+key 14 up
+wait 58
+key 0 down 41 76
+wait 4
+key 8 up
+wait 6
+midi B0 40 72
+wait 26
+tap LFO
+wait 33
+key 6 down 99 33
+wait 109
+tap REC
+wait 57
+key 26 down 13 50
+wait 103
+key 18 down 46 93
+wait 34
+key 18 up
+wait 36
+key 5 up
+wait 12
+midi 90 00 7F
+wait 90
+key 19 down 22 31
+wait 56
+turn K1 -9 10
+wait 39
+key 21 up
+wait 51
+key 21 down 82 52
+wait 36
+tap ENV
+wait 86
+turn K3 -9 10
+wait 69
+midi 80 73 00
+wait 7
+turn K1 -2 10
+wait 15
+key 4 up
+wait 60
+key 11 up
+wait 23
+key 7 down 61 33
+wait 101
+tap EDIT
+wait 104
+key 8 up
+wait 20
+tap REC
+wait 52
+tap SEL
+wait 6
+turn PRESET -9 10
+wait 98
+turn SELECT 3 10
+wait 90
+tap FX
+wait 34
+tap OCT-
+wait 62
+key 24 up
+wait 56
+turn K2 -9 10
+wait 62
+midi B0 40 3E
+wait 19
+key 18 up
+wait 8
+key 19 up
+wait 94
+tap REC
+wait 48
+turn K3 1 10
+wait 75
+turn SELECT 1 10
+wait 79
+tap PLAY
+wait 11
+tap ARP
+wait 74
+key 9 down 25 35
+wait 89
+turn K3 12 10
+wait 42
+key 18 down 78 100
+wait 7
+key 15 up
+wait 92
+turn PRESET 12 10
+wait 17
+midi 90 04 7F
+wait 101
+turn K3 1 10
+wait 73
+key 12 up
+wait 87
+key 2 up
+wait 90
+turn ALGO 1 10
+wait 24
+turn K2 12 10
+wait 64
+key 15 up
+wait 73
+key 5 down 107 25
+wait 85
+turn ALGO -9 10
+wait 54
+key 26 up
+wait 26
+key 2 down 121 38
+wait 62
+turn K3 3 10
+wait 113
+key 5 down 123 93
+wait 95
+midi 90 3F 7F
+wait 28
+midi E0 00 09
+wait 9
+key 20 down 80 39
+wait 70
+turn K4 -9 10
+wait 1
+tap EDIT
+wait 82
+key 26 down 125 65
+wait 17
+key 6 down 116 77
+wait 18
+key 1 up
+wait 112
+key 4 down 71 94
+wait 6
+key 9 up
+wait 35
+key 5 up
+wait 26
+turn PRESET -2 10
+wait 21
+turn K3 -9 10
+wait 28
+key 0 up
+wait 120
+turn K4 1 10
+wait 53
+key 0 up
+wait 65
+tap GLO
+wait 17
+key 6 up
+wait 92
+key 15 down 96 92
+wait 47
+key 16 up
+wait 114
+tap ENV
+wait 52
+turn ALGO 12 10
+wait 45
+key 11 down 59 15
+wait 12
+key 26 up
+wait 72
+turn K3 3 10
+wait 72
+turn PRESET 3 10
+wait 103
+turn SELECT 1 10
+wait 42
+key 14 up
+wait 109
+turn ALGO 12 10
+wait 101
+key 0 down 33 9
+wait 94
+key 7 down 6 36
+wait 23
+midi 90 46 7F
+wait 46
+midi B0 40 35
+wait 112
+tap EDIT
+wait 101
+key 14 down 67 90
+wait 95
+key 16 down 22 40
+wait 115
+turn ALGO 3 10
+wait 76
+key 14 down 30 85
+wait 23
+turn ALGO -9 10
+wait 73
+key 16 up
+wait 7
+tap ARP
+wait 119
+turn K3 12 10
+wait 9
+tap LFO
+wait 116
+midi E0 00 30
+wait 112
+key 24 up
+wait 57
+key 13 down 97 33
+wait 7
+key 10 up
+wait 44
+key 13 down 106 85
+wait 19
+midi B0 40 41
+wait 52
+key 0 down 57 83
+wait 41
+key 7 down 69 60
+wait 45
+key 12 down 25 54
+wait 28
+key 15 up
+wait 41
+tap EDIT
+wait 78
+turn ALGO 1 10
+wait 104
+tap PLAY
+wait 76
+key 11 up
+wait 33
+key 15 up
+wait 4
+key 12 up
+wait 21
+tap OCT-
+wait 99
+midi 80 22 00
+wait 10
+key 25 up
+wait 77
+key 2 up
+wait 33
+turn K1 -2 10
+wait 23
+tap ARP
+wait 72
+key 25 up
+wait 16
+key 7 down 86 64
+wait 32
+key 0 down 53 68
+wait 38
+key 3 up
+wait 88
+key 14 down 52 99
+wait 4
+key 5 up
+wait 18
+key 8 up
+wait 42
+key 17 up
+wait 105
+key 0 up
+wait 107
+turn K3 1 10
+wait 44
+midi B0 40 3C
+wait 68
+turn SELECT -9 10
+wait 12
+key 21 down 101 36
+wait 22
+tap ARP
+wait 12
+key 21 down 104 58
+wait 66
+key 7 up
+wait 19
+key 13 up
+wait 23
+turn K3 12 10
+wait 66
+midi 80 3B 00
+wait 118
+key 12 down 62 96
+wait 9
+tap ENV
+wait 58
+midi B0 40 1F
+wait 91
+turn K2 1 10
+wait 6
+tap SAVE
+wait 45
+key 10 up
+wait 60
+midi B0 40 77
+wait 96
+key 21 up
+wait 59
+tap SAVE
+wait 15
+key 24 up
+wait 110
+turn K2 -9 10
+wait 18
+tap SEL
+wait 3
+key 5 up
+wait 78
+key 14 up
+wait 53
+key 21 down 35 46
+wait 4
+key 5 up
+wait 6
+turn ALGO 3 10
+wait 74
+midi 80 78 00
+wait 60
+key 17 down 1 28
+wait 27
+tap ARP
+wait 2
+tap ENV
+wait 57
+turn PRESET 3 10
+wait 72
+key 2 up
+wait 92
+tap HOME
+wait 79
+key 0 down 3 51
+wait 37
+key 4 down 35 46
+wait 96
+key 22 down 33 8
+wait 97
+key 4 up
+wait 79
+turn PRESET -9 10
+wait 104
+tap ARP
+wait 35
+midi E0 00 28
+wait 6
+turn PRESET -2 10
+wait 101
+tap PLAY
+wait 91
+key 5 up
+wait 14
+tap REC
+wait 5
+key 7 up
+wait 97
+key 6 down 20 31
+wait 48
+key 13 up
+wait 46
+key 1 up
+wait 58
+tap HOME
+wait 17
+key 6 up
+wait 7
+midi B0 40 79
+wait 119
+tap REC
+wait 97
+turn K2 -9 10
+wait 23
+key 17 up
+wait 25
+turn K4 -9 10
+wait 2
+key 24 up
+wait 50
+key 9 up
+wait 107
+key 22 down 33 17
+wait 90
+key 13 up
+wait 43
+key 5 down 41 73
+wait 15
+tap SAVE
+wait 116
+key 3 down 36 33
+wait 9
+midi E0 00 63
+wait 107
+midi B0 40 54
+wait 86
+key 25 down 61 40
+wait 113
+midi B0 40 09
+wait 60
+key 8 up
+wait 1
+midi B0 40 12
+wait 4
+key 9 down 121 80
+wait 62
+tap ENV
+wait 114
+key 5 down 31 51
+wait 104
+key 9 down 75 37
+wait 111
+key 25 down 45 11
+wait 32
+key 17 up
+wait 91
+tap SEQ
+wait 75
+key 11 up
+wait 37
+tap ENV
+wait 49
+midi 80 54 00
+wait 5
+key 5 up
+wait 52
+midi 90 48 7F
+wait 72
+key 0 down 25 23
+wait 12
+key 4 up
+wait 87
+key 18 down 21 84
+wait 29
+midi B0 40 1D
+wait 40
+key 14 down 24 46
+wait 70
+key 20 up
+wait 32
+key 5 down 62 70
+wait 112
+key 23 down 39 46
+wait 88
+key 26 down 116 14
+wait 75
+key 18 up
+wait 110
+key 4 up
+wait 110
+key 6 up
+wait 1
+midi B0 40 36
+wait 32
+turn K2 -2 10
+wait 58
+key 13 up
+wait 100
+key 16 down 18 30
+wait 35
+key 16 down 55 68
+wait 37
+tap REC
+wait 22
+key 1 down 69 22
+wait 12
+midi 90 0F 7F
+wait 109
+tap PLAY
+wait 17
+key 6 down 22 47
+wait 25
+key 24 down 92 58
+wait 33
+key 4 up
+wait 3
+tap LFO
+wait 92
+key 13 down 16 62
+wait 19
+tap PLAY
+wait 37
+turn K4 -9 10
+wait 32
+midi E0 00 73
+wait 100
+tap EDIT
+wait 67
+key 2 up
+wait 113
+key 24 down 17 40
+wait 24
+turn K2 -2 10
+wait 97
+key 11 up
+wait 72
+key 18 up
+wait 120
+tap FX
+wait 18
+tap PLAY
+wait 24
+turn PRESET -9 10
+wait 93
+key 19 up
+wait 116
+key 14 down 100 49
+wait 80
+key 1 up
+wait 58
+key 6 down 55 74
+wait 15
+turn PRESET -9 10
+wait 113
+midi E0 00 3A
+wait 90
+turn K1 1 10
+wait 62
+key 15 up
+wait 57
+key 22 down 1 50
+wait 107
+key 10 up
+wait 117
+tap OCT+
+wait 58
+key 18 up
+wait 55
+key 2 up
+wait 85
+key 3 up
+wait 37
+key 9 up
+wait 108
+key 26 down 64 62
+wait 72
+midi 90 08 7F
+wait 85
+key 5 down 10 42
+wait 79
+turn PRESET -9 10
+wait 57
+key 20 down 51 52
+wait 79
+midi E0 00 49
+wait 79
+key 10 down 108 16
+wait 48
+key 24 up
+wait 65
+key 18 up
+wait 100
+key 19 down 49 63
+wait 46
+turn ALGO 3 10
+wait 5
+key 1 up
+wait 42
+key 7 up
+wait 44
+key 18 up
+wait 100
+tap REC
+wait 4
+midi 80 7C 00
+wait 53
+key 8 down 41 38
+wait 95
+key 21 up
+wait 75
+key 8 down 57 93
+wait 107
+midi E0 00 1F
+wait 86
+turn SELECT 3 10
+wait 6
+key 21 down 32 59
+wait 79
+key 22 up
+wait 22
+midi 80 39 00
+wait 56
+key 8 up
+wait 51
+midi B0 40 29
+wait 32
+key 19 up
+wait 90
+tap FX
+wait 102
+key 15 up
+wait 75
+key 25 down 30 92
+wait 44
+key 0 down 115 89
+wait 9
+key 12 up
+wait 77
+key 4 down 79 72
+wait 97
+key 7 down 118 48
+wait 47
+key 6 up
+wait 114
+key 13 down 46 99
+wait 7
+key 19 up
+wait 15
+turn ALGO -2 10
+wait 71
+turn K4 -2 10
+wait 95
+turn K2 3 10
+wait 68
+tap LFO
+wait 69
+key 5 down 44 45
+wait 4
+tap ARP
+wait 11
+key 7 up
+wait 72
+key 20 down 117 68
+wait 61
+key 9 down 59 53
+wait 94
+tap ENV
+wait 11
+key 8 down 60 98
+wait 117
+key 19 down 79 41
+wait 50
+key 18 down 74 70
+wait 52
+key 26 down 67 26
+wait 73
+turn K4 -9 10
+wait 86
+turn K4 -2 10
+wait 45
+key 1 up
+wait 78
+tap SEQ
+wait 55
+midi B0 40 7D
+wait 85
+key 15 down 33 73
+wait 70
+tap ARP
+wait 53
+turn K1 3 10
+wait 79
+tap REC
+wait 20
+key 2 down 47 45
+wait 25
+key 18 up
+wait 76
+tap PLAY
+wait 77
+key 11 down 54 44
+wait 7
+key 5 down 56 78
+wait 76
+key 4 down 82 61
+wait 72
+key 3 down 3 22
+wait 19
+key 3 up
+wait 8
+key 22 down 124 6
+wait 111
+key 25 down 55 61
+wait 105
+tap FX
+wait 42
+tap PLAY
+wait 70
+key 24 down 107 59
+wait 116
+key 4 up
+wait 16
+midi 90 2B 7F
+wait 95
+key 10 up
+wait 60
+key 6 down 69 48
+wait 119
+key 5 down 74 7
+wait 98
+tap PLAY
+wait 98
+key 20 down 36 84
+wait 91
+key 9 up
+wait 12
+midi 90 5F 7F
+wait 3
+turn K3 1 10
+wait 75
+turn K2 -9 10
+wait 7
+key 7 down 19 21
+wait 101
+turn K3 -9 10
+wait 93
+turn PRESET 1 10
+wait 33
+midi 80 06 00
+wait 47
+tap EDIT
+wait 107
+tap FX
+wait 61
+key 26 down 75 69
+wait 63
+key 14 down 12 33
+wait 23
+key 19 up
+wait 62
+key 6 up
+wait 98
+key 7 down 13 1
+wait 116
+key 4 up
+wait 87
+turn ALGO 12 10
+wait 24
+key 15 up
+wait 20
+turn SELECT 1 10
+wait 58
+key 1 down 14 97
+wait 2
+tap PLAY
+wait 69
+tap OCT+
+wait 67
+tap OCT+
+wait 50
+turn K4 1 10
+wait 89
+tap OCT+
+wait 35
+key 23 down 25 14
+wait 42
+key 20 up
+wait 20
+key 7 down 87 68
+wait 59
+turn K4 1 10
+wait 83
+tap PLAY
+wait 120
+key 4 up
+wait 49
+key 0 up
+wait 90
+key 6 up
+wait 37
+key 3 up
+wait 52
+tap SEQ
+wait 72
+key 9 down 85 87
+wait 117
+key 1 up
+wait 82
+turn K4 -9 10
+wait 39
+key 8 up
+wait 92
+key 26 down 125 93
+wait 2
+key 22 up
+wait 81
+tap ENV
+wait 81
+key 10 up
+wait 62
+turn PRESET 12 10
+wait 40
+key 14 down 34 54
+wait 58
+midi 80 30 00
+wait 77
+turn SELECT 12 10
+wait 8
+tap SAVE
+wait 107
+key 4 down 29 42
+wait 70
+tap SEL
+wait 4
+key 26 down 7 84
+wait 63
+tap SEL
+wait 74
+key 26 up
+wait 56
+key 9 down 80 42
+wait 91
+key 16 down 9 62
+wait 108
+turn PRESET 1 10
+wait 11
+tap OCT+
+wait 40
+midi B0 40 4F
+wait 64
+tap SEL
+wait 98
+key 4 down 16 100
+wait 105
+key 2 up
+wait 43
+key 17 up
+wait 54
+key 2 up
+wait 96
+turn PRESET -2 10
+wait 76
+key 22 up
+wait 1
+key 17 down 73 79
+wait 24
+midi 80 5E 00
+wait 118
+key 13 down 41 42
+wait 65
+key 26 up
+wait 74
+key 26 down 37 61
+wait 33
+key 16 up
+wait 66
+tap SEQ
+wait 99
+key 10 up
+wait 46
+key 21 up
+wait 101
+key 8 up
+wait 16
+tap EDIT
+wait 50
+turn K1 -2 10
+wait 117
+key 21 down 44 42
+wait 58
+key 11 up
+wait 28
+key 23 down 17 74
+wait 100
+midi E0 00 69
+wait 8
+key 7 down 127 16
+wait 54
+key 20 up
+wait 24
+key 12 up
+wait 94
+key 18 up
+wait 114
+turn PRESET 12 10
+wait 99
+key 5 up
+wait 90
+turn K4 -9 10
+wait 89
+turn ALGO 1 10
+wait 44
+midi B0 40 29
+wait 119
+key 0 down 109 97
+wait 94
+key 4 up
+wait 82
+key 26 down 123 13
+wait 12
+midi 80 6F 00
+wait 16
+key 20 up
+wait 99
+key 22 down 13 15
+wait 111
+key 16 down 33 51
+wait 32
+tap SEL
+wait 92
+key 6 up
+wait 75
+turn K1 3 10
+wait 53
+key 23 down 109 100
+wait 59
+turn ALGO 3 10
+wait 82
+key 12 down 64 79
+wait 36
+turn K1 1 10
+wait 118
+tap SEQ
+wait 103
+key 11 down 7 92
+wait 81
+key 6 up
+wait 84
+tap SEL
+wait 84
+key 26 down 70 12
+wait 80
+key 6 up
+wait 10
+key 24 up
+wait 60
+key 26 down 100 58
+wait 66
+key 4 down 97 44
+wait 54
+midi E0 00 5F
+wait 107
+key 5 up
+wait 7
+midi E0 00 71
+wait 93
+tap EDIT
+wait 26
+turn K2 12 10
+wait 86
+turn ALGO 1 10
+wait 5
+key 17 up
+wait 113
+midi B0 40 11
+wait 44
+turn K3 -9 10
+wait 22
+turn K1 12 10
+wait 45
+tap EDIT
+wait 39
+key 8 up
+wait 18
+tap SEQ
+wait 116
+key 16 up
+wait 103
+key 8 down 10 34
+wait 11
+turn SELECT 1 10
+wait 77
+key 7 up
+wait 117
+key 4 down 72 56
+wait 50
+midi 80 0C 00
+wait 15
+key 8 up
+wait 76
+turn K4 -2 10
+wait 108
+key 22 up
+wait 54
+key 25 down 116 48
+wait 108
+key 20 down 68 19
+wait 98
+midi E0 00 32
+wait 104
+turn PRESET -2 10
+wait 23
+key 11 up
+wait 113
+midi E0 00 20
+wait 42
+turn K4 -2 10
+wait 44
+key 4 down 34 62
+wait 32
+turn PRESET 1 10
+wait 75
+key 19 up
+wait 105
+turn ALGO 12 10
+wait 20
+key 19 down 115 45
+wait 48
+turn K1 3 10
+wait 5
+key 15 up
+wait 9
+turn ALGO -9 10
+wait 37
+midi 80 40 00
+wait 40
+key 7 up
+wait 98
+key 13 up
+wait 93
+key 19 up
+wait 92
+key 5 down 40 96
+wait 63
+key 0 up
+wait 4
+key 23 down 53 2
+wait 114
+key 4 down 48 42
+wait 49
+turn ALGO -2 10
+wait 22
+tap FX
+wait 119
+key 17 up
+wait 120
+key 20 up
+wait 51
+key 12 down 35 92
+wait 21
+tap ENV
+wait 22
+tap ENV
+wait 72
+midi 90 0B 7F
+wait 15
+turn K2 -2 10
+wait 81
+key 16 down 74 59
+wait 49
+key 6 down 12 5
+wait 7
+turn K2 3 10
+wait 1
+tap PLAY
+wait 65
+turn ALGO -2 10
+wait 106
+key 9 down 99 40
+wait 79
+key 4 up
+wait 61
+key 8 down 98 14
+wait 60
+key 26 down 101 49
+wait 120
+key 20 up
+wait 36
+key 3 down 24 86
+wait 10
+key 8 down 109 60
+wait 119
+midi 90 5F 7F
+wait 116
+midi E0 00 12
+wait 51
+key 22 down 42 45
+wait 68
+key 7 down 87 7
+wait 37
+key 14 up
+wait 101
+key 9 up
+wait 27
+tap OCT-
+wait 83
+tap OCT+
+wait 43
+turn ALGO 12 10
+wait 39
+key 4 down 10 49
+wait 120
+key 0 down 65 56
+wait 105
+turn ALGO -2 10
+wait 30
+midi E0 00 40
+wait 36
+midi E0 00 45
+wait 39
+midi 80 02 00
+wait 12
+tap SEL
+wait 13
+key 8 up
+wait 71
+key 24 up
+wait 59
+key 9 up
+wait 89
+key 16 down 38 56
+wait 74
+key 18 up
+wait 15
+turn PRESET -2 10
+wait 14
+key 4 up
+wait 66
+key 23 up
+wait 15
+key 16 down 92 67
+wait 111
+tap REC
+wait 59
+key 7 down 122 54
+wait 53
+key 16 up
+wait 79
+turn K4 -9 10
+wait 75
+key 19 up
+wait 30
+key 25 up
+wait 45
+key 10 up
+wait 70
+turn SELECT 3 10
+wait 4
+turn K2 3 10
+wait 6
+turn PRESET -2 10
+wait 63
+turn K2 1 10
+wait 77
+key 12 down 57 29
+wait 84
+key 26 down 101 7
+wait 81
+tap EDIT
+wait 58
+key 23 up
+wait 110
+midi 80 2B 00
+wait 30
+key 3 up
+wait 108
+tap SAVE
+wait 59
+key 19 up
+wait 25
+turn K1 12 10
+wait 64
+key 23 up
+wait 53
+key 21 up
+wait 68
+turn K3 -2 10
+wait 11
+key 19 up
+wait 33
+midi E0 00 47
+wait 50
+key 5 up
+wait 86
+midi 80 24 00
+wait 21
+key 2 up
+wait 32
+midi 90 11 7F
+wait 50
+key 21 up
+wait 102
+key 26 down 70 4
+wait 40
+key 8 up
+wait 103
+key 17 up
+wait 56
+turn SELECT 3 10
+wait 50
+key 16 up
+wait 43
+key 19 down 61 86
+wait 90
+key 12 down 93 58
+wait 59
+key 9 down 102 24
+wait 99
+midi 90 3E 7F
+wait 18
+tap ENV
+wait 55
+tap FX
+wait 104
+midi E0 00 34
+wait 74
+tap SEL
+wait 58
+key 23 down 94 54
+wait 1
+turn PRESET 1 10
+wait 38
+turn K1 12 10
+wait 15
+turn SELECT 3 10
+wait 117
+key 4 down 123 37
+wait 88
+tap SAVE
+wait 13
+turn ALGO -9 10
+wait 87
+key 20 up
+wait 100
+tap OCT+
+wait 20
+key 8 down 21 0
+wait 55
+key 9 down 31 37
+wait 2
+key 26 down 100 88
+wait 105
+key 1 down 14 37
+wait 16
+tap OCT+
+wait 108
+tap GLO
+wait 47
+key 23 up
+wait 87
+turn K1 -9 10
+wait 78
+tap HOME
+wait 88
+key 26 down 11 7
+wait 55
+tap OCT-
+wait 27
+key 17 down 37 86
+wait 13
+key 2 down 76 85
+wait 107
+key 4 up
+wait 35
+key 26 up
+wait 6
+tap SEQ
+wait 119
+key 17 up
+wait 31
+tap EDIT
+wait 88
+tap EDIT
+wait 40
+key 21 up
+wait 95
+turn K4 -9 10
+wait 61
+key 19 down 86 63
+wait 48
+key 13 up
+wait 108
+key 11 down 11 29
+wait 12
+turn ALGO 1 10
+wait 88
+key 4 up
+wait 36
+turn PRESET 1 10
+wait 99
+turn K2 -2 10
+wait 37
+midi 80 17 00
+wait 72
+tap OCT-
+wait 86
+midi 90 38 7F
+wait 114
+key 14 up
+wait 51
+key 23 up
+wait 107
+tap OCT-
+wait 7
+key 0 down 7 18
+wait 50
+tap ENV
+wait 79
+key 23 down 110 96
+wait 19
+key 25 down 56 55
+wait 91
+midi E0 00 29
+wait 67
+tap LFO
+wait 35
+key 3 up
+wait 73
+key 2 down 104 10
+wait 22
+key 0 up
+key 1 up
+key 2 up
+key 3 up
+key 4 up
+key 5 up
+key 6 up
+key 7 up
+key 8 up
+key 9 up
+key 10 up
+key 11 up
+key 12 up
+key 13 up
+key 14 up
+key 15 up
+key 16 up
+key 17 up
+key 18 up
+key 19 up
+key 20 up
+key 21 up
+key 22 up
+key 23 up
+key 24 up
+key 25 up
+key 26 up
+midi B0 40 00
+midi E0 00 40
+tap HOME
+wait 3000
+expect owed 0
+expect ringing 0
+expect peak_db_max 0
+expect peak_db_min -8

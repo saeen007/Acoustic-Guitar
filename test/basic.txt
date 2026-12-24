@@ -1,0 +1,145 @@
+# tools/build.py APP --host, then build/host/acoustic-guitar_host test/basic.txt OUT
+master 4096
+wait 1500
+expect root 7
+expect ringing 0
+shot start.png
+# G chord on its key strums the shape 320003
+peakreset
+key 2 down 100
+wait 120
+key 2 up
+expect ringing 6
+expect note0 43
+expect note1 47
+expect note2 50
+expect note5 67
+expect peak_db_max 0
+expect peak_db_min -16
+shot chord-g.png
+wait 300
+# E minor, then its kind changed to 7 and back to major
+key 11 down 90
+wait 100
+key 11 up
+expect root 4
+expect qual 1
+tapkey 15
+wait 60
+expect qual 2
+tapkey 15
+wait 60
+expect qual 0
+wait 200
+# HOME damps, and every MIDI note sent is ended
+tap HOME
+wait 700
+expect ringing 0
+expect owed 0
+# D leaves two strings out; the string keys play it
+tap ARP
+tapkey 9
+wait 50
+expect ringing 0
+expect root 2
+key 12 down 100
+wait 60
+key 12 up
+expect ringing 0
+key 21 down 100
+wait 60
+key 21 up
+expect ringing 1
+expect note5 66
+# strum up, chuck
+key 24 down 100
+wait 100
+key 24 up
+expect ringing >2
+key 26 down 100
+wait 700
+key 26 up
+expect ringing <2
+# capo
+tap OCT+
+tap OCT+
+expect capo 2
+key 23 down 110
+wait 100
+key 23 up
+expect note5 68
+wait 1400
+shot capo.png
+# a barre high up the neck
+tapkey 10
+wait 1500
+shot barre.png
+# every pattern plays
+tap PLAY
+wait 1500
+expect playing 1
+expect ringing >3
+wav folk.wav
+wait 6000
+wavstop
+turn PRESET 5
+wait 3000
+expect pattern 5
+turn PRESET 3
+wait 3000
+shot playing.png
+expect pattern 8
+tap PLAY
+wait 6000
+expect playing 0
+# notes: two keys, two strings; let go and they stop
+tap SEL
+wait 1400
+expect mode 1
+key 4 down 100
+key 7 down 90
+wait 60
+expect ringing >1
+expect owed 2
+shot notes.png
+key 4 up
+key 7 up
+wait 600
+expect owed 0
+expect ringing 0
+# pressure bends it; the mode changed while a key is down leaves nothing hanging
+key 5 down 100 90
+wait 700
+tap SEL
+key 5 up
+wait 600
+expect owed 0
+# MIDI in plays, a pedal holds
+midi 90 3C 64
+wait 50
+expect ringing >0
+midi B0 40 7F
+midi 80 3C 00
+wait 300
+expect ringing >0
+midi B0 40 00
+wait 700
+expect ringing 0
+midi 90 0C 64
+midi 90 7F 64
+wait 100
+midi 80 0C 00
+midi 80 7F 00
+midi B0 7B 00
+wait 500
+# saved, and there after a restart
+turn K2 10
+tap SAVE
+wait 50
+expect dirty 0
+reboot
+wait 1500
+expect capo 2
+expect pattern 8
+expect mode 0
+expect tone >55

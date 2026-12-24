@@ -1,0 +1,17 @@
+name = "ACOUSTIC-GUITAR"
+id_prefix = "FM-1_418"
+usb_manufacturer = "Junaid Syed"
+usb_product = "Acoustic Guitar FM-1"
+o2 = ["guitar.c"]              # the sound engine
+font_full = ["L"]              # chord names need lower case: Em, Gsus4
+words = "words.tsv"
+tagline = "a modelled acoustic guitar for the FM-1"
+repo = "https://github.com/saeen007/Acoustic-Guitar"
+licence = "MPL-2.0"
+credits = "Built on fm1-base by Charles Vestal and felucca-bsp by Leo Kuroshita."
+author = "Junaid Syed"
+description = "Turns the FM-1 into an acoustic guitar: six modelled strings on a modelled body, real guitar chord shapes, strumming and fingerpicking patterns, and single notes with vibrato. No samples."
+install = "https://saeen007.github.io/Acoustic-Guitar/install/"
+site = "https://saeen007.github.io/Acoustic-Guitar/"
+screenshot = "docs/img/chord.png"
+tags = ["synth"]

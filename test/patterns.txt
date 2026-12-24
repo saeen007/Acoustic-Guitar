@@ -1,0 +1,57 @@
+master 4096
+wait 1200
+tap PLAY
+key 2 down 1
+key 2 up
+wav patterns.wav
+tapkey 2
+wait 2460
+tapkey 11
+wait 2420
+turn PRESET 1
+tapkey 7
+wait 2460
+tapkey 9
+wait 2420
+turn PRESET 1
+tapkey 2
+wait 2460
+tapkey 11
+wait 2420
+turn PRESET 1
+tapkey 7
+wait 2460
+tapkey 9
+wait 2420
+turn PRESET 1
+tapkey 2
+wait 1835
+tapkey 11
+wait 1795
+turn PRESET 1
+tapkey 7
+wait 2460
+tapkey 9
+wait 2420
+turn PRESET 1
+tapkey 2
+wait 2460
+tapkey 11
+wait 2420
+turn PRESET 1
+tapkey 7
+wait 2460
+tapkey 9
+wait 2420
+turn PRESET 1
+tapkey 2
+wait 2460
+tapkey 11
+wait 2420
+tapkey 2
+wait 20
+tap PLAY
+wait 60
+key 23 down 70
+wait 3500
+wavstop

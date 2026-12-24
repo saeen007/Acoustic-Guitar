@@ -1,0 +1,4 @@
+app/build/
+app/web/
+__pycache__/
+*.wav

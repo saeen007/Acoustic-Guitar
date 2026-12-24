@@ -1,0 +1,324 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* The hands: chord shapes, strums, patterns, and which string plays a note. All of it runs in the audio interrupt;
+ * the main loop only posts events (post). Included by app.c. */
+enum { Q_MAJ, Q_MIN, Q_7, Q_MAJ7, Q_MIN7, Q_SUS4, Q_SUS2, NQ };
+static const char *const Q_NAME[NQ] = {"", "m", "7", "maj7", "m7", "sus4", "sus2"};
+static const char *const PC_NAME[12] = {"C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"};
+
+/* the frets, low E to high e, as guitarists finger them; x: not played; a, b: 10, 11 */
+static const char SHAPE[NQ][12][7] = {
+    {"x32010", "x46664", "xx0232", "x68886", "022100", "133211", "244322", "320003", "466544", "x02220", "x13331", "x24442"},
+    {"x35543", "x46654", "xx0231", "x68876", "022000", "133111", "244222", "355333", "466444", "x02210", "x13321", "x24432"},
+    {"x32310", "x46464", "xx0212", "x68686", "020100", "131211", "242322", "320001", "464544", "x02020", "x13131", "x21202"},
+    {"x32000", "x46564", "xx0222", "x68786", "021100", "xx3210", "2x332x", "320002", "4x554x", "x02120", "x13231", "x24342"},
+    {"x35343", "x46454", "xx0211", "x68676", "022030", "131111", "242222", "353333", "464444", "x02010", "x13121", "x20202"},
+    {"x33011", "x46674", "xx0233", "x68896", "022200", "133311", "244422", "330013", "466644", "x02230", "x13341", "x24452"},
+    {"x30033", "x46644", "xx0230", "x68866", "024400", "xx3011", "x9bb99", "300033", "xbddbb", "x02200", "x13311", "x24422"},
+};
+static int shape_fret(int q, int pc, int s)
+{
+    char c = SHAPE[q][pc][s];
+    return c == 'x' ? -1 : c >= 'a' ? c - 'a' + 10 : c - '0';
+}
+
+/* patterns, a character a sixteenth: D d strum down (d softer), U u up, X the muted chuck, B the chord's bass string,
+ * b its other bass string, 1..4 that string (1: high e); '.' nothing */
+typedef struct { const char *name, *step; } pat_t;
+static const pat_t PAT[] = {
+    {"FOLK", "D...d.u...u.d.u."},
+    {"BALLAD", "D...d...D.u.d.u."},
+    {"ROCK", "D.d.D.d.D.d.D.d."},
+    {"COUNTRY", "B...d.u.b...d.u."},
+    {"WALTZ", "D...d...d..."},
+    {"CHUCK", "D...X.u...u.X.u."},
+    {"TRAVIS", "B...3.2.b.1.3.2."},
+    {"ARPEGGIO", "B.3.2.3.1.3.2.3."},
+    {"BASS+ARP", "B.3.2.1.b.3.2.1."},
+};
+#define NPAT ((int)(sizeof PAT / sizeof PAT[0]))
+
+typedef struct {                         /* what the UI sets and the render reads: single bytes */
+    volatile uint8_t capo, pattern, bpm, ring;
+} hands_t;
+static hands_t hands = {0, 0, 96, 0};
+
+enum { HE_CHORD, HE_STRUM, HE_STRING, HE_NOTE, HE_OFF, HE_PRESS, HE_PLAY, HE_HUSH };
+enum { ST_DOWN, ST_UP, ST_MUTE };
+typedef struct { uint8_t t, a, b, c; } ev_t;
+static ev_t evq[64];
+static volatile uint32_t ev_w, ev_r;
+static void post(uint32_t t, uint32_t a, uint32_t b, uint32_t c)
+{
+    uint32_t w = ev_w;
+    if (w - ev_r >= 64u)
+        return;
+    evq[w & 63u] = (ev_t){(uint8_t)t, (uint8_t)a, (uint8_t)b, (uint8_t)c};
+    __asm__ volatile("" ::: "memory");
+    ev_w = w + 1u;
+}
+
+static struct {
+    int8_t fret[6];                      /* the chord shape now, -1 not played */
+    int16_t held[6];                     /* the key or MIDI note holding a string, -1 none */
+    int16_t out[6];                      /* the MIDI note sent for it, -1 none */
+    uint16_t age[6];                     /* ticks since its pluck */
+    uint8_t press[6];
+    uint8_t chorded, playing, sustain;
+    uint32_t step;
+    float clock, lfo, wheel, hand;
+    uint32_t rnd;
+} pl;
+
+static uint32_t pl_rand(uint32_t n) { pl.rnd = pl.rnd * 1664525u + 1013904223u; return (pl.rnd >> 16) % n; }
+
+static void midi_off(int s)
+{
+    if (pl.out[s] >= 0)
+        plat_midi_send(0x08u | 0x80u << 8 | (uint32_t)pl.out[s] << 16, TO_USB);
+    pl.out[s] = -1;
+}
+static void pluck(int s, int note, int vel, uint32_t wait, int mute, int send)
+{
+    vel = clamp(vel, 1, 127);
+    midi_off(s);
+    if (send && !mute) {
+        plat_midi_send(0x09u | 0x90u << 8 | (uint32_t)note << 16 | (uint32_t)vel << 24, TO_USB);
+        pl.out[s] = (int16_t)note;
+    }
+    pl.age[s] = 0;
+    gt_pluck(s, note, vel, wait, mute);
+}
+static int chord_note(int s) { return GT_OPEN[s] + hands.capo + pl.fret[s]; }
+
+static void damp(int s, float t60)
+{
+    gt_damp(s, t60);
+    midi_off(s);
+    pl.held[s] = -1;
+}
+static void hush(float t60)
+{
+    int s;
+    for (s = 0; s < 6; s++)
+        damp(s, t60);
+}
+
+static void strum(int how, int vel)
+{
+    int s, k = 0, n = 0, first = 0, last = 5, list[6];
+    uint32_t wait = 0, gap;
+    if (how == ST_UP)                    /* an up strum rarely reaches the bass strings */
+        first = 1 + (int)pl_rand(2);
+    for (s = first; s <= last; s++)
+        if (pl.fret[s] >= 0 || how == ST_MUTE)
+            list[n++] = s;
+    if (!n)
+        return;
+    gap = 13u - (uint32_t)vel / 14u;     /* ticks between strings: 13 (9 ms) soft .. 4 (3 ms) hard */
+    if (how != ST_DOWN)
+        gap = gap * 3u / 4u;
+    for (k = 0; k < n; k++) {
+        int v;
+        s = list[how == ST_UP ? n - 1 - k : k];
+        v = vel - (how == ST_UP ? k * 5 : 0) + (int)pl_rand(13) - 6;
+        pl.held[s] = -1;
+        pluck(s, how == ST_MUTE ? GT_OPEN[s] + hands.capo + 2 : chord_note(s), v, wait, how == ST_MUTE, 1);
+        wait += gap - 1u + pl_rand(3);
+    }
+}
+
+/* the chord's bass string (which 0) or its other one: a string away, a real chord tone either way */
+static int bass_string(int which)
+{
+    int s = 0;
+    while (s < 5 && pl.fret[s] < 0)
+        s++;
+    if (which) {
+        int t = s + 1 + (s == 0);        /* from the low E, the D string; from the A or D, the next */
+        s = t < 6 && pl.fret[t] >= 0 ? t : s;
+    }
+    return s;
+}
+
+static void pat_step(char c)
+{
+    int v = 0, s = -1;
+    switch (c) {
+    case 'D': strum(ST_DOWN, 100 + (int)pl_rand(9)); return;
+    case 'd': strum(ST_DOWN, 78 + (int)pl_rand(9)); return;
+    case 'U': strum(ST_UP, 88 + (int)pl_rand(9)); return;
+    case 'u': strum(ST_UP, 66 + (int)pl_rand(9)); return;
+    case 'X': strum(ST_MUTE, 84 + (int)pl_rand(9)); return;
+    case 'B': s = bass_string(0); v = 92; break;
+    case 'b': s = bass_string(1); v = 82; break;
+    case '1': case '2': case '3': case '4': s = 6 - (c - '0'); v = 74; break;
+    default: return;
+    }
+    while (s > 0 && pl.fret[s] < 0)      /* a string this shape leaves out: the next one down */
+        s--;
+    if (pl.fret[s] >= 0) {
+        pl.held[s] = -1;
+        pluck(s, chord_note(s), v + (int)pl_rand(11) - 5, pl_rand(4), 0, 1);
+    }
+}
+
+static void chord(int pc, int q)
+{
+    int s;
+    for (s = 0; s < 6; s++) {
+        int f = shape_fret(q, pc, s);
+        if (pl.chorded && f != pl.fret[s])
+            damp(s, f < 0 ? 0.25f : 0.12f);   /* that finger moves; the strings it leaves alone ring on */
+        pl.fret[s] = (int8_t)f;
+    }
+    pl.chorded = 1;
+}
+
+static void note_on(int note, int vel, int send)
+{
+    int s, best = -1;
+    float low = 1e9f;
+    int key = note;
+    while (note < GT_OPEN[0])
+        note += 12;
+    while (note > GT_OPEN[5] + 24)
+        note -= 12;
+    for (s = 0; s < 6; s++) {
+        int f = note - GT_OPEN[s];
+        float c;
+        if (f < 0 || f > 24)
+            continue;
+        c = fm_fabsf((float)f - pl.hand) + 0.35f * (float)f;
+        if (f == 0)
+            c = 1.0f;                    /* an open string is always in reach */
+        if (f > 15 && s < 5)
+            c += 20.0f;
+        if (pl.held[s] >= 0)
+            c += pl.held[s] == key ? -100.0f : 200.0f;
+        else if (gt_level(s) > 0.02f)
+            c += 1.5f;
+        if (c < low) {
+            low = c;
+            best = s;
+        }
+    }
+    if (best < 0)
+        return;
+    if (note != GT_OPEN[best])
+        pl.hand += ((float)(note - GT_OPEN[best]) - pl.hand) * 0.5f;
+    pl.held[best] = (int16_t)key;
+    pl.press[best] = 0;
+    pluck(best, note, vel, 0, 0, send);
+}
+static void note_off(int key)
+{
+    int s;
+    for (s = 0; s < 6; s++)
+        if (pl.held[s] == key) {
+            pl.held[s] = -1;
+            pl.press[s] = 0;
+            if (!hands.ring && !pl.sustain)
+                damp(s, 0.16f);
+        }
+}
+
+static void midi_in(void)
+{
+    uint32_t pkt;
+    while (plat_midi_in(&pkt, 0)) {
+        uint32_t st = (pkt >> 8) & 0xF0u, d1 = (pkt >> 16) & 0x7Fu, d2 = (pkt >> 24) & 0x7Fu;
+        int s;
+        if (((pkt >> 8) & 0xFFu) >= 0xF0u)
+            continue;
+        if (st == 0x90u && d2)
+            note_on((int)d1, (int)d2, 0);
+        else if (st == 0x80u || st == 0x90u)
+            note_off((int)d1);
+        else if (st == 0xE0u)
+            pl.wheel = ((float)(int32_t)(d2 << 7 | d1) - 8192.0f) * (200.0f / 8192.0f);
+        else if (st == 0xB0u && d1 == 64u) {
+            if (pl.sustain && d2 < 64u)
+                for (s = 0; s < 6; s++)
+                    if (pl.held[s] < 0)
+                        damp(s, 0.16f);
+            pl.sustain = d2 >= 64u;
+        } else if (st == 0xB0u && (d1 == 120u || d1 == 123u))
+            hush(0.1f);
+    }
+}
+
+static void player_reset(void)
+{
+    int s;
+    for (s = 0; s < 6; s++) {
+        pl.held[s] = pl.out[s] = -1;
+        pl.fret[s] = -1;
+        pl.press[s] = 0;
+    }
+    pl.playing = pl.sustain = pl.chorded = 0;
+    pl.hand = 2.0f;
+    pl.wheel = 0.0f;
+    pl.rnd = 77u;
+}
+
+static void player_events(void)
+{
+    while (ev_r != ev_w) {
+        ev_t e = evq[ev_r & 63u];
+        int s;
+        ev_r++;
+        switch (e.t) {
+        case HE_CHORD: chord(e.a, e.b); break;
+        case HE_STRUM: strum(e.a, e.b); break;
+        case HE_STRING:
+            if (pl.fret[e.a] >= 0) {
+                pl.held[e.a] = -1;
+                pluck(e.a, chord_note(e.a), e.b, 0, 0, 1);
+            }
+            break;
+        case HE_NOTE: note_on(e.a, e.b, 1); break;
+        case HE_OFF: note_off(e.a); break;
+        case HE_PRESS:
+            for (s = 0; s < 6; s++)
+                if (pl.held[s] == e.a)
+                    pl.press[s] = e.b;
+            break;
+        case HE_PLAY:
+            pl.playing = e.a;
+            pl.step = 0;
+            pl.clock = 0.0f;
+            break;
+        case HE_HUSH: hush(0.12f); break;
+        default: break;
+        }
+    }
+}
+
+static void player_tick(void)
+{
+    int s;
+    pl.lfo += 5.4f * (float)GT_TICK / GT_FS;
+    if (pl.lfo >= 1.0f)
+        pl.lfo -= 1.0f;
+    for (s = 0; s < 6; s++) {
+        float p = pl.press[s] > 20u ? (float)(pl.press[s] - 20u) / 107.0f : 0.0f;
+        gt_bend(s, pl.wheel + (p > 0.0f ? p * 32.0f * fm_sin_turns(pl.lfo) : 0.0f));
+        if (pl.age[s] < 60000u)
+            pl.age[s]++;
+        if (pl.out[s] >= 0 && pl.held[s] < 0 && pl.age[s] > 300u && gt_level(s) < 0.002f)
+            midi_off(s);
+    }
+    if (pl.playing) {
+        if (pl.clock <= 0.0f) {
+            const char *p = PAT[hands.pattern].step;
+            uint32_t n = 0;
+            while (p[n])
+                n++;
+            pl.step %= n;
+            pat_step(p[pl.step]);
+            pl.step++;
+            pl.clock += 15.0f * GT_FS / ((float)hands.bpm * (float)GT_TICK);
+        }
+        pl.clock -= 1.0f;
+    }
+}

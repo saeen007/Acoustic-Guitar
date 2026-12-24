@@ -1,0 +1,1 @@
+gcc -O2 -ffp-contract=off -DPLAT_HOST -I../app -I${BASE:-$HOME/fm1-base}/include -o /tmp/render render.c ../app/guitar.c -lm && for t in 0 1 2; do python3 demo.py /tmp/d$t.wav $t; done; python3 balance.py; python3 measure.py | grep worst
