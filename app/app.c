@@ -189,8 +189,8 @@ static struct {
     char msg[2][24];
     uint32_t msg_until, keys, btn, drawn;
     uint8_t note_of[NKEYS], prs[NKEYS];  /* the note each held key plays (0: none) */
-    uint8_t cur, wiped;                  /* the list's chord under the knobs; FX held cleared it */
-    uint32_t fx_at, beat;                /* when FX went down; the beat on the screen */
+    uint8_t cur, wiped;                  /* the list's chord under the knobs; REC held cleared it */
+    uint32_t del_at, beat;               /* when REC went down; the beat on the screen */
     uint8_t playing, cpu, redraw, moving;
     uint8_t mix;                         /* the knobs' page: 0 the sound, P_VOL (EDIT) K1 and K2 the volumes, P_FX */
     uint32_t fresh, far, key_at[NKEYS];  /* keys pressed this pass; a remote's; when each was pressed */
@@ -397,22 +397,20 @@ static void button(uint32_t k)
     case B_SEQ:
         stop();
         set.mode = set.mode == M_LIST ? M_CHORD : M_LIST;
-        if (ui.mix == P_FX)
-            ui.mix = P_SOUND;            /* (FX removes a chord there) */
+        ui.mix = P_SOUND;                /* each mode opens on its own knobs */
         set_dirty = 1;
         ui.cur = list()->n ? (uint8_t)(list()->n - 1u) : 0;
         chord_post();
         app_say("MODE", set.mode == M_LIST ? "CHORD LIST" : "CHORDS");
         break;
     case B_FX:
-        if (set.mode != M_LIST) {
-            ui.mix = ui.mix == P_FX ? P_SOUND : P_FX;
-            app_say("KNOBS", ui.mix ? "EFFECTS" : "SOUND");
+        ui.mix = ui.mix == P_FX ? P_SOUND : P_FX;
+        app_say("KNOBS", ui.mix ? "EFFECTS" : set.mode == M_LIST ? "LIST" : "SOUND");
+        break;
+    case B_REC:
+        if (set.mode != M_LIST || list_busy())
             break;
-        }
-        if (list_busy())
-            break;
-        ui.fx_at = plat_ms();
+        ui.del_at = plat_ms();
         ui.wiped = 0;
         app_say(list()->n ? "REMOVED" : "LIST", list()->n ? "" : "EMPTY");
         list_remove();
@@ -444,7 +442,7 @@ static void button(uint32_t k)
         break;
     case B_EDIT:
         ui.mix = ui.mix == P_VOL ? P_SOUND : P_VOL;
-        app_say("KNOBS", ui.mix ? "VOLUMES" : "SOUND");
+        app_say("KNOBS", ui.mix ? "VOLUMES" : set.mode == M_LIST ? "LIST" : "SOUND");
         break;
     case B_HOME:
         ui.playing = 0;
@@ -493,7 +491,7 @@ static int list_turn(int k, int e)       /* LIST mode's own knobs; 0: not one of
     list_t *l = list();
     char t[12] = "";
     int v;
-    if (ui.mix && k != EN_K3 && k != EN_K4)
+    if (ui.mix == P_FX || (ui.mix && k != EN_K3 && k != EN_K4))
         return 0;
     switch (k) {
     case EN_K1:                          /* which chord */
@@ -648,15 +646,15 @@ static void input(void)
     for (k = 0; k < NB; k++)
         if ((btn >> k & 1u) && !(ui.btn >> k & 1u))
             button(k);
-    if ((btn & 1u << B_FX) && set.mode == M_LIST && !ui.playing && !ui.wiped && ui.fx_at && plat_ms() - ui.fx_at > 1000u) {
+    if ((btn & 1u << B_REC) && set.mode == M_LIST && !ui.playing && !ui.wiped && ui.del_at && plat_ms() - ui.del_at > 1000u) {
         ui.wiped = 1;                    /* held: the whole list goes */
         list()->n = 0;
         ui.cur = 0;
         set_dirty = 1;
         app_say("LIST", "CLEARED");
     }
-    if (!(btn & 1u << B_FX))
-        ui.fx_at = 0;
+    if (!(btn & 1u << B_REC))
+        ui.del_at = 0;
     for (k = 0; k < NE; k++)
         if ((e = plat_enc((int)k)) != 0)
             turn((int)k, e);
@@ -681,7 +679,7 @@ static void input(void)
     plat_lights(btn | (ui.mix == P_VOL ? 1u << B_EDIT : 0u) | (ui.mix == P_FX ? 1u << B_FX : 0u) | (set_dirty ? 1u << B_SAVE : 0u) | (ui.playing ? LED_PLAY_GREEN : 0u)
                     | (set.mode == M_CHORD && set.automatic ? 1u << B_ARP : 0u)
                     | (set.mode == M_NOTE && set.ring ? 1u << B_ENV : 0u) | (set.mode == M_LIST ? 1u << B_SEQ : 0u),
-                lit, 1u << B_SEL | 1u << B_PLAY | 1u << B_ARP | 1u << B_ENV | 1u << B_HOME | 1u << B_SAVE | 1u << B_EDIT | 1u << B_SEQ | 1u << B_FX | 1u << B_OCTDN
+                lit, 1u << B_SEL | 1u << B_PLAY | 1u << B_ARP | 1u << B_ENV | 1u << B_HOME | 1u << B_SAVE | 1u << B_EDIT | 1u << B_SEQ | 1u << B_FX | (set.mode == M_LIST ? 1u << B_REC : 0u) | 1u << B_OCTDN
                     | 1u << B_OCTUP, dim & ~lit, 1);
 }
 void app_input_only(void) { input(); }
@@ -801,7 +799,7 @@ static void draw_grid(void)              /* the list while it is made: 118 rows 
     cv_begin(240, 118, C_BLACK);
     if (!l->n) {
         cv_text(8, 24, &FONT_B, "PRESS A CHORD KEY", C_CREAM);
-        cv_text(8, 52, &FONT_XS, "F3 TO E4 ADD CHORDS TO THE LIST", C_MUTED);
+        cv_text(8, 52, &FONT_XS, "F3 TO E4 ADD, REC REMOVES", C_MUTED);
     }
     for (i = top * 4; i < l->n && i < top * 4 + 12; i++) {
         int x = 8 + (i % 4) * 57, y = (i / 4 - top) * 39, on = i == ui.cur;
@@ -950,7 +948,7 @@ static void draw(void)
         for (i = 0; i < 4; i++)
             kv[i] = set.fx[i];
     }
-    if (set.mode == M_LIST) {
+    if (set.mode == M_LIST && ui.mix != P_FX) {
         const list_t *l = list();
         if (!ui.mix) {
             kv[0] = l->n ? (uint8_t)((ui.cur + 1) * 100 / l->n) : 0;

@@ -49,7 +49,7 @@ loops until you stop it. The screen shows the chord now, its beats, and what com
 | F3 to E4 | Add a chord after the selected one |
 | Black keys above F4 | Change the selected chord's kind |
 | K1 / K2 | Select a chord / how long it lasts: half a bar, or 1 to 8 bars |
-| FX | Remove the selected chord. Hold for a second: clear the list |
+| REC | Remove the selected chord. Hold for a second: clear the list |
 | K3 | Click (metronome) volume, off at 0. The count-in always clicks |
 | K4 | Which of the eight lists |
 | PRESET / SELECT / OCT | The list's own pattern, tempo and capo |
@@ -64,9 +64,9 @@ WALTZ pattern a bar is three beats. List 1 starts as Am, F, G. SEQ again goes ba
 All 27 keys play single notes, each on the string a guitarist would likely use, six at once. Press harder into a held
 key (F3 to C5) for vibrato. OCT- / OCT+ change the octave. ENV lets notes ring after you let go.
 
-## Effects (press FX, in chords or notes)
+## Effects (press FX, in any mode)
 
-The four knobs become effects; press FX again for the sound. All start off, and one that is off uses no processor time.
+The four knobs become effects; press FX again for the usual ones. All start off, and one that is off uses no processor time.
 
 | Knob | Effect |
 | --- | --- |
@@ -75,7 +75,7 @@ The four knobs become effects; press FX again for the sound. All start off, and 
 | K3 REVERB | A large hall |
 | K4 EQ | Left warm, right bright and thin; the middle is flat. Bright leaves room for another guitar over a chord list |
 
-They stay on in the chord list, where FX removes a chord instead: set them before you press SEQ.
+They can be turned while a chord list plays.
 
 ## Always
 

@@ -28,8 +28,29 @@ reboot
 wait 1500
 expect fx0 50
 expect fx3 50
+# the effects in the list, stopped and playing; REC removes a chord there, and only there
+tap REC
 tap SEQ
+expect listn 3
 tap FX
+turn K1 5
+expect fx0 60
+expect listcur 2
+expect listn 3
+wait 1500
+shot fxlist.png
+tap PLAY
+wait 3000
+turn K2 -5
+expect fx1 30
+turn K1 -5
+expect fx0 50
+tap PLAY
+tap FX
+turn K1 -1
+expect listcur 1
+expect fx0 50
+tap REC
 expect listn 2
 tap SEQ
 tap EDIT

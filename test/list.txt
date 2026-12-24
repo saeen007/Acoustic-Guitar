@@ -40,7 +40,7 @@ tap PLAY
 wait 100
 expect playing 0
 wait 1300
-# a list of our own in slot 2: C, G7 for half a bar, Am, Em with the cursor and FX
+# a list of our own in slot 2: C, G7 for half a bar, Am, Em with the cursor and REC
 turn K4 1
 expect slot 1
 expect listn 0
@@ -74,7 +74,7 @@ tapkey 9
 expect listn 5
 expect listcur 2
 expect half 2
-tap FX
+tap REC
 expect listn 4
 expect listcur 2
 turn SELECT 24
@@ -156,10 +156,10 @@ turn K4 -1
 expect listn 4
 expect listcur 0
 expect half 2
-# held, FX clears it
-press FX
+# held, REC clears it
+press REC
 wait 1200
-release FX
+release REC
 expect listn 0
 turn K4 -1
 expect listn 3
