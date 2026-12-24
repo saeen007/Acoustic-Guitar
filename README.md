@@ -64,6 +64,19 @@ WALTZ pattern a bar is three beats. List 1 starts as Am, F, G. SEQ again goes ba
 All 27 keys play single notes, each on the string a guitarist would likely use, six at once. Press harder into a held
 key (F3 to C5) for vibrato. OCT- / OCT+ change the octave. ENV lets notes ring after you let go.
 
+## Effects (press FX, in chords or notes)
+
+The four knobs become effects; press FX again for the sound. All start off, and one that is off uses no processor time.
+
+| Knob | Effect |
+| --- | --- |
+| K1 CHORUS | Wider and shimmering |
+| K2 ECHO | Repeats a dotted eighth apart, in time with the tempo |
+| K3 REVERB | A large hall |
+| K4 EQ | Left warm, right bright and thin; the middle is flat. Bright leaves room for another guitar over a chord list |
+
+They stay on in the chord list, where FX removes a chord instead: set them before you press SEQ.
+
 ## Always
 
 | Control | What it does |
@@ -72,7 +85,7 @@ key (F3 to C5) for vibrato. OCT- / OCT+ change the octave. ENV lets notes ring a
 | K1 PLUCK | Where you pluck: by the bridge (thin) to by the neck (round) |
 | K2 TONE | Soft thumb to hard pick |
 | K3 SUSTAIN | Palm-muted at 0, natural at 70 |
-| K4 ROOM | The room's echo |
+| K4 ROOM | The small room round the guitar |
 | EDIT | Turns K1 and K2 into two volumes: K1 chords (strums and patterns), K2 notes (single strings, notes, MIDI). Press again for pluck and tone |
 | HOME | Stops everything and damps the strings |
 | SAVE | Keeps your settings (lit when something changed) |

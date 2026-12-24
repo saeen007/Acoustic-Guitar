@@ -3,6 +3,7 @@
  * Part of the unity build, after the platform: gfx.c and announce.c are in scope. */
 #include "fastmath.h"
 #include "guitar.h"
+#include "fx.h"
 #include "player.h"
 
 #define SET_MAGIC 0x31544741u            /* "AGT1" */
@@ -14,8 +15,10 @@ typedef struct {
     uint8_t mode, automatic, ring, capo, pattern, bpm, root;
     int8_t octave;
     uint8_t qual[12];                    /* each root's chord, by pitch class from C */
-    uint8_t ver, vol_chord, vol_note;    /* ver 0: saved by 0.1, before the two volumes */
+    uint8_t ver, vol_chord, vol_note;    /* ver 0: saved by 0.1, before the two volumes; 1: before the effects */
+    uint8_t fx[NFX];                     /* 0..100; the EQ's middle is 50 */
 } settings_t;
+#define SETTINGS_OLD 32                  /* its size before the effects */
 static settings_t set;
 static uint8_t set_dirty, intro_due;     /* unsaved changes; the camp fire not shown yet */
 
@@ -31,6 +34,7 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
     for (i = 0; i + GT_TICK <= n; i += GT_TICK) {
         player_tick();
         gt_tick(l, r);
+        fx_tick(l, r, set.fx, hands.bpm);
         {   /* the limiter: this tick's peak is known before it sounds, so the gain is down in time */
             float pk = 0.0f, to, st;
             for (k = 0; k < GT_TICK; k++)
@@ -70,6 +74,7 @@ void app_render(int32_t *lr, uint32_t n, uint32_t master_q12)
 void app_panic(void)
 {
     gt_reset();
+    fx_reset();
     player_reset();
 }
 
@@ -79,7 +84,7 @@ static void settings_defaults(void)
     static const uint8_t Q[12] = {Q_MAJ, Q_MIN, Q_MAJ, Q_MAJ, Q_MIN, Q_MAJ, Q_MIN, Q_MAJ, Q_MIN, Q_MIN, Q_MAJ, Q_MIN};
     uint32_t i;
     set = (settings_t){.magic = SET_MAGIC, .snd = {GT_JUMBO, 45, 55, 70, 25}, .automatic = 1, .bpm = 96, .root = 7,
-                       .ver = 1, .vol_chord = 55, .vol_note = 90};
+                       .ver = 2, .vol_chord = 55, .vol_note = 90, .fx = {0, 0, 0, 50}};
     for (i = 0; i < 12u; i++)
         set.qual[i] = Q[i];
 }
@@ -88,6 +93,9 @@ static int settings_ok(void)
     uint32_t i;
     for (i = 0; i < 12u; i++)
         if (set.qual[i] >= NQ)
+            return 0;
+    for (i = 0; i < NFX; i++)
+        if (set.fx[i] > 100u)
             return 0;
     return set.magic == SET_MAGIC && set.snd.type < GT_NTYPES && set.snd.pluck <= 100u && set.snd.tone <= 100u
            && set.snd.sustain <= 100u && set.snd.room <= 100u && set.mode <= M_LIST && set.automatic <= 1u && set.ring <= 1u
@@ -141,17 +149,24 @@ static void settings_use(void)
 
 void app_init(void)
 {
-    if (plat_store_load(OBJ_SETTINGS, &set, sizeof set) != (int)sizeof set || !settings_ok())
+    int got = plat_store_load(OBJ_SETTINGS, &set, sizeof set);
+    if (got == SETTINGS_OLD) {
+        set.fx[FX_CHORUS] = set.fx[FX_ECHO] = set.fx[FX_HALL] = 0;
+        set.fx[FX_EQ] = 50;
+        got = (int)sizeof set;
+    }
+    if (got != (int)sizeof set || !settings_ok())
         settings_defaults();
     if (plat_store_load(OBJ_LISTS, &lists, sizeof lists) != (int)sizeof lists || !lists_ok())
         lists_defaults();
     if (!set.ver) {
-        set.ver = 1;
         set.vol_chord = 55;
         set.vol_note = 90;
     }
+    set.ver = 2;
     player_reset();
     gt_reset();
+    fx_reset();
     settings_use();
     intro_due = 1;
     post(HE_CHORD, set.root, set.qual[set.root], 0);
@@ -169,6 +184,7 @@ void app_init(void)
 #include "scene.h"
 #define INTRO_MS 5200u
 
+enum { P_SOUND, P_VOL, P_FX };
 static struct {
     char msg[2][24];
     uint32_t msg_until, keys, btn, drawn;
@@ -176,7 +192,7 @@ static struct {
     uint8_t cur, wiped;                  /* the list's chord under the knobs; FX held cleared it */
     uint32_t fx_at, beat;                /* when FX went down; the beat on the screen */
     uint8_t playing, cpu, redraw, moving;
-    uint8_t mix;                         /* EDIT: K1 and K2 are the two volumes */
+    uint8_t mix;                         /* the knobs' page: 0 the sound, P_VOL (EDIT) K1 and K2 the volumes, P_FX */
     uint32_t fresh, far, key_at[NKEYS];  /* keys pressed this pass; a remote's; when each was pressed */
     uint8_t touched;
     uint32_t lit;                        /* the keys lit now */
@@ -381,13 +397,20 @@ static void button(uint32_t k)
     case B_SEQ:
         stop();
         set.mode = set.mode == M_LIST ? M_CHORD : M_LIST;
+        if (ui.mix == P_FX)
+            ui.mix = P_SOUND;            /* (FX removes a chord there) */
         set_dirty = 1;
         ui.cur = list()->n ? (uint8_t)(list()->n - 1u) : 0;
         chord_post();
         app_say("MODE", set.mode == M_LIST ? "CHORD LIST" : "CHORDS");
         break;
     case B_FX:
-        if (set.mode != M_LIST || list_busy())
+        if (set.mode != M_LIST) {
+            ui.mix = ui.mix == P_FX ? P_SOUND : P_FX;
+            app_say("KNOBS", ui.mix ? "EFFECTS" : "SOUND");
+            break;
+        }
+        if (list_busy())
             break;
         ui.fx_at = plat_ms();
         ui.wiped = 0;
@@ -420,7 +443,7 @@ static void button(uint32_t k)
         app_say("NOTES", set.ring ? "RING ON" : "STOP");
         break;
     case B_EDIT:
-        ui.mix ^= 1u;
+        ui.mix = ui.mix == P_VOL ? P_SOUND : P_VOL;
         app_say("KNOBS", ui.mix ? "VOLUMES" : "SOUND");
         break;
     case B_HOME:
@@ -504,6 +527,19 @@ static void turn(int k, int e)
 {
     if (set.mode == M_LIST && list_turn(k, e))
         return;
+    if (ui.mix == P_FX && k >= EN_K1 && k <= EN_K4) {
+        static const char *const FN[NFX] = {"CHORUS", "ECHO", "REVERB", 0};
+        uint32_t i = (uint32_t)(k - EN_K1);
+        step_u8(&set.fx[i], (i == FX_EQ ? 5 : 2) * e, 0, 100, FN[i]);
+        if (i == FX_EQ) {
+            int v = set.fx[i] - 50;
+            if (!v)
+                app_say("EQ", "FLAT");
+            else
+                say_int(v > 0 ? "BRIGHT" : "WARM", (v > 0 ? v : -v) * 2);
+        }
+        return;
+    }
     switch (k) {
     case EN_SELECT: step_u8(p_bpm(), e, 40, 220, "TEMPO"); break;
     case EN_ALGO:
@@ -642,10 +678,10 @@ static void input(void)
         dim |= 1u << 23 | 1u << 24 | 1u << K_MUTE;
     }
     ui.lit = lit;
-    plat_lights(btn | (ui.mix ? 1u << B_EDIT : 0u) | (set_dirty ? 1u << B_SAVE : 0u) | (ui.playing ? LED_PLAY_GREEN : 0u)
+    plat_lights(btn | (ui.mix == P_VOL ? 1u << B_EDIT : 0u) | (ui.mix == P_FX ? 1u << B_FX : 0u) | (set_dirty ? 1u << B_SAVE : 0u) | (ui.playing ? LED_PLAY_GREEN : 0u)
                     | (set.mode == M_CHORD && set.automatic ? 1u << B_ARP : 0u)
                     | (set.mode == M_NOTE && set.ring ? 1u << B_ENV : 0u) | (set.mode == M_LIST ? 1u << B_SEQ : 0u),
-                lit, 1u << B_SEL | 1u << B_PLAY | 1u << B_ARP | 1u << B_ENV | 1u << B_HOME | 1u << B_SAVE | 1u << B_EDIT | 1u << B_SEQ | (set.mode == M_LIST ? 1u << B_FX : 0u) | 1u << B_OCTDN
+                lit, 1u << B_SEL | 1u << B_PLAY | 1u << B_ARP | 1u << B_ENV | 1u << B_HOME | 1u << B_SAVE | 1u << B_EDIT | 1u << B_SEQ | 1u << B_FX | 1u << B_OCTDN
                     | 1u << B_OCTUP, dim & ~lit, 1);
 }
 void app_input_only(void) { input(); }
@@ -903,10 +939,16 @@ static void draw(void)
     static const char *const MN[2] = {"CHORDS", "NOTES"};
     static const char *const LN[4] = {"CHORD", "BARS", "CLICK", "LIST"};
     const char *const *kn = set.mode == M_LIST ? LN : KN;
+    static const char *const EN_[4] = {"CHORUS", "ECHO", "REVERB", "EQ"};
     uint8_t kv[4] = {ui.mix ? set.vol_chord : set.snd.pluck, ui.mix ? set.vol_note : set.snd.tone, set.snd.sustain, set.snd.room};
     if (set.mode == M_LIST && ui.playing) {
         draw_play();
         return;
+    }
+    if (ui.mix == P_FX) {
+        kn = EN_;
+        for (i = 0; i < 4; i++)
+            kv[i] = set.fx[i];
     }
     if (set.mode == M_LIST) {
         const list_t *l = list();
@@ -983,9 +1025,14 @@ static void draw(void)
     cv_begin(240, 46, C_BLACK);
     for (i = 0; i < 4; i++) {
         x = 8 + i * 58;
-        cv_text(x, 2, &FONT_XS, ui.mix && i < 2 ? MN[i] : kn[i], ui.mix && i < 2 ? C_CREAM : C_MUTED);
+        cv_text(x, 2, &FONT_XS, ui.mix == P_VOL && i < 2 ? MN[i] : kn[i],
+                ui.mix == P_FX || (ui.mix && i < 2) ? C_CREAM : C_MUTED);
         cv_rect(x, 19, 50, 5, C_WOOD2);
-        cv_rect(x, 19, (50 * kv[i] + 50) / 100, 5, C_DOT);
+        if (ui.mix == P_FX && i == FX_EQ) {      /* from the middle, either way */
+            cv_rect(x + (kv[i] < 50 ? kv[i] / 2 : 25), 19, (kv[i] < 50 ? 50 - kv[i] : kv[i] - 50) / 2, 5, C_DOT);
+            cv_rect(x + 24, 17, 2, 9, C_CREAM);
+        } else
+            cv_rect(x, 19, (50 * kv[i] + 50) / 100, 5, C_DOT);
     }
     t[0] = 0;
     if (set.mode != M_NOTE) {
@@ -1111,6 +1158,7 @@ int app_expect(const char *what, int *got)
     else if (!strcmp(what, "listcur")) *got = ui.cur;
     else if (!strcmp(what, "half")) *got = list()->st[ui.cur].half;
     else if (!strcmp(what, "pos")) *got = pl.count ? -1 : pl.pos;
+    else if (!strncmp(what, "fx", 2) && what[2] >= '0' && what[2] <= '3') *got = set.fx[what[2] - '0'];
     else if (!strcmp(what, "slot")) *got = lists.cur;
     else if (!strcmp(what, "bpm")) *got = hands.bpm;
     else if (!strcmp(what, "dirty")) *got = set_dirty;

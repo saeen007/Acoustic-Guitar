@@ -1,0 +1,41 @@
+master 4096
+wait 1200
+tap HOME
+wait 800
+tap FX
+turn K1 25
+turn K2 20
+turn K3 25
+turn K4 4
+expect fx0 50
+expect fx1 40
+expect fx2 50
+expect fx3 70
+wait 1500
+shot fx.png
+peakreset
+tap PLAY
+wait 6000
+expect peak_db_max 0
+turn SELECT 40
+wait 3000
+tap PLAY
+turn K4 -8
+turn K4 4
+expect fx3 50
+tap SAVE
+reboot
+wait 1500
+expect fx0 50
+expect fx3 50
+tap SEQ
+tap FX
+expect listn 2
+tap SEQ
+tap EDIT
+turn K1 1
+expect volc 57
+tap FX
+turn K1 -30
+expect fx0 0
+expect volc 57
